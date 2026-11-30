@@ -1,4 +1,4 @@
-# SRT Clip C2 Universal · Core 0.4.7 · Plugin 0.4.57 Portable
+# SRT Clip C2 Universal · Core 0.4.7 · Plugin 0.4.58 Portable
 
 This portable file embeds the slim entry and one compiled runtime body. The commerce advisory guide, long-context rules, and product knowledge packs are included for portability and loaded only when their stated conditions apply. Developer-only update procedures, tests, and scripts are excluded; the runtime manifest and source-line map remain included for integrity and traceability.
 
@@ -6,7 +6,7 @@ This portable file embeds the slim entry and one compiled runtime body. The comm
 
 ## 执行摘要与版本校验协议（不定义高于规则源的新业务规则）
 
-【C2 Universal Core 0.4.7 / Skill 0.4.57】电商咨询按 SKILL.md 路由，区分事实、推断与待核；重大工作流调整先给方案并等确认，涉最新平台规则按需查权威来源。SRT 按 SKILL.md 与 runtime-current.md；多商品先确认目标，读取完整信息池后展示全部达到现有质量门槛且彼此实质不同的开头候选（无上限，不预选、不代选、不凑数），用户最多选 3 个。每个所选开头各自生成独立完整成片，每条覆盖全部有效主体卖点，写稿前完成重复表达竞争与首次容量优化，保留原话和商品归属，独立终检。主体编排兼顾全片与板块内部的信息增量、观看动力和表达效率，按真实素材动态组织，不套固定结构或情绪曲线；有适用原话时才自然强化主体末尾，促单定义和位置保持不变。仅有字幕时不声称核验真实音画、留存率或成交效果。促单按 promotion-policy.md 结合当前整条成片的种草情绪、购买价值与未解顾虑，竞争完整原话组合；充分考虑真实喜爱/推荐、穿着期待、购买信心、行动引导及适配信息，精简无增量问答并保留可能改变购买结论的身形、裤长和限制条件。结尾自然承接、不套固定结构、不堆叠、不造话术；事实、原话、主体边界及现有广告规则保持。促单无固定类别数或秒数上限；全片统一按1.2倍速估算，折算后约90秒为目标；开头前2秒和前5秒沿用同一倍速评估吸引力，遵循 clip-selection-policy.md。保留板块化、AI-First、日常零 Python、原插件 ID/入口及固定五部分：文件解析结果、商品识别、最佳完整成片方案、标题与话题、原始 SRT 序号；促单分析置于第三部分。
+【C2 Universal Core 0.4.7 / Skill 0.4.58】电商咨询按 SKILL.md 路由，区分事实、推断与待核；重大工作流调整先给方案并等确认，涉最新平台规则按需查权威来源。SRT 按 SKILL.md 与 runtime-current.md；多商品先确认目标，读取完整信息池后展示全部达到现有质量门槛且彼此实质不同的开头候选（无上限，不预选、不代选、不凑数），用户最多选 3 个。每个所选开头各自生成独立完整成片，每条覆盖全部有效主体卖点，写稿前完成重复表达竞争与首次容量优化，保留原话和商品归属，独立终检。主体编排兼顾全片与板块内部的信息增量、观看动力和表达效率，按真实素材动态组织，不套固定结构或情绪曲线；有适用原话时才自然强化主体末尾，促单定义和位置保持不变。仅有字幕时不声称核验真实音画、留存率或成交效果。促单按 promotion-policy.md 结合当前整条成片的种草情绪、购买价值与未解顾虑，竞争完整原话组合；充分考虑真实喜爱/推荐、穿着期待、购买信心、行动引导及适配信息，精简无增量问答并保留可能改变购买结论的身形、裤长和限制条件。结尾自然承接、不套固定结构、不堆叠、不造话术；事实、原话、主体边界及现有广告规则保持。促单无固定类别数或秒数上限；全片统一按1.2倍速估算，折算后约90秒为目标；开头前2秒和前5秒沿用同一倍速评估吸引力，遵循 clip-selection-policy.md。保留板块化、AI-First、日常零 Python、原插件 ID/入口及固定五部分：文件解析结果、商品识别、最佳完整成片方案、标题与话题、原始 SRT 序号；促单分析置于第三部分。
 
 ---
 
@@ -19,7 +19,7 @@ description: "Use when discussing Douyin e-commerce growth or selling advice (�
 
 # SRT Clip C2 Universal Core 0.4.7｜运行入口
 
-Skill 版本：**0.4.57**。
+Skill 版本：**0.4.58**。
 
 ## 电商咨询路由
 
@@ -65,15 +65,15 @@ Skill 版本：**0.4.57**。
 
 {
   "schema_version": 1,
-  "skill_version": "0.4.57",
+  "skill_version": "0.4.58",
   "core_version": "0.4.7",
   "hash_algorithm": "sha256-lf-normalized-v1",
-  "manifest_sha256": "69cee4c1ec596c15f5a011627e039045453e24e770bcda4210329beb21d105fa",
+  "manifest_sha256": "a04536b3dddb5d2bd59e0030ad7e0d7e23c9cbc30421c430abc9dc6ec0b660cf",
   "rule_hashes": {
-    "VERSION": "1059be38a796db83568ee914a4df98337e539a1f011cec58d512338402b8b391",
-    "SKILL.md": "f2050771aa713e406de01126fb39d0673a337445c26cd79d35f8e6dbdcf2f3d7",
+    "VERSION": "90c9dd36617bb7db63561a5c9cf33cbc09597bb86be82a5e94ce86f76f2429fa",
+    "SKILL.md": "2262024366114f86e4c1c8ba20a3e3bf9209405ba8a76c0e3724bbb279277f9c",
     "references/ai-first-constitution.md": "e34288c798120a8d4b6f41989b9b6d2f664a0cb2ef23d1e7af5ffaa3cb8be976",
-    "references/runtime-contract.md": "07fe3c9b9613e4c73c51bbe7d4fd202939c45685168426682ac39b1990bb29d0",
+    "references/runtime-contract.md": "927eef171153f95a93332fb6e45ec43a6b72ed25404075b23b2fe4c5fe3138f8",
     "references/clip-selection-policy.md": "bce62c0f8e3e0d005532e144920134f7467cdfa98c3659d46444a574cd702113",
     "references/global-rules.md": "94d391d7ce4f952c317c79bf63f5f64037d27884425a77c99039bec68c936eaf",
     "references/editorial-policy.md": "1fff62c0e1a0fe113652f6edea385ce3f5c8e6e433b72f9611abfc8482be585d",
@@ -81,18 +81,18 @@ Skill 版本：**0.4.57**。
     "references/highlight-selection.md": "3cd59b02845e25d95a2dcb7f9fdc8b5dba8728436c1322e6dd0fef1749b885a2",
     "references/product-knowledge-registry.md": "d5125b4d4ba910ec8dc1c2fcbfe5ce55440a056232ae1ba7ed81b89f8c6d0a77",
     "references/final-check.md": "f460733bdc62b4c01811740651d9602c37c8779200d2ef87675b788ca1b53601",
-    "references/runtime-current.md": "760ee6b3d138929a56ad9e8db6ebd9231006bc42bd80a90511c40db4476fdae2",
+    "references/runtime-current.md": "5474254a9e9666ce86bc4fa57390a2d9ca8723a8f680c99c149df34a6faab845",
     "references/commerce-advisory.md": "7b338c188abc976ffc6bf64f2ae03e00b87fced33975d1945e117a955ac80e55",
     "references/long-context-mode.md": "3d128c5c027649f53a6fb7ce41adac5a88ca8994e5b1658d81252eeb48a9b6af",
     "product-knowledge-packs/scarves.md": "138d3579b7a1f58b266e50373c42b782893b77fb55f85cf9e823e99e82714686",
     "product-knowledge-packs/shoes.md": "13a1711a10721fade8e61a6e8d01fd39375840f6fa398ce6431e2fecd215a272",
     "product-knowledge-packs/womens-fashion.md": "5ca22e0649f5e42c7ce69deab4f29098fcd023c988aed1fdfb5dd891dea7359f",
-    "agents/openai.yaml": "2d5d612a6f4d0313e56c045f38f151772316e269a14e5ccddf98e5962f016fed",
-    "../../plugin.json": "80e17275689a7bd617623174e1e0a106f988b8a031e4b5ca76e1385bad01cce7",
-    "../../.codex-plugin/plugin.json": "4047f43f384e00b73839a1ce0c7f0c6c92a4162677ced9a7cf9c6bc1f88890b6"
+    "agents/openai.yaml": "90e15e7a7c89d8b77a082b854562ce998f4f9c853b2f7815006fb02155f758b9",
+    "../../plugin.json": "3605e9fdab272f26ef47143b58293f73681078bdd985575ae9dfcd23bd0832e0",
+    "../../.codex-plugin/plugin.json": "230df5e8e0bea357bb7cef9bccdcb114eefcaf71598e4288d4fbb7be11407e86"
   },
-  "summary": "C2 Universal Core 0.4.7 / Skill 0.4.57. The accepted phase-one board-internal dynamic orchestration and minimum-sufficient expression remain active. 开头候选展示不限量；用户最多选择三个，每个已选开头独立生成完整成片，且每条成片以对应用户所选开头原话开始。 Promotion is judged as the final part of the current full clip: compete complete original-speech combinations using the buying interest, value, emotional context, body ending, and unresolved concerns already present. Consider suitable genuine liking, recommendation, wear/use expectation, confidence, fit help, concern response, and action language without fixed categories, weights, scores, sequence, duration, or required CTA. Remove no-gain repeated exchanges while preserving distinct conditions that can change the buying decision; do not splice customers, invent emotion, overstate facts, or bypass advertising rules. One AI, one existing semantic pass, one existing final audit, no daily tools, whole-clip 1.2x and 90-second target/100-second review, immutable source mapping, and five-part delivery remain unchanged.",
-  "summary_sha256": "dee849c3f1a0721ae5ee89b84c6caaa3887fae53e531a3108303255fa8cf6298"
+  "summary": "C2 Universal Core 0.4.7 / Skill 0.4.58. The accepted phase-one board-internal dynamic orchestration and minimum-sufficient expression remain active. 开头候选展示不限量；用户最多选择三个，每个已选开头独立生成完整成片，且每条成片以对应用户所选开头原话开始。 Promotion is judged as the final part of the current full clip: compete complete original-speech combinations using the buying interest, value, emotional context, body ending, and unresolved concerns already present. Consider suitable genuine liking, recommendation, wear/use expectation, confidence, fit help, concern response, and action language without fixed categories, weights, scores, sequence, duration, or required CTA. Remove no-gain repeated exchanges while preserving distinct conditions that can change the buying decision; do not splice customers, invent emotion, overstate facts, or bypass advertising rules. One AI, one existing semantic pass, one existing final audit, no daily tools, whole-clip 1.2x and 90-second target/100-second review, immutable source mapping, and five-part delivery remain unchanged.",
+  "summary_sha256": "117489aedcda8c2fdc0c4838f684e04f9b17ab918b08bf9a674171b5adaaadd2"
 }
 
 ## Embedded source: references/runtime-manifest.json
@@ -135,7 +135,7 @@ Skill 版本：**0.4.57**。
     "references/product-knowledge-registry.md",
     "references/final-check.md"
   ],
-  "skill_version": "0.4.57",
+  "skill_version": "0.4.58",
   "summary_file": "references/execution-summary.json",
   "summary_files": [
     "references/commerce-advisory.md",
@@ -149,7 +149,7 @@ Skill 版本：**0.4.57**。
   ],
   "source_hashes": {
     "references/ai-first-constitution.md": "e34288c798120a8d4b6f41989b9b6d2f664a0cb2ef23d1e7af5ffaa3cb8be976",
-    "references/runtime-contract.md": "07fe3c9b9613e4c73c51bbe7d4fd202939c45685168426682ac39b1990bb29d0",
+    "references/runtime-contract.md": "927eef171153f95a93332fb6e45ec43a6b72ed25404075b23b2fe4c5fe3138f8",
     "references/clip-selection-policy.md": "bce62c0f8e3e0d005532e144920134f7467cdfa98c3659d46444a574cd702113",
     "references/global-rules.md": "94d391d7ce4f952c317c79bf63f5f64037d27884425a77c99039bec68c936eaf",
     "references/editorial-policy.md": "1fff62c0e1a0fe113652f6edea385ce3f5c8e6e433b72f9611abfc8482be585d",
@@ -162,11 +162,11 @@ Skill 版本：**0.4.57**。
     "product-knowledge-packs/scarves.md": "138d3579b7a1f58b266e50373c42b782893b77fb55f85cf9e823e99e82714686",
     "product-knowledge-packs/shoes.md": "13a1711a10721fade8e61a6e8d01fd39375840f6fa398ce6431e2fecd215a272",
     "product-knowledge-packs/womens-fashion.md": "5ca22e0649f5e42c7ce69deab4f29098fcd023c988aed1fdfb5dd891dea7359f",
-    "agents/openai.yaml": "2d5d612a6f4d0313e56c045f38f151772316e269a14e5ccddf98e5962f016fed",
-    "../../plugin.json": "80e17275689a7bd617623174e1e0a106f988b8a031e4b5ca76e1385bad01cce7",
-    "../../.codex-plugin/plugin.json": "4047f43f384e00b73839a1ce0c7f0c6c92a4162677ced9a7cf9c6bc1f88890b6"
+    "agents/openai.yaml": "90e15e7a7c89d8b77a082b854562ce998f4f9c853b2f7815006fb02155f758b9",
+    "../../plugin.json": "3605e9fdab272f26ef47143b58293f73681078bdd985575ae9dfcd23bd0832e0",
+    "../../.codex-plugin/plugin.json": "230df5e8e0bea357bb7cef9bccdcb114eefcaf71598e4288d4fbb7be11407e86"
   },
-  "runtime_sha256": "760ee6b3d138929a56ad9e8db6ebd9231006bc42bd80a90511c40db4476fdae2",
+  "runtime_sha256": "5474254a9e9666ce86bc4fa57390a2d9ca8723a8f680c99c149df34a6faab845",
   "source_map": [
     {
       "rule_id": "SRC01.L0001",
@@ -2806,7 +2806,7 @@ Skill 版本：**0.4.57**。
 
 ## Embedded source: references/runtime-current.md
 
-# C2 Universal Core 0.4.7 / Skill 0.4.57｜唯一运行规则正文
+# C2 Universal Core 0.4.7 / Skill 0.4.58｜唯一运行规则正文
 
 本文件为构建生成的日常运行正文。其下各权威源文件按原文收录；不要手工编辑本文件。
 源文件 → 规则行 ID → 本文件源章节及行号的完整映射见同目录 `runtime-manifest.json`。
@@ -2877,7 +2877,7 @@ AI 负责商品识别与切换、指代、归属、卖点与购买价值、重�
 
 ## 入口、版本与输入
 
-- 当前唯一业务内核为 Core `0.4.7`、Skill `0.4.57`。唯一触发词为 `srt文案`、`srt切片文案`、`str文案`、`C2完整精简版`；通用词 `切片文案` 不触发 C2。
+- 当前唯一业务内核为 Core `0.4.7`、Skill `0.4.58`。唯一触发词为 `srt文案`、`srt切片文案`、`str文案`、`C2完整精简版`；通用词 `切片文案` 不触发 C2。
 - 正式输入为 SRT 或逐条时长文本。只有 MP4 时请用户提供文本；同时提供 SRT/MP4 时按文本剪辑，不声称已核验未查看的画面或原声，不伪造字幕、序号或时间。
 - 先识别候选对象并归类为主商品、独立讲解商品、搭配辅助或归属待定。搭配辅助不得仅因被提到就变成独立商品；归属待定不得擅自并入。
 - 若存在两件及以上可独立讲解的商品且用户未指定目标，先只呈现商品身份、原始讲解窗口、核心点、商品关系和待确认归属，并等待用户选择商品。确认前不得生成开头候选、筛选商品专属开头、展示开头候选或编排成片。确认后才为所选商品生成开头候选。

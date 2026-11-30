@@ -1,6 +1,6 @@
 # C2 Universal Current Release
 
-## Skill / Plugin 0.4.57 / Core 0.4.7
+## Skill / Plugin 0.4.58 / Core 0.4.7
 
 - Deepened promotion candidate competition using the complete clip's buying interest, emotional context, unresolved concerns, and actual decision value.
 - Added semantic-granularity rules for similar customer examples, preserving distinct fit conditions while removing repeated confirmation and no-gain explanations.

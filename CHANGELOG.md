@@ -1,7 +1,8 @@
 # C2 Universal Current Release
 
-## Skill / Plugin 0.4.56 / Core 0.4.7
+## Skill / Plugin 0.4.57 / Core 0.4.7
 
-- Deepened the existing dynamic editorial judgment to cover information and viewing-momentum progression inside each content board.
-- Added full original-expression combination competition and minimum-sufficient expression without changing duration, promotion, opening, attribution, or delivery rules.
-- Added one-pass final-check coverage and semantic boundary regression cases; no daily runtime stage, tool dependency, or model call was added.
+- Deepened promotion candidate competition using the complete clip's buying interest, emotional context, unresolved concerns, and actual decision value.
+- Added semantic-granularity rules for similar customer examples, preserving distinct fit conditions while removing repeated confirmation and no-gain explanations.
+- Added dynamic emotional handoff and complete-original-combination competition without fixed promotion duration, count, score, order, or CTA.
+- Extended the existing one-pass final audit and development regression coverage; preserved phase-one board orchestration, all existing commerce boundaries, one-AI runtime, no daily tools, duration policy, and five-part delivery.

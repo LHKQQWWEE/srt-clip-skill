@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.56"
+EXPECTED_SKILL = "0.4.57"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md",
@@ -29,6 +29,7 @@ ACTIVE_SURFACES = (
     "references/runtime-manifest.json", "scripts/selection.schema.json", "scripts/README.md",
     "scripts/prohibited_term_guard.py", "scripts/srt_tools.py",
     "tests/prohibited-term-regression-cases.md", "tests/test_duplicate_expression_policy.py",
+    "tests/emotion-driven-promotion-cases.md", "tests/test_emotion_driven_promotion_policy.py",
     "tests/test_absolute_term_policy.py", "tests/test_dynamic_blocks_and_duration.py",
     "tests/test_selection_structure.py", "C2-Universal-Portable.md",
 )
@@ -158,6 +159,12 @@ def assert_current_test_contract() -> None:
             "test_candidates_compete_without_dropping_independent_value",
             "test_close_checks_required_cases_and_source_truth",
             "test_promotion_has_no_fixed_category_count_or_duration_cap",
+        ),
+        "test_emotion_driven_promotion_policy.py": (
+            "test_promotion_authority_connects_to_the_current_full_clip",
+            "test_information_granularity_preserves_independent_conditions",
+            "test_complete_combinations_compete_without_forced_shortening",
+            "test_first_phase_body_orchestration_and_whole_clip_duration_are_frozen",
         ),
         "test_srt_tools.py": ("test_full_clip_duration_uses_fixed_speed_and_reviews_exactly_above_100_seconds",),
         "test_selection_structure.py": (

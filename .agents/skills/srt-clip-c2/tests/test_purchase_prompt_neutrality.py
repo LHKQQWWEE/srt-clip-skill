@@ -26,8 +26,8 @@ class PurchasePromptNeutralityTests(unittest.TestCase):
     def test_plugin_versions_are_current(self):
         plugin = ROOT.parents[1]
         self.assertEqual((plugin / "VERSION").read_text().strip(), "0.4.7")
-        self.assertEqual(json.loads((plugin / "plugin.json").read_text(encoding="utf-8"))["version"], "0.4.51")
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.51")
+        self.assertEqual(json.loads((plugin / "plugin.json").read_text(encoding="utf-8"))["version"], "0.4.53")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.53")
 
     def test_classification_uses_full_context_and_function_not_keywords(self):
         policy = (ROOT / "references" / "promotion-policy.md").read_text(encoding="utf-8")

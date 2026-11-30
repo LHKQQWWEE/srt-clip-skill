@@ -13,9 +13,14 @@ SUMMARY_TOOL = ROOT / "scripts" / "execution_summary.py"
 PLUGIN = next(parent for parent in ROOT.parents if (parent / "plugin.json").is_file())
 sys.path.insert(0, str(ROOT / "scripts"))
 import build_runtime
+import execution_summary
+import sync_skill_mirror
 
 
 class TextHashLineEndingTests(unittest.TestCase):
+    def test_hash_algorithm_is_explicit_and_shared(self):
+        self.assertEqual(build_runtime.HASH_ALGORITHM, "sha256-lf-normalized-v1")
+        self.assertEqual(execution_summary.HASH_ALGORITHM, build_runtime.HASH_ALGORITHM)
     def test_build_hash_treats_crlf_and_lf_as_the_same_text(self):
         self.assertEqual(
             build_runtime.sha256("规则行\n下一行\n".encode("utf-8")),
@@ -57,6 +62,29 @@ class TextHashLineEndingTests(unittest.TestCase):
             )
             self.assertEqual(validate.returncode, 0, validate.stderr + validate.stdout)
             self.assertEqual(json.loads(validate.stdout)["state"], "valid")
+
+    def test_recorded_optional_hashes_are_not_ignored_when_missing(self):
+        with tempfile.TemporaryDirectory() as directory:
+            mirror = Path(directory) / ".agents" / "skills" / "srt-clip-c2"
+            mirror.parent.mkdir(parents=True)
+            shutil.copytree(ROOT, mirror, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+            manifest = json.loads((mirror / "references/runtime-manifest.json").read_text(encoding="utf-8"))
+            state, _ = execution_summary.validate_manifest(mirror, manifest)
+            self.assertEqual(state, "manifest_stale")
+
+    def test_mirror_sync_copies_hashed_package_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            mirror = Path(directory) / ".agents" / "skills" / "srt-clip-c2"
+            sync_skill_mirror.sync_mirror(ROOT, mirror)
+            mirror_root = mirror.parents[1]
+            self.assertEqual((mirror_root / "plugin.json").read_bytes(), (PLUGIN / "plugin.json").read_bytes())
+            self.assertEqual(
+                (mirror_root / ".codex-plugin/plugin.json").read_bytes(),
+                (PLUGIN / ".codex-plugin/plugin.json").read_bytes(),
+            )
+            manifest = json.loads((mirror / "references/runtime-manifest.json").read_text(encoding="utf-8"))
+            state, _ = execution_summary.validate_manifest(mirror, manifest)
+            self.assertIsNone(state)
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.51"
+EXPECTED_SKILL = "0.4.53"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md",
@@ -401,6 +401,11 @@ def assert_mirror() -> None:
     mirror = PLUGIN_ROOT / ".agents/skills/srt-clip-c2"
     if tracked_files(SKILL_ROOT) != tracked_files(mirror):
         raise ValueError("canonical Skill and .agents mirror differ")
+    for relative in ("plugin.json", ".codex-plugin/plugin.json"):
+        canonical = PLUGIN_ROOT / relative
+        mirrored = PLUGIN_ROOT / ".agents" / relative
+        if not canonical.is_file() or not mirrored.is_file() or canonical.read_bytes() != mirrored.read_bytes():
+            raise ValueError(f"package metadata mirror is missing or differs: .agents/{relative}")
 
 
 def assert_archive(archive: Path) -> None:

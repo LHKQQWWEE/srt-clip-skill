@@ -14,6 +14,7 @@ PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION
 MANIFEST_PATH = SKILL_ROOT / "references" / "runtime-manifest.json"
 RUNTIME_PATH = SKILL_ROOT / "references" / "runtime-current.md"
 SKILL_VERSION_PATH = SKILL_ROOT / "VERSION"
+HASH_ALGORITHM = "sha256-lf-normalized-v1"
 SOURCE_FILES = [
     "references/ai-first-constitution.md",
     "references/runtime-contract.md",
@@ -89,6 +90,7 @@ def compile_bundle() -> tuple[str, dict[str, object]]:
         raise ValueError("runtime manifest source_files do not match compiler sources")
     manifest["core_version"] = core_version
     manifest["skill_version"] = skill_version
+    manifest["hash_algorithm"] = HASH_ALGORITHM
     integrity_files = expand_files(manifest.get("summary_files", []))
     integrity_files.extend(expand_files(manifest.get("optional_summary_files", []), optional=True))
     for relative in integrity_files:

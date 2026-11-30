@@ -9,6 +9,8 @@ import json
 import sys
 from pathlib import Path
 
+HASH_ALGORITHM = "sha256-lf-normalized-v1"
+
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -59,11 +61,19 @@ def validate_manifest(root: Path, manifest: dict[str, object]) -> tuple[str | No
     skill_version = (root / "VERSION").read_text(encoding="utf-8").strip() if (root / "VERSION").is_file() else None
     if skill_version != manifest.get("skill_version"):
         return "manifest_stale", {}
+    if manifest.get("hash_algorithm") != HASH_ALGORITHM:
+        return "manifest_stale", {}
     hashes: dict[str, str] = {}
     source_hashes = manifest.get("source_hashes", {})
     if not isinstance(source_hashes, dict):
         return "manifest_stale", {}
-    for relative in current_files(root, manifest):
+    current = current_files(root, manifest)
+    if not set(source_hashes).issubset(set(current)):
+        return "manifest_stale", {}
+    for relative in source_hashes:
+        if not (root / relative).is_file():
+            return "manifest_stale", {}
+    for relative in current:
         path = root / relative
         if not path.is_file():
             return "manifest_stale", {}
@@ -72,7 +82,9 @@ def validate_manifest(root: Path, manifest: dict[str, object]) -> tuple[str | No
         if relative in source_hashes and source_hashes[relative] != digest:
             return "manifest_stale", hashes
     runtime_file = manifest.get("runtime_file")
-    if not isinstance(runtime_file, str) or sha256((root / runtime_file).read_bytes()) != manifest.get("runtime_sha256"):
+    if not isinstance(runtime_file, str) or not (root / runtime_file).is_file():
+        return "manifest_stale", hashes
+    if sha256((root / runtime_file).read_bytes()) != manifest.get("runtime_sha256"):
         return "manifest_stale", hashes
     return None, hashes
 
@@ -127,19 +139,14 @@ def do_validate(root: Path, summary_path: Path, cache_path: Path | None) -> int:
     if summary.get("skill_version") != skill_version or summary.get("core_version") != core_version:
         emit("version_mismatch", skill_version, core_version, cache_state)
         return 2
+    if summary.get("hash_algorithm") != HASH_ALGORITHM:
+        emit("manifest_stale", skill_version, core_version, cache_state)
+        return 2
     if summary.get("manifest_sha256") != manifest_sha:
         emit("manifest_stale", skill_version, core_version, cache_state)
         return 2
     stored_hashes = summary.get("rule_hashes")
-    optional_files = set(str(item) for item in manifest.get("optional_summary_files", []))
-    if isinstance(stored_hashes, dict):
-        comparable_hashes = {
-            key: value for key, value in stored_hashes.items()
-            if key not in optional_files or key in hashes
-        }
-    else:
-        comparable_hashes = stored_hashes
-    if comparable_hashes != hashes:
+    if stored_hashes != hashes:
         emit("rule_hash_mismatch", skill_version, core_version, cache_state)
         return 2
     if not isinstance(summary.get("summary"), str) or not summary["summary"].strip():
@@ -170,6 +177,7 @@ def do_refresh(root: Path, summary_path: Path, body_path: Path) -> int:
         "schema_version": 1,
         "skill_version": manifest.get("skill_version"),
         "core_version": manifest.get("core_version"),
+        "hash_algorithm": HASH_ALGORITHM,
         "manifest_sha256": sha256(manifest_path.read_bytes()),
         "rule_hashes": hashes,
         "summary": body,

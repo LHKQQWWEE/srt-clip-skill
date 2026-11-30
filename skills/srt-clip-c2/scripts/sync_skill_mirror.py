@@ -19,6 +19,15 @@ def sync_mirror(source: Path = CANONICAL, destination: Path = MIRROR) -> int:
     destination = Path(destination).resolve()
     if not source.is_dir() or source == destination or source in destination.parents:
         raise ValueError("source and mirror paths are invalid")
+    package_root = source.parents[1]
+    mirror_root = destination.parents[1]
+    package_metadata = (
+        (package_root / "plugin.json", mirror_root / "plugin.json"),
+        (package_root / ".codex-plugin" / "plugin.json", mirror_root / ".codex-plugin" / "plugin.json"),
+    )
+    for source_file, _ in package_metadata:
+        if not source_file.is_file():
+            raise FileNotFoundError(f"hash-referenced package metadata is missing: {source_file}")
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_name(f".{destination.name}.sync-tmp")
     backup = destination.with_name(f".{destination.name}.sync-backup")
@@ -36,7 +45,10 @@ def sync_mirror(source: Path = CANONICAL, destination: Path = MIRROR) -> int:
         raise
     if backup.exists():
         shutil.rmtree(backup)
-    return sum(path.is_file() for path in destination.rglob("*"))
+    for source_file, mirror_file in package_metadata:
+        mirror_file.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source_file, mirror_file)
+    return sum(path.is_file() for path in destination.rglob("*")) + len(package_metadata)
 
 
 if __name__ == "__main__":

@@ -36,7 +36,7 @@
     "references/product-knowledge-registry.md",
     "references/final-check.md"
   ],
-  "skill_version": "0.4.51",
+  "skill_version": "0.4.53",
   "summary_file": "references/execution-summary.json",
   "summary_files": [
     "references/commerce-advisory.md",
@@ -50,7 +50,7 @@
   ],
   "source_hashes": {
     "references/ai-first-constitution.md": "e34288c798120a8d4b6f41989b9b6d2f664a0cb2ef23d1e7af5ffaa3cb8be976",
-    "references/runtime-contract.md": "99636bf1760d70fb61b82843258b093193642a06a18a5c4b9249b9898bea5be4",
+    "references/runtime-contract.md": "1126e607e1633be4cdef8be0be8e60b5a2f347f8cc2612a6ff20cf55d94c90f9",
     "references/clip-selection-policy.md": "bce62c0f8e3e0d005532e144920134f7467cdfa98c3659d46444a574cd702113",
     "references/global-rules.md": "94d391d7ce4f952c317c79bf63f5f64037d27884425a77c99039bec68c936eaf",
     "references/editorial-policy.md": "04fe4eeb70b824a4e8a2ee49184d031dc48651b583d5e3dd7bab61d92daaaf70",
@@ -63,11 +63,11 @@
     "product-knowledge-packs/scarves.md": "138d3579b7a1f58b266e50373c42b782893b77fb55f85cf9e823e99e82714686",
     "product-knowledge-packs/shoes.md": "13a1711a10721fade8e61a6e8d01fd39375840f6fa398ce6431e2fecd215a272",
     "product-knowledge-packs/womens-fashion.md": "5ca22e0649f5e42c7ce69deab4f29098fcd023c988aed1fdfb5dd891dea7359f",
-    "agents/openai.yaml": "34d031e281741ee87b3f34d7704bc98522396b6ee27a3b992ed1bed729f72dad",
-    "../../plugin.json": "60ea6e1778b6edb551fcd58f6dda3fcd9b488723ed3819696b3382b6e660e30f",
-    "../../.codex-plugin/plugin.json": "86c15ac857703f90365443b29682223b901fa80832e8c3d2d760f3bfd28cad94"
+    "agents/openai.yaml": "7bfcb8ab8a8d00aaf5ac6c9d2ccff180e457f6d7cfb300e104dbb942c6474387",
+    "../../plugin.json": "df71f06a8bf32a497491ffd4b65ace72e8c3e2e3e3b2e35325aae2f40ffac697",
+    "../../.codex-plugin/plugin.json": "cdec6348743a612e9648812ecdb10e7376ef55f92430df1d88711d2f3bf27f5e"
   },
-  "runtime_sha256": "b009cfc787aaa6ef7e182bb3983cccbe8d96d7cb4447704e3f0c77e5201a79c9",
+  "runtime_sha256": "b9097c5088f91f8202faecd9b3704e254a36ae4f62ca872ea41ff55bba33c162",
   "source_map": [
     {
       "rule_id": "SRC01.L0001",
@@ -2512,5 +2512,6 @@
       "runtime_section": "Runtime source 9: references/final-check.md",
       "runtime_line": 557
     }
-  ]
+  ],
+  "hash_algorithm": "sha256-lf-normalized-v1"
 }

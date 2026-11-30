@@ -1,8 +1,7 @@
-# C2 Universal 当前发布变更
+# C2 Universal Current Release
 
-## Skill / Plugin 0.4.51 — Core 0.4.7
+## Skill / Plugin 0.4.53 / Core 0.4.7
 
-- 增加以完整语境为依据的主体卖点与促单功能边界。
-- 建立完整购买决策语义单元、真实重复竞争、独立信息判断、最小完整组合筛选和动态结尾编排规则。
-- 增加事实待核、顾客与商品隔离及促单专项终检；保留所有既有主体卖点覆盖、开头选择、时长、合规、AI-First、日常零 Python、插件入口和固定五部分规则。
-- 更新运行契约、执行摘要、便携版、测试规则与双目录镜像。
+- Fixed the .agents mirror so both package metadata files referenced by stored SHA-256 entries are present and byte-identical to the canonical package files.
+- Made sha256-lf-normalized-v1 explicit across runtime manifests and execution summaries. Validation now fails closed when a recorded path is absent or a stored hash does not match.
+- Kept the confirmed business rules unchanged.

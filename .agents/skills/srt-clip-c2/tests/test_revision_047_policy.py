@@ -62,7 +62,7 @@ class Revision048PolicyTests(unittest.TestCase):
         self.assertIn("摘要有效时直接复用", entry)
         self.assertIn("首次运行", entry)
         self.assertIn("版本不匹配", entry)
-        self.assertIn("缓存丢失", entry)
+        self.assertIn("缓存可选且可丢失", entry)
         self.assertNotIn("每次触发时，在处理素材前完整读取本文件和 `references/runtime-current.md`", entry)
 
 
@@ -103,7 +103,7 @@ class ExecutionSummaryTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertTrue(summary.is_file())
             data = json.loads(summary.read_text(encoding="utf-8"))
-            self.assertEqual(data["skill_version"], "0.4.51")
+            self.assertEqual(data["skill_version"], "0.4.53")
             self.assertEqual(data["core_version"], "0.4.7")
             self.assertTrue(data["rule_hashes"])
             for relative in (

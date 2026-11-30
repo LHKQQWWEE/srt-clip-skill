@@ -1,6 +1,6 @@
 # SRT Clip C2 Universal 0.4.7
 
-插件包与 Skill 版本：**0.4.53**；业务内核：**0.4.7**。支持抖音电商经营咨询与 SRT 文案剪辑。咨询规则见 `skills/srt-clip-c2/references/commerce-advisory.md`；SRT 执行从 `skills/srt-clip-c2/SKILL.md` 进入。
+插件包与 Skill 版本：**0.4.54**；业务内核：**0.4.7**。支持抖音电商经营咨询与 SRT 文案剪辑。咨询规则见 `skills/srt-clip-c2/references/commerce-advisory.md`；SRT 执行从 `skills/srt-clip-c2/SKILL.md` 进入。
 
 - 电商咨询区分已知事实、推断与待核实项，给出有排序的优先建议、可直接使用的内容或可观察指标；重大既有工作流调整先给完整方案并等确认。涉及最新平台规则时按需核对官方权威来源。
 - 多商品先确认目标商品；完整信息池完成后展示全部通过质量门槛且实质不同的开头候选，由用户选择；选择几个就生成几条独立成片，每条从对应开头开始。

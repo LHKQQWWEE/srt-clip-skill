@@ -58,6 +58,11 @@ class RuntimeContractTests(unittest.TestCase):
         self.assertIn("固定五部分交付", contract)
         self.assertIn("不重写整份五部分", contract)
 
+    def test_contract_skill_version_matches_current_skill_version(self):
+        version = read("VERSION").strip()
+        contract = read("references/runtime-contract.md")
+        self.assertIn(f"Skill `{version}`", contract)
+
     def test_schema_describes_one_record_per_generated_plan(self):
         schema = json.loads(read("scripts/selection.schema.json"))
         self.assertIn("one actual user-selected final cut", schema["description"])

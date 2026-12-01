@@ -5,7 +5,7 @@ description: "Use when discussing Douyin e-commerce growth or selling advice (�
 
 # SRT Clip C2 Universal Core 0.4.7｜运行入口
 
-Skill 版本：**0.4.59**。
+Skill 版本：**0.4.60**。
 
 ## 电商咨询路由
 

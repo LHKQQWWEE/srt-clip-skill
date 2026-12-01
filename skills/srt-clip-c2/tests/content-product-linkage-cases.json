@@ -5,7 +5,8 @@
       "id": "AB-known-product-operation-still-excluded",
       "attribution": "confirmed",
       "final_clip_understanding": "understood",
-      "content_function": "live operation",
+      "source_cue": "身上的这件衣服就是一号链接的金扣打底。",
+      "content_function": "identify the known product through a live-shopping link",
       "expected": "exclude"
     },
     {
@@ -27,6 +28,31 @@
       "attribution": "main item plus matching support",
       "final_clip_understanding": "both items are identifiable in retained subtitles or clear retained imagery",
       "content_function": "outfit advice",
+      "expected": "admit-complete-relation"
+    },
+    {
+      "id": "AB-link-question-answer-across-windows",
+      "attribution": "confirmed",
+      "final_clip_understanding": "understood",
+      "source_windows": ["window 1: 顾客问哪个链接有黑色？", "window 6: 主播答二号链接。"],
+      "content_function": "link-number shopping direction",
+      "complete_unit_excluded": true,
+      "expected": "exclude"
+    },
+    {
+      "id": "AB-color-question-answer-with-link-across-windows",
+      "attribution": "confirmed",
+      "final_clip_understanding": "understood",
+      "source_windows": ["window 2: 顾客问这个颜色有黑色吗？", "window 7: 主播答有，二号链接。"],
+      "content_function": "color answer routed through a link number",
+      "complete_unit_excluded": true,
+      "expected": "exclude"
+    },
+    {
+      "id": "AB-ordinary-product-name-11-set-is-not-link-id",
+      "attribution": "confirmed product identity",
+      "final_clip_understanding": "the retained clip identifies 11号套装 as a black outfit set",
+      "content_function": "ordinary color pairing",
       "expected": "admit-complete-relation"
     }
   ]

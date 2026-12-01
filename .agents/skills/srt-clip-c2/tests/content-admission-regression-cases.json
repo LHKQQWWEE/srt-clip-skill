@@ -39,10 +39,56 @@
       "reason": "The line communicates fit and experience; a context word alone does not disqualify it."
     },
     {
-      "id": "A-useful-line-with-sister-and-link-words",
-      "clip_context": ["姐妹，链接里有米白色，平时常穿浅色的可以看看。"],
+      "id": "A-useful-color-matching-with-sister",
+      "clip_context": ["姐妹，这个灰色搭米白色外套很干净，颜色也不打架。"],
       "expected": "admit",
-      "reason": "A useful color-choice suggestion remains eligible despite conversational and link wording."
+      "reason": "Ordinary useful color matching remains eligible when it is not directing viewers to a shopping entry."
+    },
+    {
+      "id": "A-link-color-mixed-sister-cue",
+      "clip_context": ["姐妹，链接里有米白色，平时常穿浅色的可以看看。"],
+      "expected": "exclude",
+      "reason": "A product link is a hard exclusion even when the same cue contains useful color information."
+    },
+    {
+      "id": "A-link-color-mixed-cue",
+      "clip_context": ["姐妹，二号链接里有黑色，平时常穿深色的可以看看。"],
+      "expected": "exclude",
+      "reason": "Color advice does not override a cue that identifies a live-shopping link."
+    },
+    {
+      "id": "A-question-link-color-answer-number",
+      "clip_context": ["哪个链接有黑色？", "二号链接。"],
+      "expected": "exclude",
+      "unit_behavior": "exclude-complete-semantic-unit",
+      "reason": "Exclude both the question and the link-number answer as one complete dialogue unit."
+    },
+    {
+      "id": "A-color-question-answer-link-number",
+      "clip_context": ["这个颜色有黑色吗？", "有，二号链接。"],
+      "expected": "exclude",
+      "unit_behavior": "exclude-complete-semantic-unit",
+      "reason": "A link-directed answer makes the full cross-cue color question and answer ineligible."
+    },
+    {
+      "id": "A-cross-window-link-question-answer",
+      "clip_context": ["窗口1 #112 顾客：哪个链接有黑色？", "窗口6 #807 主播：二号链接。"],
+      "expected": "exclude",
+      "unit_behavior": "exclude-complete-semantic-unit",
+      "context_scope": "cross-window",
+      "reason": "Classify the linked question and answer together even when the cues appear in distant source windows."
+    },
+    {
+      "id": "A-known-product-link-operation",
+      "clip_context": ["身上的这件衣服就是一号链接的金扣打底。"],
+      "expected": "exclude",
+      "reason": "Product identity and design information do not exempt a link-identification cue."
+    },
+    {
+      "id": "A-ordinary-product-name-11-set",
+      "clip_context": ["#904 这套黑色外套和打底我叫11号套装。", "#905 打底灰色怎么配？", "#906 打底灰色可以配11号套装的黑色。"],
+      "expected": "admit",
+      "reason": "11号套装 is an identified product name here, not a live-shopping link number."
     },
     {
       "id": "A-emotion-story-sizing-and-traceability",

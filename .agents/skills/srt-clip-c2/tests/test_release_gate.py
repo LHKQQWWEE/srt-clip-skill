@@ -119,7 +119,7 @@ class ReleaseGateSemanticTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "CHANGELOG.md").write_text(
-                "# Current release\n\n## Skill / Plugin 0.4.58\n\nCurrent.\n\n## Skill / Plugin 0.4." + "46\n\nOld.\n",
+                "# Current release\n\n## Skill / Plugin 0.4.59\n\nCurrent.\n\n## Skill / Plugin 0.4." + "46\n\nOld.\n",
                 encoding="utf-8",
             )
             with patch.object(release_gate, "PLUGIN_ROOT", root):

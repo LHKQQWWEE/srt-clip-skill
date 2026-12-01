@@ -1,0 +1,41 @@
+{
+  "note": "Synthetic attribution fixtures; they are not an audit of the 910-cue source file.",
+  "cases": [
+    {
+      "id": "B-number-is-not-identity",
+      "current_cue": "链接11号的黑色。",
+      "context": "No product identity explanation in the adjacent source context.",
+      "expected": "pending"
+    },
+    {
+      "id": "B-pronoun-resolved-from-context",
+      "current_cue": "它穿着不勒肩。",
+      "context": "The immediately preceding original cues clearly identify the currently discussed garment.",
+      "expected": "assign-by-context"
+    },
+    {
+      "id": "B-product-switch-resolved-from-context",
+      "current_cue": "这条裤子的腰头是松紧的。",
+      "context": "The adjacent original cues show a clear transition from discussing a top to independently explaining trousers.",
+      "expected": "independent-product"
+    },
+    {
+      "id": "B-matching-item-is-support",
+      "current_cue": "灰色打底可以搭配这套黑色。",
+      "context": "The main discussion is the gray base layer; the set is mentioned only to explain a usable outfit combination.",
+      "expected": "matching-support"
+    },
+    {
+      "id": "B-same-item-color-variant",
+      "current_cue": "这个款还有黑色，尺码一样看表选。",
+      "context": "The source establishes the same style with a color variant, without independent product facts.",
+      "expected": "same-product-variant"
+    },
+    {
+      "id": "B-context-still-uncertain",
+      "current_cue": "它就选这个。",
+      "context": "Necessary preceding and following original cues still do not resolve which item or option is meant.",
+      "expected": "pending"
+    }
+  ]
+}

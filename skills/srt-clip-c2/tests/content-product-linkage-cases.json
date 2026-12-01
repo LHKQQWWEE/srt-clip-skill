@@ -1,0 +1,33 @@
+{
+  "note": "Synthetic joint fixtures; they are not an audit of the 910-cue source file or an audiovisual review.",
+  "cases": [
+    {
+      "id": "AB-known-product-operation-still-excluded",
+      "attribution": "confirmed",
+      "final_clip_understanding": "understood",
+      "content_function": "live operation",
+      "expected": "exclude"
+    },
+    {
+      "id": "AB-valuable-but-owner-pending",
+      "attribution": "pending",
+      "final_clip_understanding": "understood",
+      "content_function": "fit advice",
+      "expected": "do-not-assign"
+    },
+    {
+      "id": "AB-known-product-but-viewer-does-not-understand-number",
+      "attribution": "confirmed by full source only",
+      "final_clip_understanding": "unexplained product number",
+      "content_function": "color pairing",
+      "expected": "exclude-complete-unit"
+    },
+    {
+      "id": "AB-viewer-understands-pairing",
+      "attribution": "main item plus matching support",
+      "final_clip_understanding": "both items are identifiable in retained subtitles or clear retained imagery",
+      "content_function": "outfit advice",
+      "expected": "admit-complete-relation"
+    }
+  ]
+}

@@ -18,6 +18,7 @@ HASH_ALGORITHM = "sha256-lf-normalized-v1"
 SOURCE_FILES = [
     "references/ai-first-constitution.md",
     "references/runtime-contract.md",
+    "references/content-admission-policy.md",
     "references/clip-selection-policy.md",
     "references/global-rules.md",
     "references/editorial-policy.md",

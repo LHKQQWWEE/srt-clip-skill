@@ -17,10 +17,10 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.58"
+EXPECTED_SKILL = "0.4.59"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
-    "references/ai-first-constitution.md", "references/runtime-contract.md",
+    "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
     "references/clip-selection-policy.md", "references/editorial-policy.md", "references/promotion-policy.md",
     "references/final-check.md", "references/global-rules.md", "references/long-context-mode.md",
     "references/highlight-selection.md", "references/product-knowledge-registry.md",
@@ -29,6 +29,9 @@ ACTIVE_SURFACES = (
     "references/runtime-manifest.json", "scripts/selection.schema.json", "scripts/README.md",
     "scripts/prohibited_term_guard.py", "scripts/srt_tools.py",
     "tests/prohibited-term-regression-cases.md", "tests/test_duplicate_expression_policy.py",
+    "tests/content-admission-regression-cases.json", "tests/product-attribution-regression-cases.json",
+    "tests/content-product-linkage-cases.json", "tests/test_content_admission_policy.py",
+    "tests/test_product_attribution_context.py", "tests/test_content_product_linkage.py",
     "tests/emotion-driven-promotion-cases.md", "tests/test_emotion_driven_promotion_policy.py",
     "tests/test_absolute_term_policy.py", "tests/test_dynamic_blocks_and_duration.py",
     "tests/test_selection_structure.py", "C2-Universal-Portable.md",
@@ -165,6 +168,23 @@ def assert_current_test_contract() -> None:
             "test_information_granularity_preserves_independent_conditions",
             "test_complete_combinations_compete_without_forced_shortening",
             "test_first_phase_body_orchestration_and_whole_clip_duration_are_frozen",
+        ),
+        "test_content_admission_policy.py": (
+            "test_semantic_function_not_keyword_blacklist_controls_admission",
+            "test_final_cut_stands_alone_for_first_time_viewer",
+            "test_expected_scenarios_cover_operation_false_positive_and_context_recovery",
+        ),
+        "test_product_attribution_context.py": (
+            "test_contextual_attribution_order_is_explicit",
+            "test_product_number_alone_cannot_establish_identity",
+            "test_matching_support_and_same_product_variants_are_not_split",
+            "test_pronouns_and_product_switches_use_adjacent_context",
+        ),
+        "test_content_product_linkage.py": (
+            "test_admission_and_product_attribution_remain_separate",
+            "test_operations_stay_excluded_even_when_product_is_known",
+            "test_final_check_uses_only_the_completed_cut_context",
+            "test_pairing_is_kept_whole_when_viewer_can_understand_both_items",
         ),
         "test_srt_tools.py": ("test_full_clip_duration_uses_fixed_speed_and_reviews_exactly_above_100_seconds",),
         "test_selection_structure.py": (

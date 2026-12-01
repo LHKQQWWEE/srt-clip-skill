@@ -1,0 +1,58 @@
+{
+  "note": "Synthetic rule fixtures; they are not an audit of the 910-cue source file or an audiovisual review.",
+  "cases": [
+    {
+      "id": "A-905-906-unexplained",
+      "clip_context": [
+        "#905 行，打底灰色怎么配？",
+        "#906 打底灰色可以配11号套装的黑色。"
+      ],
+      "expected": "exclude",
+      "reason": "The final clip does not explain what 11号套装 is; the question cannot be retained by itself."
+    },
+    {
+      "id": "A-905-906-explained-in-final-clip",
+      "clip_context": [
+        "The final clip itself retains enough original explanation for a first-time viewer to identify the set.",
+        "#905 行，打底灰色怎么配？",
+        "#906 打底灰色可以配11号套装的黑色。"
+      ],
+      "expected": "conditional",
+      "reason": "Reassess using only the retained explanation and preserve the complete pairing relation."
+    },
+    {
+      "id": "A-link-number-only",
+      "clip_context": ["点链接3号", "Link number 3"],
+      "expected": "exclude",
+      "reason": "A transaction or live-room link number is not a consumer product explanation."
+    },
+    {
+      "id": "A-operation-even-if-product-known",
+      "clip_context": ["直播间现在倒计时，改价了，点加购去结算。"],
+      "expected": "exclude",
+      "reason": "Pure operational and transaction instructions have no independent clip value."
+    },
+    {
+      "id": "A-useful-line-with-live-room-word",
+      "clip_context": ["直播间试穿时这件衣服的肩线落在这里，抬手也不勒。"],
+      "expected": "admit",
+      "reason": "The line communicates fit and experience; a context word alone does not disqualify it."
+    },
+    {
+      "id": "A-useful-line-with-sister-and-link-words",
+      "clip_context": ["姐妹，链接里有米白色，平时常穿浅色的可以看看。"],
+      "expected": "admit",
+      "reason": "A useful color-choice suggestion remains eligible despite conversational and link wording."
+    },
+    {
+      "id": "A-emotion-story-sizing-and-traceability",
+      "clip_context": [
+        "我第一次穿它的时候，想起以前妈妈也会这样给我挑衣服。",
+        "平时穿M码可以先看尺码表的肩宽，喜欢宽松再对照胸围。",
+        "吊牌上的产地和成分可以拿到手再核对。"
+      ],
+      "expected": "admit",
+      "reason": "Story, emotion, sizing advice, and traceability checks can provide consumer value."
+    }
+  ]
+}

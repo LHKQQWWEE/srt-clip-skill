@@ -1,8 +1,8 @@
 # C2 Universal Current Release
 
-## Skill / Plugin 0.4.58 / Core 0.4.7
+## Skill / Plugin 0.4.59 / Core 0.4.7
 
-- Deepened promotion candidate competition using the complete clip's buying interest, emotional context, unresolved concerns, and actual decision value.
-- Added semantic-granularity rules for similar customer examples, preserving distinct fit conditions while removing repeated confirmation and no-gain explanations.
-- Added dynamic emotional handoff and complete-original-combination competition without fixed promotion duration, count, score, order, or CTA.
-- Extended the existing one-pass final audit and development regression coverage; preserved phase-one board orchestration, all existing commerce boundaries, one-AI runtime, no daily tools, duration policy, and five-part delivery.
+- Added an independent global content-admission policy for openings, body content, promotion and all candidate pools, using actual consumer-facing function rather than keyword filtering.
+- Established the final-cut independent-understanding principle: admission and the existing final audit use only the selected cut's retained subtitles/audio and genuinely identifying imagery; the complete source SRT remains available separately for AI product identification.
+- Clarified contextual multi-product attribution while preserving matching-support, pending attribution, product-selection gates and same-item color/size boundaries.
+- Added separate A, B and A+B regression suites. Preserved the frozen opening, dynamic editorial, promotion, duration, compliance, source-mapping and five-part delivery rules.

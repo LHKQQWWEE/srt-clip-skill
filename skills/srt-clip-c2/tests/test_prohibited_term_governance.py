@@ -220,7 +220,7 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         self.assertIn("原始 SRT 扫描 → 违禁句过滤 → 卖点信息池建立 → 板块编排 → 最终成片复扫 → 序号核验", rules)
         self.assertIn("违禁句过滤", contract)
         self.assertIn("最终成片复扫", final_check)
-        self.assertIn("用户最多选择 3 个", contract)
+        self.assertIn("默认自动选择两个质量合格的开头", contract)
         self.assertIn("90 秒是有效信息密度目标", duration_policy)
         self.assertIn("100 秒可作为可接受参考", duration_policy)
 

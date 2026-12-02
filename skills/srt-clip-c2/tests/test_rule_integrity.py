@@ -51,12 +51,12 @@ class C2UniversalIntegrityTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         manifest = json.loads(read("references/runtime-manifest.json"))
         self.assertEqual((PLUGIN / "VERSION").read_text(encoding="utf-8").strip(), "0.4.7")
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.61")
-        self.assertEqual(plugin["version"], "0.4.61")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.62")
+        self.assertEqual(plugin["version"], "0.4.62")
         self.assertEqual(companion["version"], plugin["version"])
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.61")
-        self.assertIn("0.4.61", read("C2-Universal-Portable.md"))
+        self.assertEqual(manifest["skill_version"], "0.4.62")
+        self.assertIn("0.4.62", read("C2-Universal-Portable.md"))
 
     def test_plugin_identity_and_entry_prompts_remain_aligned(self):
         plugin = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
@@ -73,11 +73,11 @@ class C2UniversalIntegrityTests(unittest.TestCase):
         contract = read("references/runtime-contract.md")
         policy = read("references/clip-selection-policy.md")
         self.assertLess(contract.index("等待用户选择商品"), contract.index("确认后才为所选商品生成开头候选"))
-        self.assertIn("所有达到现有质量门槛且彼此实质不同", policy)
-        self.assertIn("用户最多选择 3 个候选", policy)
-        self.assertIn("方案名称、开头原话、原始 SRT 序号、预估时长", policy)
-        self.assertIn("不得预选", policy)
-        self.assertIn("每个已选开头分别生成一条完整成片", policy)
+        self.assertIn("识别全部真实、完整且彼此实质不同的开头候选", policy)
+        self.assertIn("默认自动选择两条", policy)
+        self.assertIn("默认自动选择两条质量最高", policy)
+        self.assertIn("候选不足时只生成实际通过质量门槛的数量", policy)
+        self.assertIn("每个实际选定的开头分别生成一条独立完整成片", policy)
         self.assertIn("每条成片先完整覆盖", policy)
 
     def test_dynamic_opening_rules_and_business_boundaries_remain(self):

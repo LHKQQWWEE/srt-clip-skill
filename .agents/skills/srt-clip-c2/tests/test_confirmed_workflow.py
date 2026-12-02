@@ -34,16 +34,15 @@ class ConfirmedWorkflowPolicyTests(unittest.TestCase):
         self.assertIn("确认后才为所选商品生成开头候选", self.contract)
         self.assertIn("确认前不得生成开头候选", self.contract)
 
-    def test_02_opening_candidates_have_only_four_fields_and_no_default(self):
-        for field in ("方案名称", "开头原话", "原始 SRT 序号", "预估时长"):
-            self.assertIn(field, self.policy)
-        self.assertIn("用户最多选择 3 个候选", self.policy)
-        self.assertIn("不得预选", self.policy)
-        self.assertIn("不得凑数", self.policy)
-        self.assertIn("只为用户选中的开头生成成片", self.policy)
+    def test_02_automatically_selects_two_quality_gated_openings(self):
+        self.assertIn("默认自动选择两条", self.policy)
+        self.assertIn("具备独立成片能力", self.policy)
+        self.assertIn("候选不足时只生成实际通过质量门槛的数量", self.policy)
+        self.assertIn("不得为了完成两条而凑数", self.policy)
+        self.assertNotIn("等待用户从完整候选中选择", self.policy)
 
     def test_03_each_selected_opening_has_its_own_complete_dynamic_cut(self):
-        self.assertIn("每个已选开头分别生成一条完整成片", self.policy)
+        self.assertIn("每个实际选定的开头分别生成一条独立完整成片", self.policy)
         self.assertIn("每条成片独立划分和编排内容板块", self.policy)
         self.assertIn("每条成片先完整覆盖信息池内全部有效卖点", self.policy)
         self.assertIn("90 秒是有效信息密度目标", self.policy)

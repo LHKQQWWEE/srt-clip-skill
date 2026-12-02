@@ -57,10 +57,11 @@ class PurchaseReasonPolicyTests(unittest.TestCase):
             for unsupported in ("45 秒", "45秒", "130 秒", "130秒"):
                 self.assertNotIn(unsupported, text)
 
-    def test_selected_opening_count_drives_independent_complete_cuts(self):
+    def test_automatic_opening_selection_drives_independent_complete_cuts(self):
         policy = read("references/clip-selection-policy.md")
         contract = read("references/runtime-contract.md")
-        self.assertIn("每个已选开头分别生成一条完整成片", policy)
+        self.assertIn("每个实际选定的开头分别生成一条独立完整成片", policy)
+        self.assertIn("默认自动选择两条", policy)
         self.assertIn("每条成片先完整覆盖", policy)
         self.assertNotIn("暂停生成正式成片", contract)
 

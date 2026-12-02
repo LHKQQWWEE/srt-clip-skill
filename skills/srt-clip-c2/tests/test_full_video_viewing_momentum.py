@@ -15,7 +15,7 @@ class FullVideoViewingMomentumTests(unittest.TestCase):
         section = editorial.split("## 全片持续观看动力、信息递进与主体末尾价值", 1)[1]
         for phrase in (
             "兼顾商品购买价值、信息增量",
-            "开放观察角度，不是固定类别、必填项、评分体系或优先级",
+            "这些只是开放观察角度，不是固定类别、必填项、评分体系或固定顺序",
             "每个主体板块为何适合当前的位置",
             "下一板块如何延续、深化或自然转换兴趣",
         ):

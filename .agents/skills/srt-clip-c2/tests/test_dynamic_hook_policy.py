@@ -18,7 +18,7 @@ def text_sha256(path: Path) -> str:
 
 
 class DynamicHookPolicyTests(unittest.TestCase):
-    def test_priority_defines_candidate_pool_without_selecting_a_winner(self) -> None:
+    def test_priority_defines_candidate_pool_then_ai_selects_two_qualified_openings(self) -> None:
         policy = read("references/editorial-policy.md")
         self.assertIn("动态顾客心理驱动钩子机制", policy)
         self.assertIn("陌生潜在买家", policy)
@@ -26,10 +26,11 @@ class DynamicHookPolicyTests(unittest.TestCase):
         self.assertIn("开放式观看动力优先级", policy)
         self.assertIn("候选池纳入其中全部合格候选", policy)
         self.assertIn("只有完全不存在合格的第一优先级候选时", policy)
-        self.assertIn("不用于给候选排出一个胜者", policy)
-        self.assertIn("池内所有达到质量门槛且实质不同的候选都必须展示", policy)
-        self.assertIn("候选展示不设数量上限", policy)
-        self.assertIn("用户最多选择三个", policy)
+        self.assertIn("默认自动选择两条综合吸引力最强、目标受众共鸣高", policy)
+        self.assertIn("候选须完整、独立成立", policy)
+        self.assertIn("优先考虑不同的观看入口", policy)
+        self.assertIn("不强制选择不同类型", policy)
+        self.assertIn("不得为了形式差异", policy)
 
     def test_open_ended_types_and_joint_timing_windows_remain(self) -> None:
         policy = read("references/editorial-policy.md")
@@ -44,13 +45,13 @@ class DynamicHookPolicyTests(unittest.TestCase):
         self.assertIn("原素材累计 6 秒", policy)
         self.assertIn("不得为对齐时间硬截完整原话", policy)
         self.assertIn("优先级只确定候选资格范围", contract)
-        self.assertIn("候选展示不限量", contract)
+        self.assertIn("默认自动选择两个质量合格的开头", contract)
 
     def test_complete_product_pool_precedes_candidate_qualification(self) -> None:
         policy = read("references/editorial-policy.md")
         contract = read("references/runtime-contract.md")
         self.assertLess(policy.index("完整读取目标商品全部有效窗口"), policy.index("才识别开头候选"))
-        self.assertLess(contract.index("建立完整信息池"), contract.index("开头候选等待关口"))
+        self.assertLess(contract.index("建立完整信息池"), contract.index("默认自动选择两个质量合格的开头"))
         self.assertIn("不比较、评分或排名完整成片", policy)
         self.assertIn("每条方案继续覆盖全部有效卖点", policy)
 
@@ -66,20 +67,20 @@ class DynamicHookPolicyTests(unittest.TestCase):
         self.assertIn("references/promotion-policy.md", policy)
         self.assertIn("每条成片先完整覆盖信息池内全部有效卖点", selection)
 
-    def test_schema_describes_user_choice_and_uncapped_candidates(self) -> None:
+    def test_schema_describes_automatic_selection_and_uncapped_candidates(self) -> None:
         schema = json.loads(read("scripts/selection.schema.json"))
         opening = schema["properties"]["opening_choice"]
-        self.assertIn("exact real opening selected by the user", opening["description"])
-        self.assertIn("show every distinct qualified first-priority candidate", opening["description"])
-        self.assertIn("does not rank a winner or select for the user", opening["description"])
-        self.assertIn("Candidate display has no count limit", opening["description"])
-        self.assertIn("up to three", opening["description"])
-        self.assertIn("each selected opening starts its own independent complete cut", opening["description"])
+        self.assertIn("automatically selected real opening", opening["description"])
+        self.assertIn("default to two openings", opening["description"])
+        self.assertIn("strong combined attraction, audience resonance and independent full-cut viability", opening["description"])
+        self.assertIn("if too few qualify, produce only the qualified count", opening["description"])
+        self.assertIn("Every opening starts its own independent complete cut", opening["description"])
 
     def test_current_regression_matrix_covers_all_required_selection_edges(self) -> None:
         policy = read("references/clip-selection-policy.md")
-        for term in ("不设候选识别数或展示数上限", "不得预选", "用户最多选择 3 个候选", "对应用户所选开头原话开始", "每条成片独立划分和编排内容板块", "每条成片先完整覆盖", "不新增第六部分"):
-            self.assertIn(term, policy)
+        for term in ("候选识别不设数量上限", "默认自动选择两条", "不得为了完成两条而凑数", "每条成片都必须从对应开头开始", "每条成片独立覆盖全部有效卖点", "每条成片先完整覆盖", "固定五部分交付"):
+            target = read("references/runtime-contract.md") if term == "固定五部分交付" else policy
+            self.assertIn(term, target)
 
     def test_versions_manifest_hashes_and_mirror_agree(self) -> None:
         plugin_root = ROOT.parent.parent
@@ -89,14 +90,14 @@ class DynamicHookPolicyTests(unittest.TestCase):
         manifest = json.loads(read("references/runtime-manifest.json"))
         summary = json.loads(read("references/execution-summary.json"))
         self.assertEqual(core_version, "0.4.7")
-        self.assertEqual(skill_version, "0.4.61")
-        self.assertEqual(plugin["version"], "0.4.61")
+        self.assertEqual(skill_version, "0.4.62")
+        self.assertEqual(plugin["version"], "0.4.62")
         self.assertEqual(manifest["core_version"], core_version)
         self.assertEqual(manifest["skill_version"], skill_version)
         self.assertEqual(summary["core_version"], core_version)
         self.assertEqual(summary["skill_version"], skill_version)
-        self.assertIn("候选展示不限量", summary["summary"])
-        self.assertIn("对应用户所选开头原话开始", summary["summary"])
+        self.assertIn("默认自动筛选两条", summary["summary"])
+        self.assertIn("整条视频连贯性优先", summary["summary"])
         for relative, digest in manifest["source_hashes"].items():
             self.assertEqual(text_sha256(ROOT / relative), digest)
         self.assertEqual(text_sha256(ROOT / "references/runtime-current.md"), manifest["runtime_sha256"])

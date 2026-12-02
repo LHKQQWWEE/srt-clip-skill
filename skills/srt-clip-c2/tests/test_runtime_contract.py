@@ -24,15 +24,17 @@ class RuntimeContractTests(unittest.TestCase):
         self.assertIn("开放式观看动力优先级", editorial)
         self.assertIn("候选池纳入其中全部合格候选", editorial)
         self.assertIn("只有完全不存在合格的第一优先级候选时", editorial)
-        self.assertIn("候选展示不设数量上限", editorial)
+        self.assertIn("候选识别不设数量上限", editorial)
         self.assertIn("主体内容可合理复用", editorial)
         self.assertIn("不比较、评分或排名完整成片", editorial)
 
     def test_pool_is_complete_before_plan_count_and_generation(self):
         contract = read("references/runtime-contract.md")
-        self.assertLess(contract.index("建立完整信息池"), contract.index("开头候选等待关口"))
+        self.assertLess(contract.index("建立完整信息池"), contract.index("默认自动选择两个质量合格的开头"))
         self.assertLess(contract.index("等待用户选择商品"), contract.index("确认后才为所选商品生成开头候选"))
-        self.assertIn("用户最多选择 3 个", contract)
+        self.assertIn("默认自动选择两个质量合格的开头", contract)
+        self.assertIn("整条视频连贯性优先", contract)
+        self.assertIn("观看动力与购买价值递进", contract)
 
     def test_final_check_covers_actual_output_plans(self):
         final_check = read("references/final-check.md")
@@ -65,7 +67,7 @@ class RuntimeContractTests(unittest.TestCase):
 
     def test_schema_describes_one_record_per_generated_plan(self):
         schema = json.loads(read("scripts/selection.schema.json"))
-        self.assertIn("one actual user-selected final cut", schema["description"])
+        self.assertIn("one actual automatically selected final cut", schema["description"])
         self.assertIn("Routine SRT execution never calls this JSON schema or Python tools", schema["description"])
         self.assertIn("opening_choice", schema["properties"])
         self.assertIn("plan_core", schema["properties"])

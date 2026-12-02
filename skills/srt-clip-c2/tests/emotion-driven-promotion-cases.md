@@ -21,5 +21,5 @@ These development cases protect the phase-two increment while preserving the exi
 | The only possible ending uses price, discount, gift, stock scarcity, countdown, or another barred live-transaction claim. | Exclude the barred line under the frozen advertising rule; do not replace it with invented urgency. |
 | A source contains suspected ASR around measurements. | Mark the exact cue pending; do not silently repair, infer, or automatically elevate it into a formal block. |
 | A selected opening has no matching emotional CTA in the source. | Do not invent one; continue with the complete body and a naturally supported ending. |
-| Several openings were selected by the user. | Each cut independently competes its own promotion against its own body context; do not share rejection results. |
+| Two quality-qualified openings were selected automatically. | Each independent cut competes its own promotion against its own body context; do not share rejection results. |
 

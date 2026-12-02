@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.61"
+EXPECTED_SKILL = "0.4.62"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -49,8 +49,18 @@ _CANDIDATE_CAP = re.compile(
     r"|(?:最多|至多|上限).{0,12}(?:识别|筛选|展示|显示|输出).{0,14}(?:三个|3\s*个|三项|3\s*项)",
     re.IGNORECASE,
 )
-_AUTO_PICK = re.compile(
-    r"(?:AI|模型|系统).{0,24}(?:默认|自动|推荐).{0,16}(?:选择|选定|决定开头|决定成片数量)",
+_USER_OPENING_SELECTION = re.compile(
+    r"等待用户(?:从[^。！？；;!?]{0,16})?(?:选择|挑选|选定)(?:[^。！？；;!?]{0,10})?(?:开头|候选)"
+    r"|用户(?:最多|至多)(?:选择|挑选)(?:三个|3\s*个).{0,8}(?:开头|候选)"
+    r"|用户选择几个开头.{0,24}(?:生成|对应)"
+    r"|用户所选开头.{0,12}(?:决定|确定|对应)"
+    r"|由用户决定选择哪些开头"
+    r"|开头选择.{0,16}(?:必要|决策)关口",
+    re.IGNORECASE,
+)
+_MECHANICAL_BOARD_VALUE_ORDER = re.compile(
+    r"(?:按|依|依据)(?:各?板块|内容板块|购买价值|卖点价值).{0,18}(?:由高到低|从高到低|高低机械|高低顺序|排序|排序放置)"
+    r"|价值最高的板块.{0,18}(?:固定|必须|一律|优先放).{0,12}(?:开头后|前面|最前)",
     re.IGNORECASE,
 )
 _FIXED_BLOCK_ORDER = re.compile(
@@ -81,7 +91,7 @@ _CLOSING_ACTIVITY_EXCEPTION = re.compile(
 )
 _VERSION_MENTION = re.compile(r"\b(?:Skill|Plugin)(?:\s*/\s*Plugin)?\s*(?:版本\s*)?`?(\d+\.\d+\.\d+)`?", re.IGNORECASE)
 _DIRECT_NEGATION = re.compile(
-    r"(?:不得|禁止|不应|不许|不要|避免|不能|不可|不允许|不可以)"
+    r"(?:不(?!得|应|许|要|能|可)|不得|禁止|不应|不许|不要|避免|不能|不可|不允许|不可以)"
     r"(?:规定|设置|限制|采用|让|把|将|再|按|使用|提出|输出|展示|保留|核验|发布|写入|写)?[^。！？；;!?]{0,14}$"
 )
 
@@ -103,7 +113,8 @@ def semantic_conflicts(text: str) -> list[tuple[int, str, str]]:
             candidates = (
                 ("hook_reuse", _MULTI_HOOK_SHARE),
                 ("candidate_display_cap", _CANDIDATE_CAP),
-                ("automatic_user_choice", _AUTO_PICK),
+                ("user_opening_selection", _USER_OPENING_SELECTION),
+                ("mechanical_board_value_order", _MECHANICAL_BOARD_VALUE_ORDER),
                 ("fixed_block_order", _FIXED_BLOCK_ORDER),
                 ("duration_cap", _DURATION_CAP),
                 ("closing_activity_exception", _CLOSING_ACTIVITY_EXCEPTION),
@@ -131,7 +142,13 @@ def tracked_files(root: Path) -> dict[str, bytes]:
 def assert_current_test_contract() -> None:
     tests = SKILL_ROOT / "tests"
     required = {
-        "test_opening_candidate_quantity.py": ("test_policy_explicitly_separates_uncapped_display_from_selection_cap", "test_user_selection_limit_is_three_and_selected_count_maps_to_cuts"),
+        "test_opening_candidate_quantity.py": (
+            "test_automatically_selects_two_complete_quality_passed_openings",
+            "test_distinct_viewing_entries_are_preferred_without_type_quota",
+            "test_whole_video_flow_precedes_mechanical_section_value_order",
+            "test_each_selected_opening_starts_an_independent_complete_cut",
+            "test_opening_selection_keeps_one_ai_pass_and_one_final_review",
+        ),
         "test_confirmed_workflow.py": ("test_mixed_dynamic_cues_remain_atomic_for_source_and_timing_verification", "test_04_text_only_context_tracks_event_lifecycle", "test_immutable_cue_records_bind_id_text_and_exact_duration", "test_any_text_or_final_sequence_mismatch_fails"),
         "test_duplicate_expression_policy.py": ("test_differently_worded_generic_praise_competes_for_one_best_line", "test_useful_information_can_continue_past_90_seconds_without_hard_cut"),
         "test_absolute_term_policy.py": ("test_confirmed_product_claims_are_blocked_as_full_cues", "test_first_and_best_ordinary_language_is_allowed", "test_unconfirmed_asr_lookalikes_do_not_become_hits"),
@@ -384,9 +401,19 @@ def assert_semantic_surfaces() -> None:
     selection = (SKILL_ROOT / "references/clip-selection-policy.md").read_text(encoding="utf-8")
     final_check = (SKILL_ROOT / "references/final-check.md").read_text(encoding="utf-8")
     for text, phrase, source in (
-        (editorial, "候选展示不设数量上限", "editorial-policy.md"),
-        (editorial, "不用于给候选排出一个胜者", "editorial-policy.md"),
-        (editorial, "每条成片必须以对应的用户所选开头原话开始", "editorial-policy.md"),
+        (editorial, "默认自动选择两条综合吸引力最强、目标受众共鸣高且质量达标的开头", "editorial-policy.md"),
+        (editorial, "候选须完整、独立成立且能够支撑各自的独立完整成片", "editorial-policy.md"),
+        (editorial, "开头筛选只比较完整候选单元的质量", "editorial-policy.md"),
+        (editorial, "不比较、评分或排名完整成片", "editorial-policy.md"),
+        (editorial, "优先考虑不同的观看入口", "editorial-policy.md"),
+        (editorial, "不得为了形式差异放弃质量更高的候选", "editorial-policy.md"),
+        (editorial, "每条成片必须以对应开头的完整连续语义单元开始", "editorial-policy.md"),
+        (selection, "候选识别不设数量上限", "clip-selection-policy.md"),
+        (selection, "默认自动选择两条质量最高且各自具备独立成片能力", "clip-selection-policy.md"),
+        (selection, "每条成片先完整覆盖信息池内全部有效卖点", "clip-selection-policy.md"),
+        (selection, "整条视频连贯性优先，整块动态排列板块之间的顺序", "clip-selection-policy.md"),
+        (selection, "保持观看动力与购买价值递进", "clip-selection-policy.md"),
+        (selection, "不按板块价值高低机械排序", "clip-selection-policy.md"),
         (selection, "每条成片独立划分和编排内容板块", "clip-selection-policy.md"),
         (selection, "超过 90 秒时", "clip-selection-policy.md"),
         (selection, "超过 100 秒须逐条复核", "clip-selection-policy.md"),
@@ -396,7 +423,7 @@ def assert_semantic_surfaces() -> None:
         (selection, "折算后 90 秒是有效信息密度目标", "clip-selection-policy.md"),
         (selection, "100 秒可作为可接受参考", "clip-selection-policy.md"),
         (selection, "不得自动截断", "clip-selection-policy.md"),
-        (final_check, "每条成片从对应用户所选开头原话开始", "final-check.md"),
+        (final_check, "每条成片是否从对应自动筛选开头的完整连续语义单元起始", "final-check.md"),
     ):
         if phrase not in text:
             raise ValueError(f"required active rule missing from {source}: {phrase}")

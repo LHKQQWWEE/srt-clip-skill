@@ -37,9 +37,9 @@ class CommerceAdvisoryPolicyTests(unittest.TestCase):
         self.assertIn("仍是确认前实施", ADVISORY)
 
     def test_plugin_prompt_exposes_the_advisory_mode(self):
-        self.assertIn("Skill 0.4.61", PROMPT)
+        self.assertIn("Skill 0.4.62", PROMPT)
         self.assertIn("重大工作流调整先给方案并等确认", PROMPT)
-        self.assertIn("全部达到现有质量门槛且彼此实质不同", PROMPT)
+        self.assertIn("默认自动筛选两个综合吸引力强", PROMPT)
 
     def test_plugin_launcher_scopes_tools_and_shows_the_90_second_review(self):
         plugin_start = (ROOT.parents[1] / "START-HERE.md").read_text(encoding="utf-8")

@@ -25,14 +25,14 @@ class CurrentWorkflowIntegrityTests(unittest.TestCase):
         self.assertIn("第一优先级内部不设固定类型清单、顺序、权重或分数", editorial)
         self.assertIn("不比较、评分或排名完整成片", editorial)
 
-    def test_complete_pool_precedes_user_selected_opening_generation(self):
+    def test_complete_pool_precedes_automatic_opening_selection(self):
         contract = read("references/runtime-contract.md")
         policy = read("references/clip-selection-policy.md")
-        self.assertLess(contract.index("建立完整信息池"), contract.index("开头候选等待关口"))
+        self.assertLess(contract.index("建立完整信息池"), contract.index("默认自动选择两个质量合格的开头"))
         self.assertLess(contract.index("先只呈现商品身份"), contract.index("确认前不得生成开头候选"))
-        self.assertIn("每个已选开头分别生成一条完整成片", policy)
-        self.assertIn("所有达到现有质量门槛且彼此实质不同", policy)
-        self.assertIn("用户最多选择 3 个候选", policy)
+        self.assertIn("每个实际选定的开头分别生成一条独立完整成片", policy)
+        self.assertIn("识别全部真实、完整且彼此实质不同的开头候选", policy)
+        self.assertIn("候选不足时只生成实际通过质量门槛的数量", policy)
 
     def test_each_plan_starts_from_complete_pool_and_capacity_review_is_explicit(self):
         policy = read("references/clip-selection-policy.md")
@@ -72,7 +72,7 @@ class CurrentWorkflowIntegrityTests(unittest.TestCase):
         manifest = json.loads(read("references/runtime-manifest.json"))
         runtime = ROOT / manifest["runtime_file"]
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.61")
+        self.assertEqual(manifest["skill_version"], "0.4.62")
         self.assertTrue(manifest["source_map"])
         self.assertEqual(text_sha256(runtime), manifest["runtime_sha256"])
         for relative, digest in manifest["source_hashes"].items():

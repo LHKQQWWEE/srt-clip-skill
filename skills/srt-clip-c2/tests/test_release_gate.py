@@ -17,19 +17,41 @@ class ReleaseGateSemanticTests(unittest.TestCase):
         from_codes = lambda codes: "".join(chr(value) for value in codes)
         stale_share = from_codes([22810, 24320, 22836, 20801, 35768, 20849, 20139, 21516, 19968, 26368, 20339, 38057, 23376])
         stale_cap = from_codes([20505, 36873, 26368, 22810, 23637, 31034, 19977, 20010])
-        stale_auto_pick = "AI " + from_codes([40664, 35748, 36873, 25321, 24320, 22836])
+        stale_user_choice = from_codes([31561, 24453, 29992, 25143, 20174, 20505, 36873, 20013, 36873, 25321, 24320, 22836])
         stale_fixed_order = from_codes([20869, 23481, 32467, 26500, 24517, 39035, 25353, 22266, 23450, 27169, 26495])
         for sample, label in (
             (stale_share, "hook_reuse"),
             (stale_cap, "candidate_display_cap"),
-            (stale_auto_pick, "automatic_user_choice"),
+            (stale_user_choice, "user_opening_selection"),
             (stale_fixed_order, "fixed_block_order"),
         ):
             with self.subTest(label=label):
                 self.assertEqual([item[1] for item in release_gate.semantic_conflicts(sample)], [label])
 
-    def test_allows_current_user_cap_and_body_reuse_rules(self):
-        current = "用户最多选择 3 个候选。主体内容可合理复用，但每条成片仍从对应用户所选开头开始。"
+    def test_allows_current_automatic_selection_and_body_reuse_rules(self):
+        current = "AI 默认自动选择两个质量合格的独立开头。主体内容可合理复用，但每条成片仍从对应开头开始。"
+        self.assertEqual(release_gate.semantic_conflicts(current), [])
+
+    def test_detects_retired_user_opening_selection_gate(self):
+        stale = "".join(chr(value) for value in [23637, 31034, 20840, 37096, 21512, 26684, 24320, 22836, 20505, 36873, 21518, 31561, 24453, 29992, 25143, 36873, 25321, 65292, 25104, 29255, 25968, 30001, 29992, 25143, 25152, 36873, 24320, 22836, 25968, 37327, 20915, 23450, 12290])
+        self.assertEqual(
+            [item[1] for item in release_gate.semantic_conflicts(stale)],
+            ["user_opening_selection"],
+        )
+
+    def test_allows_automatic_quality_gated_two_openings(self):
+        current = "AI 自动选择两条质量合格的独立开头；候选不足两条时按现有数量成片，不为凑数降低门槛。"
+        self.assertEqual(release_gate.semantic_conflicts(current), [])
+
+    def test_detects_mechanical_board_value_ranking(self):
+        stale = "".join(chr(value) for value in [27491, 25991, 26495, 22359, 25353, 36141, 20080, 20215, 20540, 30001, 39640, 21040, 20302, 25490, 24207, 65292, 20215, 20540, 26368, 39640, 30340, 26495, 22359, 22266, 23450, 25918, 22312, 24320, 22836, 20043, 21518, 12290])
+        self.assertEqual(
+            [item[1] for item in release_gate.semantic_conflicts(stale)],
+            ["mechanical_board_value_order"],
+        )
+
+    def test_allows_continuity_first_progressive_purchase_value(self):
+        current = "各成片按整片连贯性优先动态编排，保持观看动力并让购买价值自然递进。"
         self.assertEqual(release_gate.semantic_conflicts(current), [])
 
     def test_allows_negated_fixed_template_prohibition(self):
@@ -119,7 +141,7 @@ class ReleaseGateSemanticTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "CHANGELOG.md").write_text(
-                "# Current release\n\n## Skill / Plugin 0.4.61\n\nCurrent.\n\n## Skill / Plugin 0.4." + "46\n\nOld.\n",
+                "# Current release\n\n## Skill / Plugin 0.4.62\n\nCurrent.\n\n## Skill / Plugin 0.4." + "46\n\nOld.\n",
                 encoding="utf-8",
             )
             with patch.object(release_gate, "PLUGIN_ROOT", root):

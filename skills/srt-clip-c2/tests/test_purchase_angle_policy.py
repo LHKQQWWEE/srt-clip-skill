@@ -14,8 +14,8 @@ class PurchaseAnglePolicyTests(unittest.TestCase):
         plugin = ROOT.parents[1]
         manifest = json.loads(read("references/runtime-manifest.json"))
         self.assertEqual((plugin / "VERSION").read_text(encoding="utf-8").strip(), "0.4.7")
-        self.assertEqual(json.loads((plugin / "plugin.json").read_text(encoding="utf-8"))["version"], "0.4.61")
-        self.assertEqual(manifest["skill_version"], "0.4.61")
+        self.assertEqual(json.loads((plugin / "plugin.json").read_text(encoding="utf-8"))["version"], "0.4.62")
+        self.assertEqual(manifest["skill_version"], "0.4.62")
 
     def test_opening_choice_uses_dynamic_customer_motivation(self):
         editorial = read("references/editorial-policy.md")
@@ -28,8 +28,8 @@ class PurchaseAnglePolicyTests(unittest.TestCase):
         self.assertIn("候选池纳入其中全部合格候选", editorial)
         self.assertIn("只有完全不存在合格的第一优先级候选时", editorial)
         self.assertIn("第一优先级内部不设固定类型清单、顺序、权重或分数", editorial)
-        self.assertIn("不替用户选定开头", editorial)
-        self.assertIn("每条成片必须以对应的用户所选开头原话开始", editorial)
+        self.assertIn("默认自动选择两条综合吸引力最强、目标受众共鸣高", editorial)
+        self.assertIn("每条成片必须以对应开头的完整连续语义单元开始", editorial)
         self.assertIn("主体内容可合理复用", editorial)
 
     def test_opening_is_grounded_and_not_fabricated_as_customer_feedback(self):
@@ -38,13 +38,13 @@ class PurchaseAnglePolicyTests(unittest.TestCase):
         self.assertIn("原话支撑", editorial)
         self.assertIn("主播设问", editorial)
 
-    def test_complete_pool_precedes_user_selected_opening_generation(self):
+    def test_complete_pool_precedes_automatic_opening_selection(self):
         contract = read("references/runtime-contract.md")
         policy = read("references/clip-selection-policy.md")
-        self.assertLess(contract.index("建立完整信息池"), contract.index("开头候选等待关口"))
+        self.assertLess(contract.index("建立完整信息池"), contract.index("默认自动选择两个质量合格的开头"))
         self.assertLess(contract.index("先只呈现商品身份"), contract.index("确认前不得生成开头候选"))
-        self.assertIn("用户最多选择 3 个候选", policy)
-        self.assertIn("只为用户选中的开头生成成片", policy)
+        self.assertIn("默认自动选择两条", policy)
+        self.assertIn("只生成实际通过质量门槛的数量", policy)
 
     def test_each_plan_is_independent_and_capacity_review_is_explicit(self):
         policy = read("references/clip-selection-policy.md")

@@ -27,12 +27,13 @@ class SpecialUpgrade046Tests(unittest.TestCase):
                 check=False,
             )
 
-    def test_user_selected_openings_and_capacity_review_are_explicit(self):
+    def test_automatic_openings_and_capacity_review_are_explicit(self):
         policy = (ROOT / "references" / "clip-selection-policy.md").read_text(encoding="utf-8")
         contract = (ROOT / "references" / "runtime-contract.md").read_text(encoding="utf-8")
-        self.assertIn("不设候选识别数或展示数上限", policy)
-        self.assertIn("用户最多选择 3 个候选", policy)
-        self.assertIn("每个已选开头分别生成一条完整成片", policy)
+        self.assertIn("候选识别不设数量上限", policy)
+        self.assertIn("默认自动选择两条", policy)
+        self.assertIn("每个实际选定的开头分别生成一条独立完整成片", policy)
+        self.assertIn("不得为了完成两条而凑数", policy)
         self.assertIn("每条成片先完整覆盖", policy)
         self.assertIn("超过 100 秒须逐条复核", policy)
         self.assertIn("用户选择商品", contract)

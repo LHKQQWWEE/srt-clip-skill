@@ -77,8 +77,8 @@ class LongContextStress(unittest.TestCase):
         self.assertIn("全部目标窗口读完后", long_context)
         self.assertIn("跨窗口重复表达", long_context)
         self.assertIn("全局竞争", long_context)
-        self.assertIn("每个自动选定的开头", long_context)
-        self.assertIn("写稿前完成首次容量优化", long_context)
+        self.assertIn("用户明确选择 1–3 个", long_context)
+        self.assertIn("写出正文前完成首次容量规划", policy)
         self.assertIn("90 秒是有效信息密度目标", policy)
         self.assertIn("超过 100 秒须逐条复核", policy)
 

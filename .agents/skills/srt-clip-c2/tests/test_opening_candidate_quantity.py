@@ -1,165 +1,232 @@
 from __future__ import annotations
 
+import re
 import unittest
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
-POLICY = (ROOT / "references" / "clip-selection-policy.md").read_text(encoding="utf-8")
-CONTRACT = (ROOT / "references" / "runtime-contract.md").read_text(encoding="utf-8")
-FINAL_CHECK = (ROOT / "references" / "final-check.md").read_text(encoding="utf-8")
-EDITORIAL = (ROOT / "references" / "editorial-policy.md").read_text(encoding="utf-8")
-CONSTITUTION = (ROOT / "references" / "ai-first-constitution.md").read_text(encoding="utf-8")
-PROMOTION = (ROOT / "references" / "promotion-policy.md").read_text(encoding="utf-8")
-QUALITY_RUBRIC = (ROOT / "tests" / "quality-rubric.md").read_text(encoding="utf-8")
+EDITORIAL = (ROOT / "references/editorial-policy.md").read_text(encoding="utf-8")
+POLICY = (ROOT / "references/clip-selection-policy.md").read_text(encoding="utf-8")
+CONTRACT = (ROOT / "references/runtime-contract.md").read_text(encoding="utf-8")
+FINAL_CHECK = (ROOT / "references/final-check.md").read_text(encoding="utf-8")
+QUALITY_RUBRIC = (ROOT / "tests/quality-rubric.md").read_text(encoding="utf-8")
+SRT_TEXT = (ROOT / "tests/fixtures/runtime-replay.srt").read_text(encoding="utf-8")
 
-def collect_qualified_candidates(candidates):
-    # The internal candidate pool is uncapped and remains subject to quality gates.
-    return list(candidates)
+QUESTION_LABELS = ("信息缺口是否清楚？", "悬念多久揭晓合适？", "遮住封面和标题后，能否独立留住观众？")
 
 
-def render_clips(selected_openers, bodies, required_points):
-    """Build independent cuts from automatically selected qualified openings."""
+def parse_fixture_srt(text: str) -> dict[str, dict[str, object]]:
+    blocks = re.split(r"\n\s*\n", text.strip())
+    cues: dict[str, dict[str, object]] = {}
+    for block in blocks:
+        lines = block.splitlines()
+        if len(lines) < 3 or "-->" not in lines[1]:
+            continue
+        cue_id = lines[0].strip()
+        start, end = (piece.strip() for piece in lines[1].split("-->"))
+        cues[cue_id] = {"start": _seconds(start), "end": _seconds(end), "text": "\n".join(lines[2:])}
+    return cues
+
+
+def _seconds(timestamp: str) -> Decimal:
+    match = re.fullmatch(r"(\d{2}):(\d{2}):(\d{2}),(\d{3})", timestamp)
+    if not match:
+        raise ValueError(timestamp)
+    hour, minute, second, millis = (int(part) for part in match.groups())
+    return Decimal(hour * 3600 + minute * 60 + second) + Decimal(millis) / 1000
+
+
+SOURCE_CUES = parse_fixture_srt(SRT_TEXT)
+
+
+def candidate(candidate_id: str, cue_ids: list[str], results: list[str], *, value: bool = True, score: int = 0) -> dict[str, object]:
+    return {
+        "id": candidate_id,
+        "title": f"方案 {candidate_id}",
+        "cue_ids": cue_ids,
+        "question_results": results,
+        "opening_value": value,
+        "score": score,
+    }
+
+
+def identify_candidates(items: list[dict[str, object]]) -> list[dict[str, object]]:
+    # Opening value is the inventory gate; three-question results never filter it.
+    return [item for item in items if item["opening_value"]]
+
+
+def status_line(item: dict[str, object], *, recommended_id: str) -> str:
+    results = item["question_results"]
+    passed = sum(result == "passed" for result in results)
+    question_number = {1: "一", 2: "二", 3: "三"}
+    failed = [f"问题{question_number[i]}未通过" for i, result in enumerate(results, 1) if result == "failed"]
+    pending = [f"问题{question_number[i]}待核" for i, result in enumerate(results, 1) if result == "pending"]
+    if pending:
+        marks = [f"【三问：待核（{passed}/3通过）】", *(f"【{mark}】" for mark in pending), *(f"【{mark}】" for mark in failed)]
+    else:
+        marks = [f"【三问：{passed}/3通过】", *(f"【{mark}】" for mark in failed)]
+    if item["id"] == recommended_id:
+        marks.append("【AI推荐】")
+    return " ".join(marks)
+
+
+def duration_seconds(cue_ids: list[str]) -> Decimal:
+    # For this fixture each candidate uses one contiguous source group; SRT spans include gaps.
+    cues = [SOURCE_CUES[cue_id] for cue_id in cue_ids]
+    return Decimal(cues[-1]["end"]) - Decimal(cues[0]["start"])
+
+
+def format_seconds(value: Decimal) -> str:
+    rounded = value.quantize(Decimal("0.1"), rounding=ROUND_HALF_UP)
+    return f"{rounded.normalize()}"
+
+
+def render_candidates(items: list[dict[str, object]], recommended_id: str) -> list[str]:
+    rendered = []
+    for item in items:
+        cues = [SOURCE_CUES[cue_id] for cue_id in item["cue_ids"]]
+        source_ids = item["cue_ids"]
+        source_span = f"#{source_ids[0]}–{source_ids[-1]}" if len(source_ids) > 1 else f"#{source_ids[0]}"
+        estimated = duration_seconds(source_ids) / Decimal("1.2")
+        lines = [f"{item['id']}｜{item['title']}", status_line(item, recommended_id=recommended_id)]
+        lines.extend(str(cue["text"]) for cue in cues)
+        lines.append(f"原始序号 {source_span} · 1.2倍速约{format_seconds(estimated)}秒")
+        rendered.append("\n".join(lines))
+    return rendered
+
+
+def recommend_one(items: list[dict[str, object]]) -> str | None:
+    if not items:
+        return None
+    full_pass = [item for item in items if item["question_results"] == ["passed"] * 3]
+    pool = full_pass or items
+    return max(pool, key=lambda item: item["score"])["id"]
+
+
+def render_clips(candidates: list[dict[str, object]], user_selected_ids: list[str] | None, bodies: dict[str, list[dict[str, object]]], required_points: set[str]) -> list[dict[str, object]]:
+    if user_selected_ids is None:
+        raise RuntimeError("等待用户明确选择开头")
+    if not 1 <= len(user_selected_ids) <= 3:
+        raise ValueError("用户最多选择三个开头")
+    by_id = {item["id"]: item for item in candidates}
     clips = []
-    for opener in selected_openers:
-        body = bodies[opener["id"]]
+    for opener_id in user_selected_ids:
+        opener = by_id[opener_id]
+        body = bodies[opener_id]
         clips.append({
-            "opening_id": opener["id"],
-            "opening_text": opener["开头原话"],
-            "cues": [opener, *body],
+            "opening_id": opener_id,
+            "opening_text": [SOURCE_CUES[cue_id]["text"] for cue_id in opener["cue_ids"]],
+            "opening_review": list(opener["question_results"]),
+            "cues": [*opener["cue_ids"], *[item["id"] for item in body]],
             "blocks": ["opening", *[item["block"] for item in body]],
         })
-    for clip, opener in zip(clips, selected_openers):
-        if clip["cues"][0]["id"] != opener["id"] or clip["cues"][0]["开头原话"] != opener["开头原话"]:
-            raise AssertionError("成片未从对应自动筛选开头开始")
-        if not required_points.issubset({point for item in clip["cues"] for point in item.get("points", set())}):
+    for clip, opener_id in zip(clips, user_selected_ids):
+        if clip["opening_id"] != opener_id:
+            raise AssertionError("成片未从用户选择的对应开头开始")
+        if clip["opening_review"] != by_id[opener_id]["question_results"]:
+            raise AssertionError("用户选择未通过候选时审核状态被改写")
+        if not required_points.issubset({point for item in bodies[opener_id] for point in item.get("points", set())}):
             raise AssertionError("单条成片未覆盖全部有效卖点")
     return clips
 
 
-def read_text(relative):
-    return (ROOT / "references" / relative).read_text(encoding="utf-8")
-
-
 class OpeningCandidateQuantityTests(unittest.TestCase):
-    def test_policy_keeps_internal_candidate_search_uncapped_and_quality_gated(self):
-        self.assertIn("识别全部真实、完整且彼此实质不同的开头候选", POLICY)
-        self.assertIn("候选识别不设数量上限", POLICY)
-        self.assertIn("彼此实质不同", POLICY)
-        self.assertIn("同一开头的轻微改写或实质相同表达不得包装成多个候选", POLICY)
-        self.assertIn("默认自动选择两条", POLICY)
-        self.assertIn("只生成实际通过质量门槛的数量", POLICY)
-        self.assertIn("不凑数", POLICY)
-        self.assertIn("默认自动筛选两个", FINAL_CHECK)
-        self.assertIn("默认自动选择两个", CONSTITUTION)
-        self.assertIn("自动选择两条综合吸引力", EDITORIAL)
-
-    def test_all_qualified_candidate_count_cases(self):
-        for count in (0, 1, 3, 5, 10):
-            with self.subTest(candidate_count=count):
-                candidates = [
-                    {
-                        "id": index,
-                        "方案名称": f"方案 {index + 1}",
-                        "开头原话": f"合格且互不重复的原话 {index + 1}",
-                        "原始 SRT 序号": str(index + 1),
-                        "预估时长": "3 秒",
-                        "quality_pass": True,
-                    }
-                    for index in range(count)
-                ]
-                qualified = [candidate for candidate in candidates if candidate["quality_pass"]]
-                collected = collect_qualified_candidates(qualified)
-                self.assertEqual(len(collected), count)
-                self.assertEqual([item["id"] for item in collected], list(range(count)))
-
-    def test_opening_selection_is_qualitative_and_prefers_an_alternate_entry_without_a_quota(self):
-        self.assertIn("选择依赖整体语义判断，不使用固定权重或评分", POLICY)
-        self.assertIn("第二条开头优先考虑不同的观看入口", EDITORIAL)
-        self.assertIn("不强制选择不同类型", EDITORIAL)
-        self.assertIn("不得为了形式差异放弃质量更高的候选", EDITORIAL)
-
-    def test_roles_promotion_and_quality_rubric_follow_automatically_selected_openings(self):
-        self.assertIn("依据每条自动筛选开头分别编排成片", CONTRACT)
-        self.assertIn("当前成片对应的自动选定开头", PROMOTION)
-        self.assertIn("每条实际生成成片均从对应自动选定开头开始", PROMOTION)
-        self.assertIn("默认自动选择两个质量合格且各自可支撑独立完整成片的开头", QUALITY_RUBRIC)
-        self.assertIn("候选不足时凑数、降低门槛", QUALITY_RUBRIC)
-        self.assertIn("等待用户选开头", QUALITY_RUBRIC)
-        self.assertIn("开头候选自动质量筛选与观看入口偏好", QUALITY_RUBRIC)
-        self.assertNotIn("四字段候选选择流程", QUALITY_RUBRIC)
-        self.assertIn("每个实际选定的开头分别生成一条独立完整成片", POLICY)
-        self.assertIn("每个实际选定的开头分别生成一条独立完整成片", CONTRACT)
-        retired_display_rule = "".join(chr(value) for value in [20505, 36873, 23383, 27573, 36229, 20986, 26041, 26696, 21517, 31216])
-        retired_opening_cap = "".join(chr(value) for value in [29992, 25143, 19968, 27425, 36873, 25321, 36229, 36807, 19977, 20010])
-        self.assertNotIn(retired_display_rule, QUALITY_RUBRIC)
-        self.assertNotIn(retired_opening_cap, QUALITY_RUBRIC)
-
-    def test_each_auto_selected_opening_starts_an_independent_cut_with_full_coverage(self):
-        openers = [
-            {"id": "A", "开头原话": "这件上身特别利落", "points": {"fit"}},
-            {"id": "B", "开头原话": "这块面料很有垂感", "points": {"fabric"}},
+    def setUp(self):
+        # Exact cue text and timings come from the bundled six-cue SRT regression fixture.
+        self.candidates = [
+            candidate("A", ["1", "2"], ["passed", "passed", "passed"], score=4),
+            candidate("B", ["3"], ["passed", "failed", "passed"], score=9),
+            candidate("C", ["5"], ["passed", "failed", "failed"], score=8),
         ]
+
+    def test_A_all_opening_value_candidates_remain_visible_with_individual_three_question_results(self):
+        visible = identify_candidates(self.candidates)
+        self.assertEqual([item["id"] for item in visible], ["A", "B", "C"])
+        self.assertEqual([sum(value == "passed" for value in item["question_results"]) for item in visible], [3, 2, 1])
+        self.assertIn("每个候选必须分别、完整执行以下三个原有问题", EDITORIAL)
+        self.assertIn("三问未全部通过、部分通过、全部未通过或待核", EDITORIAL)
+        self.assertLess(EDITORIAL.index(QUESTION_LABELS[0]), EDITORIAL.index(QUESTION_LABELS[1]))
+        self.assertLess(EDITORIAL.index(QUESTION_LABELS[1]), EDITORIAL.index(QUESTION_LABELS[2]))
+        self.assertTrue(all(EDITORIAL.count(label) == 1 for label in QUESTION_LABELS))
+
+    def test_B_single_full_pass_does_not_hide_other_opening_value_candidates(self):
+        visible = identify_candidates(self.candidates)
+        self.assertEqual(recommend_one(visible), "A")
+        self.assertEqual(len(visible), 3)
+        self.assertIn("默认两条视频是产出目标", POLICY)
+        self.assertIn("候选不足两个、没有 3/3 候选或用户只选一个/三个时，不得凑数", POLICY)
+
+    def test_C_no_full_pass_still_recommends_one_honestly_without_quota_filling(self):
+        items = [candidate("B", ["3"], ["passed", "failed", "passed"], score=2), candidate("C", ["5"], ["passed", "failed", "failed"], score=8)]
+        self.assertEqual(recommend_one(items), "C")
+        cards = render_candidates(items, "C")
+        self.assertEqual(sum("【AI推荐】" in card for card in cards), 1)
+        self.assertIn("【三问：1/3通过】 【问题二未通过】 【问题三未通过】", cards[1])
+        self.assertNotIn("3/3通过", "\n".join(cards))
+
+    def test_D_uncertain_transcription_stays_original_and_pending_never_passes(self):
+        original_text = SOURCE_CUES["4"]["text"]
+        uncertain = candidate("D", ["4"], ["passed", "pending", "failed"], score=5)
+        card = render_candidates([uncertain], "D")[0]
+        self.assertIn(original_text, card)
+        self.assertIn("【三问：待核（1/3通过）】 【问题二待核】 【问题三未通过】", card)
+        self.assertNotIn("问题二通过", card)
+        self.assertEqual(SOURCE_CUES["4"]["text"], original_text)
+
+    def test_E_user_choice_of_one_two_or_three_controls_cut_count_without_auto_selection(self):
+        bodies = {item["id"]: [{"id": f"{item['id']}-body", "block": f"body-{item['id']}", "points": {"fit", "fabric"}}] for item in self.candidates}
+        required = {"fit", "fabric"}
+        with self.assertRaisesRegex(RuntimeError, "等待用户"):
+            render_clips(self.candidates, None, bodies, required)
+        for selection in (["A"], ["A", "B"], ["A", "B", "C"]):
+            clips = render_clips(self.candidates, list(selection), bodies, required)
+            self.assertEqual(len(clips), len(selection))
+            self.assertEqual([clip["opening_id"] for clip in clips], selection)
+        selected_unrecommended = render_clips(self.candidates, ["B"], bodies, required)
+        self.assertEqual(selected_unrecommended[0]["opening_id"], "B")
+        self.assertEqual(selected_unrecommended[0]["opening_review"], ["passed", "failed", "passed"])
+
+    def test_F_display_is_compact_complete_source_mapped_and_uses_full_candidate_duration(self):
+        cards = render_candidates(self.candidates, "A")
+        self.assertEqual(len(cards), 3)
+        first = cards[0].splitlines()
+        self.assertEqual(first[0], "A｜方案 A")
+        self.assertEqual(first[1], "【三问：3/3通过】 【AI推荐】")
+        self.assertEqual(first[2], SOURCE_CUES["1"]["text"])
+        self.assertEqual(first[3], SOURCE_CUES["2"]["text"])
+        self.assertEqual(first[4], "原始序号 #1–2 · 1.2倍速约1.7秒")
+        self.assertEqual(sum(card.count("AI推荐") for card in cards), 1)
+        self.assertFalse(any("审核表" in card or "问题一、问题二、问题三" in card for card in cards))
+        self.assertNotIn("...", "\n".join(cards))
+        for cue_id in ("3", "5"):
+            self.assertIn(SOURCE_CUES[cue_id]["text"], "\n".join(cards))
+        self.assertIn("原始累计时长 ÷ 1.2", EDITORIAL)
+
+    def test_candidate_identification_is_uncapped_and_excludes_only_no_value_content(self):
+        items = [candidate(str(i), ["3"], ["failed"] * 3, value=True) for i in range(12)]
+        items += [candidate("body", ["4"], ["passed"] * 3, value=False)]
+        self.assertEqual(len(identify_candidates(items)), 12)
+        self.assertNotIn("body", [item["id"] for item in identify_candidates(items)])
+
+    def test_independent_complete_cuts_keep_full_coverage_and_opening_specific_order(self):
+        openers = [candidate("A", ["1", "2"], ["passed"] * 3), candidate("B", ["3"], ["failed"] * 3)]
         bodies = {
-            "A": [
-                {"id": "A2", "block": "fit-proof", "points": {"fit-proof"}},
-                {"id": "A3", "block": "fabric", "points": {"fabric"}},
-                {"id": "A4", "block": "fabric-proof", "points": {"fabric-proof"}},
-            ],
-            "B": [
-                {"id": "B2", "block": "fabric-proof", "points": {"fabric-proof"}},
-                {"id": "B3", "block": "fit", "points": {"fit"}},
-                {"id": "B4", "block": "fit-proof", "points": {"fit-proof"}},
-            ],
+            "A": [{"id": "A-fit", "block": "fit", "points": {"fit"}}, {"id": "A-fabric", "block": "fabric", "points": {"fabric"}}],
+            "B": [{"id": "B-fabric", "block": "fabric", "points": {"fabric"}}, {"id": "B-fit", "block": "fit", "points": {"fit"}}],
         }
-        required = {"fit", "fit-proof", "fabric", "fabric-proof"}
-        clips = render_clips(openers, bodies, required)
-        self.assertEqual(len(clips), len(openers))
-        for clip, opener in zip(clips, openers):
-            self.assertEqual(clip["cues"][0]["id"], opener["id"])
-            self.assertEqual(clip["cues"][0]["开头原话"], opener["开头原话"])
-            self.assertEqual({point for cue in clip["cues"] for point in cue.get("points", set())}, required)
-        self.assertNotEqual(clips[0]["blocks"], clips[1]["blocks"])
+        clips = render_clips(openers, ["A", "B"], bodies, {"fit", "fabric"})
+        self.assertEqual(clips[0]["blocks"], ["opening", "fit", "fabric"])
+        self.assertEqual(clips[1]["blocks"], ["opening", "fabric", "fit"])
+        self.assertEqual(clips[1]["opening_review"], ["failed"] * 3)
+        self.assertIn("用户实际选择几个开头，分别生成几条独立完整成片", POLICY)
 
-    def test_internal_opening_rules_and_open_hook_criteria_remain(self):
-        self.assertIn("开放式观看动力优先级", EDITORIAL)
-        self.assertIn("前 2 秒", EDITORIAL)
-        self.assertIn("前 5 秒", EDITORIAL)
-        self.assertIn("候选池纳入其中全部合格候选", EDITORIAL)
-
-    def test_automatically_selects_two_complete_quality_passed_openings(self):
-        self.assertIn("默认自动选择两条", POLICY, "default must select two openers automatically")
-        self.assertIn("完整、独立成立", EDITORIAL, "openers must stand alone")
-        self.assertIn("综合吸引力最强", EDITORIAL, "selection must prioritize overall attraction")
-        self.assertIn("候选识别不设数量上限", POLICY, "candidate search must stay uncapped")
-        self.assertIn("只有一个合格开头", POLICY, "one qualified opener must remain a valid result")
-        self.assertIn("不得为了完成两条而凑数", POLICY, "do not lower quality to fill a second cut")
-        self.assertNotIn("每个候选只显示四项", POLICY, "user-facing candidate display is retired")
-        self.assertNotIn("等待用户从完整候选中选择", POLICY, "the opener-selection pause is retired")
-
-    def test_distinct_viewing_entries_are_preferred_without_type_quota(self):
-        self.assertIn("优先考虑不同的观看入口", EDITORIAL, "prefer two distinct viewing entrances")
-        self.assertIn("不强制选择不同类型", EDITORIAL, "do not enforce opening types")
-        self.assertIn("不得为了形式差异", EDITORIAL, "type diversity cannot lower quality")
-
-    def test_whole_video_flow_precedes_mechanical_section_value_order(self):
-        self.assertIn("整条视频连贯性优先", POLICY, "continuity must lead section ordering")
-        self.assertIn("保持观看动力与购买价值递进", POLICY, "maintain viewing momentum and purchase progression")
-        self.assertIn("不按板块价值高低机械排序", POLICY, "do not rank boards mechanically by value")
-        self.assertIn("相邻板块", POLICY, "ordering must consider adjacent-board transitions")
-
-    def test_each_selected_opening_starts_an_independent_complete_cut(self):
-        self.assertIn("每个实际选定的开头分别生成一条独立完整成片", POLICY, "each actually selected opener must create a separate cut")
-        self.assertIn("每条成片都必须从对应开头开始", POLICY, "each cut must start at its own opening")
-        self.assertIn("不能只是替换开头", POLICY, "body selection must be independent")
-        self.assertIn("独立覆盖全部有效卖点", POLICY, "each cut must cover all valid selling points")
-        self.assertIn("促单仍置于最后", POLICY, "promotion must remain last")
-
-    def test_opening_selection_keeps_one_ai_pass_and_one_final_review(self):
-        constitution = read_text("ai-first-constitution.md")
-        self.assertIn("同一 AI", constitution, "retain the single-AI boundary")
-        self.assertIn("一次语义分析和一次终检", constitution, "retain one analysis and one final review")
-        self.assertNotIn("开头选择是对话中" + "必要", constitution, "the opener is no longer a user decision gate")
+    def test_display_checkpoint_stops_before_full_cut_compilation(self):
+        self.assertIn("等待用户明确选择 1–3 个开头", CONTRACT)
+        self.assertIn("用户选择前不得自动选中", CONTRACT)
+        self.assertIn("正式成片", POLICY)
+        self.assertIn("只推荐一个最佳开头", FINAL_CHECK)
+        self.assertIn("默认两条目标不得用于自动选择", QUALITY_RUBRIC)
 
 
 if __name__ == "__main__":

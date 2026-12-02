@@ -20,19 +20,20 @@ class RuntimeContractTests(unittest.TestCase):
     def test_opening_compares_dynamic_hook_candidates_only(self):
         editorial = read("references/editorial-policy.md")
         self.assertIn("动态顾客心理驱动钩子机制", editorial)
-        self.assertIn("候选识别只评估开头本身", editorial)
+        self.assertIn("候选识别只判断真实原话是否对目标商品具有开头使用价值", editorial)
         self.assertIn("开放式观看动力优先级", editorial)
-        self.assertIn("候选池纳入其中全部合格候选", editorial)
-        self.assertIn("只有完全不存在合格的第一优先级候选时", editorial)
-        self.assertIn("候选识别不设数量上限", editorial)
-        self.assertIn("主体内容可合理复用", editorial)
+        self.assertIn("不缩小候选识别或展示范围", editorial)
+        self.assertIn("开放式观看动力优先级用于理解和比较入口吸引力", editorial)
+        self.assertIn("候选识别数量不设上限", editorial)
+        self.assertIn("三问审核", editorial)
+        self.assertIn("主体素材可以合理复用", read("references/clip-selection-policy.md"))
         self.assertIn("不比较、评分或排名完整成片", editorial)
 
-    def test_pool_is_complete_before_plan_count_and_generation(self):
+    def test_pool_and_user_choice_precede_generation(self):
         contract = read("references/runtime-contract.md")
-        self.assertLess(contract.index("建立完整信息池"), contract.index("默认自动选择两个质量合格的开头"))
+        self.assertLess(contract.index("建立完整信息池"), contract.index("等待用户明确选择 1–3 个开头"))
         self.assertLess(contract.index("等待用户选择商品"), contract.index("确认后才为所选商品生成开头候选"))
-        self.assertIn("默认自动选择两个质量合格的开头", contract)
+        self.assertIn("等待用户明确选择 1–3 个开头", contract)
         self.assertIn("整条视频连贯性优先", contract)
         self.assertIn("观看动力与购买价值递进", contract)
 
@@ -73,7 +74,7 @@ class RuntimeContractTests(unittest.TestCase):
 
     def test_schema_describes_one_record_per_generated_plan(self):
         schema = json.loads(read("scripts/selection.schema.json"))
-        self.assertIn("one actual automatically selected final cut", schema["description"])
+        self.assertIn("one final cut that starts with an opening the user explicitly selected", schema["description"])
         self.assertIn("Routine SRT execution never calls this JSON schema or Python tools", schema["description"])
         self.assertIn("opening_choice", schema["properties"])
         self.assertIn("plan_core", schema["properties"])

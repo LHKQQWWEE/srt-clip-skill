@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.63"
+EXPECTED_SKILL = "0.4.64"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -49,15 +49,15 @@ _CANDIDATE_CAP = re.compile(
     r"|(?:最多|至多|上限).{0,12}(?:识别|筛选|展示|显示|输出).{0,14}(?:三个|3\s*个|三项|3\s*项)",
     re.IGNORECASE,
 )
-_USER_OPENING_SELECTION = re.compile(
-    r"等待用户(?:从[^。！？；;!?]{0,16})?(?:选择|挑选|选定)(?:[^。！？；;!?]{0,10})?(?:开头|候选)"
-    r"|用户(?:最多|至多)(?:选择|挑选)(?:三个|3\s*个)"
-    r"|用户选择后.{0,24}(?:每个已选开头|已选开头|开头各生成|各生成一条)"
-    r"|用户选择几个开头.{0,24}(?:生成|对应)"
-    r"|用户所选开头.{0,12}(?:决定|确定|对应)"
-    r"|(?:每条|各条)从对应用户所选开头"
-    r"|由用户决定选择哪些开头"
-    r"|开头选择.{0,16}(?:必要|决策)关口",
+_AUTO_OPENING_SELECTION = re.compile(
+    r"(?:AI|人工智能|系统|模型|默认|默认规则)?[^。！？；;!?]{0,12}(?:自动|自行)(?:筛选|选择|选中)(?:[^。！？；;!?]{0,12})(?:开头|候选)"
+    r"|(?:defaultto|automaticallyselects?)(?:two|2)(?:openings?|hooks?)",
+    re.IGNORECASE,
+)
+_FAILED_OPENING_HIDDEN = re.compile(
+    r"(?:未通过|不通过|未全部通过|未全通过)的(?:开头)?候选.{0,12}(?:直接)?(?:淘汰|隐藏|排除|不展示)"
+    r"|(?:只|仅)(?:展示|保留|识别|输出)(?:三问)?(?:全部通过|全通过|3/3)(?:的)?(?:开头)?候选"
+    r"|(?:只|仅)(?:展示|保留|输出)(?:三问)?(?:3/3|全部通过|全通过)候选",
     re.IGNORECASE,
 )
 _MECHANICAL_BOARD_VALUE_ORDER = re.compile(
@@ -102,6 +102,19 @@ def normalized_sha256(data: bytes) -> str:
     return hashlib.sha256(data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")).hexdigest()
 
 
+def _negated_action(clause: str, label: str) -> bool:
+    if label == "automatic_opening_selection":
+        action = re.search(r"(?:自动|自行)(?:筛选|选择|选中)", clause)
+    elif label == "hide_failed_opening_candidate":
+        action = re.search(r"(?:淘汰|隐藏|排除|不展示)", clause)
+    else:
+        return False
+    if not action:
+        return False
+    prefix = clause[:action.start()]
+    return bool(re.search(r"(?:不得|不应|不许|不要|不能|不可|不允许|不可以|禁止|避免)[^。！？；;!?]{0,14}$", prefix))
+
+
 def semantic_conflicts(text: str) -> list[tuple[int, str, str]]:
     """Return positive claims that revive a retired selection or structure rule."""
     conflicts = []
@@ -115,7 +128,8 @@ def semantic_conflicts(text: str) -> list[tuple[int, str, str]]:
             candidates = (
                 ("hook_reuse", _MULTI_HOOK_SHARE),
                 ("candidate_display_cap", _CANDIDATE_CAP),
-                ("user_opening_selection", _USER_OPENING_SELECTION),
+                ("automatic_opening_selection", _AUTO_OPENING_SELECTION),
+                ("hide_failed_opening_candidate", _FAILED_OPENING_HIDDEN),
                 ("mechanical_board_value_order", _MECHANICAL_BOARD_VALUE_ORDER),
                 ("fixed_block_order", _FIXED_BLOCK_ORDER),
                 ("duration_cap", _DURATION_CAP),
@@ -123,7 +137,7 @@ def semantic_conflicts(text: str) -> list[tuple[int, str, str]]:
             )
             for label, pattern in candidates:
                 match = pattern.search(clause)
-                if match and not _DIRECT_NEGATION.search(clause[: match.start()]):
+                if match and not (_DIRECT_NEGATION.search(clause[: match.start()]) or _negated_action(clause, label)):
                     conflicts.append((line_number, label, clause.strip()))
             for match in _VERSION_MENTION.finditer(clause):
                 version = tuple(int(part) for part in match.group(1).split("."))
@@ -145,11 +159,12 @@ def assert_current_test_contract() -> None:
     tests = SKILL_ROOT / "tests"
     required = {
         "test_opening_candidate_quantity.py": (
-            "test_automatically_selects_two_complete_quality_passed_openings",
-            "test_distinct_viewing_entries_are_preferred_without_type_quota",
-            "test_whole_video_flow_precedes_mechanical_section_value_order",
-            "test_each_selected_opening_starts_an_independent_complete_cut",
-            "test_opening_selection_keeps_one_ai_pass_and_one_final_review",
+            "test_A_all_opening_value_candidates_remain_visible_with_individual_three_question_results",
+            "test_B_single_full_pass_does_not_hide_other_opening_value_candidates",
+            "test_C_no_full_pass_still_recommends_one_honestly_without_quota_filling",
+            "test_D_uncertain_transcription_stays_original_and_pending_never_passes",
+            "test_E_user_choice_of_one_two_or_three_controls_cut_count_without_auto_selection",
+            "test_F_display_is_compact_complete_source_mapped_and_uses_full_candidate_duration",
         ),
         "test_confirmed_workflow.py": ("test_mixed_dynamic_cues_remain_atomic_for_source_and_timing_verification", "test_04_text_only_context_tracks_event_lifecycle", "test_immutable_cue_records_bind_id_text_and_exact_duration", "test_any_text_or_final_sequence_mismatch_fails"),
         "test_duplicate_expression_policy.py": ("test_differently_worded_generic_praise_competes_for_one_best_line", "test_useful_information_can_continue_past_90_seconds_without_hard_cut"),
@@ -158,8 +173,9 @@ def assert_current_test_contract() -> None:
         "test_release_gate.py": (
             "test_unrelated_negation_does_not_hide_a_retired_candidate_cap",
             "test_detects_retired_duration_and_closing_activity_rules_in_plain_chinese",
-            "test_stale_phase_plan_is_blocked_from_current_release_source",
-            "test_stale_runtime_policy_markers_are_blocked",
+            "test_blocks_automatic_opening_selection_and_failed_candidate_hiding",
+            "test_allows_user_owned_choice_and_full_candidate_display",
+            "test_inactive_historical_material_does_not_block_current_runtime",
             "test_detects_retired_whole_clip_speed_and_hook_only_variants",
             "test_semantic_scan_excludes_gitignored_superpowers_work_notes",
         ),
@@ -234,37 +250,37 @@ def assert_current_test_contract() -> None:
             if any(token in text for token in stale_tokens):
                 raise ValueError(f"test references a retired historical artifact: {path.relative_to(SKILL_ROOT)}")
     opener_test = (tests / "test_opening_candidate_quantity.py").read_text(encoding="utf-8")
-    for phrase in ("def render_clips", "clip[\"cues\"][0][\"id\"]", "全部有效卖点"):
+    for phrase in ("def render_candidates", "def render_clips", "等待用户明确选择开头", "全部有效卖点"):
         if phrase not in opener_test:
             raise ValueError(f"opening regression assertions missing: {phrase}")
 
 
 def assert_no_historical_package_files() -> None:
-    for path in PLUGIN_ROOT.rglob("*"):
-        if not path.is_file():
-            continue
-        relative = path.relative_to(PLUGIN_ROOT)
-        components = {component.casefold() for component in relative.parts}
-        if components & {"history", "historical", "acceptance", "archive"}:
-            raise ValueError(f"historical directory/file remains in release source: {relative}")
-        if relative.as_posix().casefold().startswith("docs/superpowers/plans/"):
-            raise ValueError(f"historical plan remains in release source: {relative}")
-        if path.is_file() and (path.suffix.lower() == ".zip" or re.search(r"(?:old|legacy|history|release-acceptance).*\.(?:md|txt)$", path.name, re.I)):
-            raise ValueError(f"historical archive or report remains in release source: {relative}")
+    """Keep inactive history intact, but never include it in the active runtime graph."""
+    manifest_path = SKILL_ROOT / "references/runtime-manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    active_paths = ["SKILL.md", manifest.get("runtime_file", "")]
+    active_paths.extend(manifest.get("source_files", []))
+    active_paths.extend(manifest.get("summary_files", []))
+    active_paths.extend(manifest.get("optional_summary_files", []))
+    for raw in active_paths:
+        relative = str(raw).replace("\\", "/")
+        lowered = relative.casefold()
+        if any(part in lowered.split("/") for part in ("history", "historical", "archive", "acceptance")) or lowered.startswith("docs/superpowers/plans/"):
+            raise ValueError(f"inactive historical material is referenced by the active runtime: {relative}")
     changelog = PLUGIN_ROOT / "CHANGELOG.md"
     if changelog.is_file():
-        releases = re.findall(r"(?m)^## Skill / Plugin (\d+\.\d+\.\d+)", changelog.read_text(encoding="utf-8"))
-        if releases and releases != [EXPECTED_SKILL]:
-            raise ValueError("historical version entries remain in the current changelog")
-    references = PLUGIN_ROOT / "skills" / "srt-clip-c2" / "references"
+        headings = re.findall(r"(?m)^## Skill / Plugin (\d+\.\d+\.\d+)", changelog.read_text(encoding="utf-8"))
+        if headings and headings[0] != EXPECTED_SKILL:
+            raise ValueError("the first changelog entry is not the current release")
+    active_sources = [SKILL_ROOT / str(item) for item in active_paths if item and not any(char in str(item) for char in "*?[")]
     stale_markers = ("0.4." + "43", "0.4." + "44", "old-" + "dictionary", "第三" + "阶段")
-    if references.is_dir():
-        for path in references.rglob("*"):
-            if path.is_file() and path.suffix.lower() in {".md", ".json"}:
-                content = path.read_text(encoding="utf-8")
-                for marker in stale_markers:
-                    if marker in content:
-                        raise ValueError(f"stale rule/version marker remains in release source: {path.relative_to(PLUGIN_ROOT)}")
+    for path in active_sources:
+        if path.is_file() and path.suffix.lower() in {".md", ".json"}:
+            content = path.read_text(encoding="utf-8")
+            for marker in stale_markers:
+                if marker in content:
+                    raise ValueError(f"stale rule/version marker remains in active source: {path.relative_to(PLUGIN_ROOT)}")
 
 
 def assert_versions_and_generated_files() -> None:
@@ -370,7 +386,11 @@ def semantic_surface_paths() -> list[Path]:
         and "__pycache__" not in path.parts
         and ".git" not in path.parts
         and ".superpowers" not in path.parts
+        and not ({component.casefold() for component in path.relative_to(PLUGIN_ROOT).parts} & {"archive", "history", "historical", "acceptance"})
+        and not path.relative_to(PLUGIN_ROOT).as_posix().casefold().startswith("docs/superpowers/plans/")
         and path.name != "release_gate.py"
+        # This regression file intentionally synthesizes retired phrases as adversarial inputs.
+        and path.name != "test_release_gate.py"
     ]
 
 
@@ -403,15 +423,21 @@ def assert_semantic_surfaces() -> None:
     selection = (SKILL_ROOT / "references/clip-selection-policy.md").read_text(encoding="utf-8")
     final_check = (SKILL_ROOT / "references/final-check.md").read_text(encoding="utf-8")
     for text, phrase, source in (
-        (editorial, "默认自动选择两条综合吸引力最强、目标受众共鸣高且质量达标的开头", "editorial-policy.md"),
-        (editorial, "候选须完整、独立成立且能够支撑各自的独立完整成片", "editorial-policy.md"),
-        (editorial, "开头筛选只比较完整候选单元的质量", "editorial-policy.md"),
+        (editorial, "识别所有确有开头使用价值的候选", "editorial-policy.md"),
+        (editorial, "候选识别与三问审核是两个独立判断", "editorial-policy.md"),
+        (editorial, "每个候选必须分别、完整执行以下三个原有问题", "editorial-policy.md"),
+        (editorial, "AI 必须综合比较全部有开头价值的候选，并且只推荐一个最佳候选", "editorial-policy.md"),
+        (editorial, "展示全部候选和一个推荐后，停止开头选择流程并等待用户明确选择 1–3 个开头", "editorial-policy.md"),
+        (editorial, "候选展示严格沿用简洁列表结构", "editorial-policy.md"),
+        (editorial, "默认两条视频只是产出目标", "editorial-policy.md"),
+        (editorial, "候选识别只判断真实原话是否对目标商品具有开头使用价值", "editorial-policy.md"),
+        (editorial, "后文是否实际承接和兑现按第二问审核", "editorial-policy.md"),
         (editorial, "不比较、评分或排名完整成片", "editorial-policy.md"),
-        (editorial, "优先考虑不同的观看入口", "editorial-policy.md"),
-        (editorial, "不得为了形式差异放弃质量更高的候选", "editorial-policy.md"),
-        (editorial, "每条成片必须以对应开头的完整连续语义单元开始", "editorial-policy.md"),
-        (selection, "候选识别不设数量上限", "clip-selection-policy.md"),
-        (selection, "默认自动选择两条质量最高且各自具备独立成片能力", "clip-selection-policy.md"),
+        (editorial, "每个用户选定的入口", "editorial-policy.md"),
+        (selection, "识别数量不设上限", "clip-selection-policy.md"),
+        (selection, "用户实际选择几个开头，分别生成几条独立完整成片", "clip-selection-policy.md"),
+        (selection, "用户自主选择是唯一新增交互关口", "clip-selection-policy.md"),
+        (selection, "默认两条视频是产出目标", "clip-selection-policy.md"),
         (selection, "每条成片先完整覆盖信息池内全部有效卖点", "clip-selection-policy.md"),
         (selection, "整条视频连贯性优先，整块动态排列板块之间的顺序", "clip-selection-policy.md"),
         (selection, "保持观看动力与购买价值递进", "clip-selection-policy.md"),
@@ -425,7 +451,7 @@ def assert_semantic_surfaces() -> None:
         (selection, "折算后 90 秒是有效信息密度目标", "clip-selection-policy.md"),
         (selection, "100 秒可作为可接受参考", "clip-selection-policy.md"),
         (selection, "不得自动截断", "clip-selection-policy.md"),
-        (final_check, "每条成片是否从对应自动筛选开头的完整连续语义单元起始", "final-check.md"),
+        (final_check, "未等待用户选择即成片", "final-check.md"),
     ):
         if phrase not in text:
             raise ValueError(f"required active rule missing from {source}: {phrase}")

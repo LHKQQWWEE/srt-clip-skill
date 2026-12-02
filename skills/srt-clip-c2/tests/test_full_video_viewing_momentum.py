@@ -55,7 +55,9 @@ class FullVideoViewingMomentumTests(unittest.TestCase):
         final_check = read("references/final-check.md")
         self.assertIn("一个 AI、一次语义分析、一次终检", runtime)
         self.assertIn("最终输出仍只有原五部分", final_check)
-        self.assertIn("不生成固定曲线、结构或日常额外交付", skill)
+        editorial = read("references/editorial-policy.md")
+        self.assertIn("不得强制情绪持续上涨、固定高潮数量/位置、定时钩子、反转、故事或悬念", editorial)
+        self.assertIn("不新增运行阶段、推理轮次或工具依赖", editorial)
 
     def test_boundary_matrix_covers_requested_direct_and_indirect_cases(self):
         cases = read("tests/full-video-viewing-momentum-cases.md")

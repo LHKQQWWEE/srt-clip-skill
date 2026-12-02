@@ -1,6 +1,11 @@
 # C2 Universal Current Release
 
-## Skill / Plugin 0.4.63 / Core 0.4.7
+## Skill / Plugin 0.4.64 / Core 0.4.7
+
+- Separated opening-value candidate identification from the unchanged three-question quality review; every candidate is reviewed independently and remains visible with an honest pass/fail/pending state.
+- Removed AI auto-selection. AI compares all visible candidates, recommends one, and waits for the user to select one to three openings before any full-cut planning.
+- Made the default two-video target subordinate to opening quality and user choice; each selected opening still receives its own complete independent cut.
+- Added regression coverage for mixed review states, no-3/3 cases, transcription uncertainty, exact candidate display, and user-selected cut counts.
 
 - Added the three opening checks: a clear information gap, reasonable suspense timing based on the selected cut's later content, and standalone appeal with the cover and title hidden. Kept the 2-second/5-second reference and complete-semantic-unit rules.
 - Clarified that concern-based hooks need an immediate, source-supported purchase reason; a direct negative confirmation such as “会显肚子” is not a standalone opener. Real wearing limits may still be stated in the body.

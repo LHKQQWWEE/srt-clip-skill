@@ -19,20 +19,21 @@ class CurrentWorkflowIntegrityTests(unittest.TestCase):
     def test_opening_only_comparison_uses_dynamic_customer_motivation(self):
         editorial = read("references/editorial-policy.md")
         self.assertIn("动态顾客心理驱动钩子机制", editorial)
-        self.assertIn("候选识别只评估开头本身", editorial)
+        self.assertIn("候选识别只判断真实原话是否对目标商品具有开头使用价值", editorial)
         self.assertIn("开放式观看动力优先级", editorial)
-        self.assertIn("候选池纳入其中全部合格候选", editorial)
+        self.assertIn("不缩小候选识别或展示范围", editorial)
         self.assertIn("第一优先级内部不设固定类型清单、顺序、权重或分数", editorial)
         self.assertIn("不比较、评分或排名完整成片", editorial)
 
-    def test_complete_pool_precedes_automatic_opening_selection(self):
+    def test_complete_pool_precedes_review_recommendation_and_user_choice(self):
         contract = read("references/runtime-contract.md")
         policy = read("references/clip-selection-policy.md")
-        self.assertLess(contract.index("建立完整信息池"), contract.index("默认自动选择两个质量合格的开头"))
+        self.assertLess(contract.index("建立完整信息池"), contract.index("识别所有确有开头使用价值的真实候选"))
+        self.assertLess(contract.index("等待用户明确选择 1–3 个开头"), contract.index("用户选择几个开头，就生成几条独立完整成片"))
         self.assertLess(contract.index("先只呈现商品身份"), contract.index("确认前不得生成开头候选"))
-        self.assertIn("每个实际选定的开头分别生成一条独立完整成片", policy)
-        self.assertIn("识别全部真实、完整且彼此实质不同的开头候选", policy)
-        self.assertIn("候选不足时只生成实际通过质量门槛的数量", policy)
+        self.assertIn("用户实际选择几个开头，分别生成几条独立完整成片", policy)
+        self.assertIn("候选识别不得以三问通过为资格条件", policy)
+        self.assertIn("默认两条视频是产出目标", policy)
 
     def test_each_plan_starts_from_complete_pool_and_capacity_review_is_explicit(self):
         policy = read("references/clip-selection-policy.md")
@@ -66,13 +67,13 @@ class CurrentWorkflowIntegrityTests(unittest.TestCase):
     def test_only_actual_emitted_plans_receive_final_audit(self):
         check = read("references/final-check.md")
         self.assertIn("只对实际写出的成片执行终检", check)
-        self.assertNotIn("应暂停等待选择", check)
+        self.assertIn("等待用户选择", check)
 
     def test_runtime_manifest_hashes_and_versions_are_current(self):
         manifest = json.loads(read("references/runtime-manifest.json"))
         runtime = ROOT / manifest["runtime_file"]
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.63")
+        self.assertEqual(manifest["skill_version"], "0.4.64")
         self.assertTrue(manifest["source_map"])
         self.assertEqual(text_sha256(runtime), manifest["runtime_sha256"])
         for relative, digest in manifest["source_hashes"].items():

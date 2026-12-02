@@ -18,21 +18,19 @@ def text_sha256(path: Path) -> str:
 
 
 class DynamicHookPolicyTests(unittest.TestCase):
-    def test_priority_defines_candidate_pool_then_ai_selects_two_qualified_openings(self) -> None:
+    def test_opening_value_identification_is_separate_from_review_and_recommendation(self):
         policy = read("references/editorial-policy.md")
-        self.assertIn("动态顾客心理驱动钩子机制", policy)
-        self.assertIn("陌生潜在买家", policy)
-        self.assertIn("继续观看欲望", policy)
-        self.assertIn("开放式观看动力优先级", policy)
-        self.assertIn("候选池纳入其中全部合格候选", policy)
-        self.assertIn("只有完全不存在合格的第一优先级候选时", policy)
-        self.assertIn("默认自动选择两条综合吸引力最强、目标受众共鸣高", policy)
-        self.assertIn("候选须完整、独立成立", policy)
-        self.assertIn("优先考虑不同的观看入口", policy)
-        self.assertIn("不强制选择不同类型", policy)
-        self.assertIn("不得为了形式差异", policy)
+        selection = read("references/clip-selection-policy.md")
+        self.assertIn("候选识别与三问审核是两个独立判断", policy)
+        self.assertIn("识别所有确有开头使用价值的候选", policy)
+        self.assertIn("数量不设上限", policy)
+        self.assertIn("三问未全部通过、部分通过、全部未通过或待核", policy)
+        self.assertIn("只推荐一个最佳候选", policy)
+        self.assertIn("AI 展示候选和推荐后必须停止并等待用户明确选择 1–3 个开头", selection)
+        self.assertIn("默认两条视频是产出目标", selection)
+        self.assertIn("候选识别不得以三问通过为资格条件", selection)
 
-    def test_open_ended_types_and_joint_timing_windows_remain(self) -> None:
+    def test_open_ended_types_and_joint_timing_windows_remain(self):
         policy = read("references/editorial-policy.md")
         contract = read("references/runtime-contract.md")
         for dimension in ("情绪感染", "审美种草", "视觉好奇", "动作展示", "穿搭种草", "反差惊喜", "情感共鸣", "上身效果", "场景代入", "悬念期待", "质感种草", "设计吸引", "体验感染", "需求唤醒"):
@@ -44,71 +42,58 @@ class DynamicHookPolicyTests(unittest.TestCase):
         self.assertIn("原素材累计 2.4 秒", policy)
         self.assertIn("原素材累计 6 秒", policy)
         self.assertIn("不得为对齐时间硬截完整原话", policy)
-        self.assertIn("优先级只确定候选资格范围", contract)
-        self.assertIn("默认自动选择两个质量合格的开头", contract)
+        self.assertIn("开放式观看动力优先级", policy)
+        self.assertIn("不设固定类型清单", policy)
 
-    def test_opening_screening_questions_payoff_timing_and_negative_opening_boundary(self) -> None:
+    def test_three_original_questions_are_verbatim_ordered_and_mandatory(self):
         policy = read("references/editorial-policy.md")
-        final_check = read("references/final-check.md")
-        selection = read("references/clip-selection-policy.md")
-        for phrase in (
-            "信息缺口是否清楚",
-            "悬念多久揭晓合适",
-            "遮住封面和标题",
-            "只看开头单元本身",
-            "不能在好奇刚建立时就立即结束悬念",
-            "不能为留人而刻意拖延",
-            "结合本条后续内容检查揭晓时机是否合理",
-            "直接确认负面表现的内容（如“会显肚子”）不应单独作为开头",
-            "紧邻回应是否突出真实、具体的购买理由",
-            "穿着限制不因此删除，可在主体中如实说明",
-        ):
-            self.assertIn(phrase, policy)
-        self.assertIn("遮住封面和标题", final_check)
-        self.assertIn("对应开头", final_check)
-        self.assertIn("悬念揭晓", final_check)
-        self.assertIn("统一遵循 `references/editorial-policy.md`", selection)
+        expected = (
+            "**信息缺口是否清楚？**听完开头单元，观众会期待知道什么？这个信息缺口或观看期待是否与目标商品相关，并能由本条后文真实承接？",
+            "**悬念多久揭晓合适？**若开头形成悬念或期待，结合本条后续内容检查揭晓时机是否合理。不能在好奇刚建立时就立即结束悬念、让观看动力中断，也不能为留人而刻意拖延；应以新的真实信息、体验、发现或购买价值持续推进并自然揭晓，不设固定秒数。",
+            "**遮住封面和标题后，能否独立留住观众？**只看开头单元本身，陌生观众能否理解并有继续观看的理由？",
+        )
+        positions = [policy.index(question) for question in expected]
+        self.assertEqual(positions, sorted(positions))
+        self.assertTrue(all(policy.count(question) == 1 for question in expected))
+        self.assertIn("每个候选必须分别、完整执行以下三个原有问题", policy)
+        self.assertIn("不得跳题", policy)
+        self.assertIn("结合完整开头单元判断，并核对其后续实际承接和内容兑现", policy)
+        self.assertIn("待核不计为通过", policy)
 
-    def test_complete_product_pool_precedes_candidate_qualification(self) -> None:
+    def test_recommendation_preference_and_display_are_exact(self):
         policy = read("references/editorial-policy.md")
         contract = read("references/runtime-contract.md")
-        self.assertLess(policy.index("完整读取目标商品全部有效窗口"), policy.index("才识别开头候选"))
-        self.assertLess(contract.index("建立完整信息池"), contract.index("默认自动选择两个质量合格的开头"))
-        self.assertIn("不比较、评分或排名完整成片", policy)
-        self.assertIn("每条方案继续覆盖全部有效卖点", policy)
+        self.assertIn("只要有三问 3/3 候选，推荐须从 3/3 候选中比较产生", policy)
+        self.assertIn("没有 3/3 候选时，从仍有开头价值的候选中推荐", policy)
+        self.assertIn("每项依次为：方案名称", policy)
+        self.assertIn("完整、逐行、顺序不变的原始开头字幕", policy)
+        self.assertIn("不得缩写、改写、截断字幕", policy)
+        self.assertIn("只有一个候选标记 `【AI推荐】`", policy)
+        self.assertIn("候选展示步骤", contract)
+        self.assertIn("推荐不等于选择", contract)
 
-    def test_truth_and_srt_visual_limits_remain_hard_boundaries(self) -> None:
-        policy = read("references/editorial-policy.md")
-        for phrase in ("商品归属", "正式合规", "自然语义", "后文兑现", "仅凭 SRT", "不能确认实际画面", "不能确认主播的真实语气、表情或情绪表现"):
-            self.assertIn(phrase, policy)
+    def test_user_selection_controls_compilation_count_and_preserves_independent_cuts(self):
+        contract = read("references/runtime-contract.md")
+        policy = read("references/clip-selection-policy.md")
+        self.assertLess(contract.index("建立完整信息池"), contract.index("识别所有确有开头使用价值的真实候选"))
+        self.assertLess(contract.index("等待用户明确选择 1–3 个开头"), contract.index("用户选择几个开头，就生成几条独立完整成片"))
+        self.assertIn("用户实际选择几个开头，分别生成几条独立完整成片", policy)
+        self.assertIn("每条成片独立覆盖全部有效卖点", policy)
+        self.assertIn("不按板块价值高低机械排序", policy)
+        self.assertIn("固定五部分", contract)
 
-    def test_opening_does_not_reduce_coverage_or_create_a_source_cta(self) -> None:
-        policy = read("references/editorial-policy.md")
-        selection = read("references/clip-selection-policy.md")
-        self.assertIn("每条方案继续覆盖全部有效卖点", policy)
-        self.assertIn("references/promotion-policy.md", policy)
-        self.assertIn("每条成片先完整覆盖信息池内全部有效卖点", selection)
-
-    def test_schema_describes_automatic_selection_and_uncapped_candidates(self) -> None:
+    def test_schema_records_user_choice_without_becoming_a_runtime_dependency(self):
         schema = json.loads(read("scripts/selection.schema.json"))
         opening = schema["properties"]["opening_choice"]
-        self.assertIn("automatically selected real opening", opening["description"])
-        self.assertIn("default to two openings", opening["description"])
-        self.assertIn("strong combined attraction, audience resonance and independent full-cut viability", opening["description"])
-        self.assertIn("if too few qualify, produce only the qualified count", opening["description"])
-        self.assertIn("Every opening starts its own independent complete cut", opening["description"])
-        self.assertIn("clear information gap", opening["description"])
-        self.assertIn("cover and title hidden", opening["description"])
-        self.assertIn("suspense-payoff path", opening["description"])
-        self.assertIn("direct negative confirmation", opening["description"])
+        self.assertIn("Human-owned opening decision", opening["description"])
+        self.assertNotIn("selection.schema.json", read("SKILL.md"))
+        self.assertIn("candidates", opening["properties"])
+        self.assertIn("recommended_candidate_id", opening["properties"])
+        choice = opening["properties"]["user_selected_candidate_ids"]
+        self.assertEqual((choice["minItems"], choice["maxItems"]), (1, 3))
+        self.assertIn("question_results", opening["properties"]["candidates"]["items"]["properties"])
 
-    def test_current_regression_matrix_covers_all_required_selection_edges(self) -> None:
-        policy = read("references/clip-selection-policy.md")
-        for term in ("候选识别不设数量上限", "默认自动选择两条", "不得为了完成两条而凑数", "每条成片都必须从对应开头开始", "每条成片独立覆盖全部有效卖点", "每条成片先完整覆盖", "固定五部分交付"):
-            target = read("references/runtime-contract.md") if term == "固定五部分交付" else policy
-            self.assertIn(term, target)
-
-    def test_versions_manifest_hashes_and_mirror_agree(self) -> None:
+    def test_versions_manifest_hashes_and_mirror_agree(self):
         plugin_root = ROOT.parent.parent
         plugin = json.loads((plugin_root / "plugin.json").read_text(encoding="utf-8"))
         core_version = (plugin_root / "VERSION").read_text(encoding="utf-8").strip()
@@ -116,13 +101,13 @@ class DynamicHookPolicyTests(unittest.TestCase):
         manifest = json.loads(read("references/runtime-manifest.json"))
         summary = json.loads(read("references/execution-summary.json"))
         self.assertEqual(core_version, "0.4.7")
-        self.assertEqual(skill_version, "0.4.63")
-        self.assertEqual(plugin["version"], "0.4.63")
+        self.assertEqual(skill_version, "0.4.64")
+        self.assertEqual(plugin["version"], "0.4.64")
         self.assertEqual(manifest["core_version"], core_version)
         self.assertEqual(manifest["skill_version"], skill_version)
         self.assertEqual(summary["core_version"], core_version)
         self.assertEqual(summary["skill_version"], skill_version)
-        self.assertIn("默认自动筛选两条", summary["summary"])
+        self.assertIn("三问", summary["summary"])
         self.assertIn("整条视频连贯性优先", summary["summary"])
         for relative, digest in manifest["source_hashes"].items():
             self.assertEqual(text_sha256(ROOT / relative), digest)

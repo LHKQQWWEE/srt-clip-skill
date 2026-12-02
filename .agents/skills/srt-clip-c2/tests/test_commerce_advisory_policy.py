@@ -37,7 +37,7 @@ class CommerceAdvisoryPolicyTests(unittest.TestCase):
         self.assertIn("仍是确认前实施", ADVISORY)
 
     def test_plugin_prompt_exposes_the_advisory_mode(self):
-        self.assertIn("Skill 0.4.62", PROMPT)
+        self.assertIn("Skill 0.4.63", PROMPT)
         self.assertIn("重大工作流调整先给方案并等确认", PROMPT)
         self.assertIn("默认自动筛选两个综合吸引力强", PROMPT)
 

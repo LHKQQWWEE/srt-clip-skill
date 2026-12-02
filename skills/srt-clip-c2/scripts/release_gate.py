@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.62"
+EXPECTED_SKILL = "0.4.63"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -51,9 +51,11 @@ _CANDIDATE_CAP = re.compile(
 )
 _USER_OPENING_SELECTION = re.compile(
     r"等待用户(?:从[^。！？；;!?]{0,16})?(?:选择|挑选|选定)(?:[^。！？；;!?]{0,10})?(?:开头|候选)"
-    r"|用户(?:最多|至多)(?:选择|挑选)(?:三个|3\s*个).{0,8}(?:开头|候选)"
+    r"|用户(?:最多|至多)(?:选择|挑选)(?:三个|3\s*个)"
+    r"|用户选择后.{0,24}(?:每个已选开头|已选开头|开头各生成|各生成一条)"
     r"|用户选择几个开头.{0,24}(?:生成|对应)"
     r"|用户所选开头.{0,12}(?:决定|确定|对应)"
+    r"|(?:每条|各条)从对应用户所选开头"
     r"|由用户决定选择哪些开头"
     r"|开头选择.{0,16}(?:必要|决策)关口",
     re.IGNORECASE,

@@ -1,7 +1,8 @@
 # C2 Universal Current Release
 
-## Skill / Plugin 0.4.62 / Core 0.4.7
+## Skill / Plugin 0.4.63 / Core 0.4.7
 
-- Added automatic quality-gated selection of two complete, independently viable openings and two standalone cuts. If fewer openings qualify, only the qualified count is produced; no filler or opener-selection pause is added. Preserved single-AI, one semantic analysis and one final review, and the existing five-part delivery.
-- Replaced fixed board-value ordering with continuity-first dynamic sequencing. Each cut keeps viewing momentum and progressively develops purchase value while preserving full point coverage, whole-board boundaries and the final promotion block.
-- Preserved product-window ownership and object-of-claim separation: a matching layer does not inherit the whole outfit's warmth or appearance claim. Kept outfit styling available when the target item is active; added source-backed regression cases.
+- Added the three opening checks: a clear information gap, reasonable suspense timing based on the selected cut's later content, and standalone appeal with the cover and title hidden. Kept the 2-second/5-second reference and complete-semantic-unit rules.
+- Clarified that concern-based hooks need an immediate, source-supported purchase reason; a direct negative confirmation such as “会显肚子” is not a standalone opener. Real wearing limits may still be stated in the body.
+- Required each independent cut's body to continue and fulfill its own opening, and paired each cut's source/playback duration and cue sequence across the existing five sections.
+- Removed the retired user-opening-choice flow from guides and adapter specs; broadened release-gate coverage for legacy wording.

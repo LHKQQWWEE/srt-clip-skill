@@ -39,6 +39,24 @@ class ReleaseGateSemanticTests(unittest.TestCase):
             ["user_opening_selection"],
         )
 
+    def test_detects_current_legacy_user_opening_choice_wording(self):
+        legacy_three = "用户最多选择" + "三个"
+        legacy_after_choice = "用户选择" + "后，每个已选开头各生成一条完整成片。"
+        legacy_choice_count = "用户最多选择" + "三个，选择几个就各生成一条独立成片。"
+        legacy_selected_opener = "每条从对应" + "用户所选开头开始。"
+        samples = (
+            "完整读取后展示所有合格候选，" + legacy_three + "；超出时暂停并要求重选。",
+            legacy_after_choice,
+            legacy_choice_count,
+            legacy_selected_opener,
+        )
+        for sample in samples:
+            with self.subTest(sample=sample):
+                self.assertIn(
+                    "user_opening_selection",
+                    [item[1] for item in release_gate.semantic_conflicts(sample)],
+                )
+
     def test_allows_automatic_quality_gated_two_openings(self):
         current = "AI 自动选择两条质量合格的独立开头；候选不足两条时按现有数量成片，不为凑数降低门槛。"
         self.assertEqual(release_gate.semantic_conflicts(current), [])
@@ -141,7 +159,7 @@ class ReleaseGateSemanticTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "CHANGELOG.md").write_text(
-                "# Current release\n\n## Skill / Plugin 0.4.62\n\nCurrent.\n\n## Skill / Plugin 0.4." + "46\n\nOld.\n",
+                "# Current release\n\n## Skill / Plugin 0.4.63\n\nCurrent.\n\n## Skill / Plugin 0.4." + "46\n\nOld.\n",
                 encoding="utf-8",
             )
             with patch.object(release_gate, "PLUGIN_ROOT", root):

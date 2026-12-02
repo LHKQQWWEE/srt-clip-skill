@@ -372,6 +372,30 @@ class SelectionPipelineTests(unittest.TestCase):
         self.assertEqual(result["playback_duration_display"], "\u7ea6 2 \u79d2")
         self.assertEqual([group["span_ms"] for group in result["source_groups"]], [1500, 500])
 
+    def test_two_plan_records_keep_sequences_and_duration_fields_independent(self):
+        source = srt_tools.parse_source(SOURCE_WITH_GAPS)
+        short_plan = self.make_selection(source, selected_ids=("1",))
+        short_plan["selling_points"] = [{
+            "id": "P1", "support_ids": ["1"], "necessary_evidence_ids": [], "required_condition_ids": [],
+        }]
+        short_plan["roles"] = [{"cue_id": "1", "role": "独立卖点"}]
+        short_plan["opening_choice"] = {"cue_ids": ["1"], "basis": "短方案独立开头"}
+
+        long_plan = self.make_selection(source, selected_ids=("1", "2", "4"))
+        long_plan["opening_choice"] = {"cue_ids": ["1"], "basis": "长方案独立开头"}
+
+        short_result = srt_tools.assemble_selection(source, short_plan, formal_terms=[])
+        long_result = srt_tools.assemble_selection(source, long_plan, formal_terms=[])
+
+        self.assertEqual(short_result["status"], "PASS")
+        self.assertEqual(long_result["status"], "PASS")
+        self.assertEqual(short_result["source_sequence"], "1")
+        self.assertEqual(short_result["source_sequence"], short_result["fifth_part_sequence"])
+        self.assertEqual(long_result["source_sequence"], "1,2,4")
+        self.assertEqual(long_result["source_sequence"], long_result["fifth_part_sequence"])
+        self.assertNotEqual(short_result["source_duration_display"], long_result["source_duration_display"])
+        self.assertNotEqual(short_result["playback_duration_display"], long_result["playback_duration_display"])
+
     def test_full_clip_duration_uses_fixed_speed_and_reviews_exactly_above_100_seconds(self):
         for evidence_seconds, expected_ms, needs_review in (
             ("48", 90000, False),

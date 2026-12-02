@@ -47,6 +47,28 @@ class DynamicHookPolicyTests(unittest.TestCase):
         self.assertIn("优先级只确定候选资格范围", contract)
         self.assertIn("默认自动选择两个质量合格的开头", contract)
 
+    def test_opening_screening_questions_payoff_timing_and_negative_opening_boundary(self) -> None:
+        policy = read("references/editorial-policy.md")
+        final_check = read("references/final-check.md")
+        selection = read("references/clip-selection-policy.md")
+        for phrase in (
+            "信息缺口是否清楚",
+            "悬念多久揭晓合适",
+            "遮住封面和标题",
+            "只看开头单元本身",
+            "不能在好奇刚建立时就立即结束悬念",
+            "不能为留人而刻意拖延",
+            "结合本条后续内容检查揭晓时机是否合理",
+            "直接确认负面表现的内容（如“会显肚子”）不应单独作为开头",
+            "紧邻回应是否突出真实、具体的购买理由",
+            "穿着限制不因此删除，可在主体中如实说明",
+        ):
+            self.assertIn(phrase, policy)
+        self.assertIn("遮住封面和标题", final_check)
+        self.assertIn("对应开头", final_check)
+        self.assertIn("悬念揭晓", final_check)
+        self.assertIn("统一遵循 `references/editorial-policy.md`", selection)
+
     def test_complete_product_pool_precedes_candidate_qualification(self) -> None:
         policy = read("references/editorial-policy.md")
         contract = read("references/runtime-contract.md")
@@ -75,6 +97,10 @@ class DynamicHookPolicyTests(unittest.TestCase):
         self.assertIn("strong combined attraction, audience resonance and independent full-cut viability", opening["description"])
         self.assertIn("if too few qualify, produce only the qualified count", opening["description"])
         self.assertIn("Every opening starts its own independent complete cut", opening["description"])
+        self.assertIn("clear information gap", opening["description"])
+        self.assertIn("cover and title hidden", opening["description"])
+        self.assertIn("suspense-payoff path", opening["description"])
+        self.assertIn("direct negative confirmation", opening["description"])
 
     def test_current_regression_matrix_covers_all_required_selection_edges(self) -> None:
         policy = read("references/clip-selection-policy.md")
@@ -90,8 +116,8 @@ class DynamicHookPolicyTests(unittest.TestCase):
         manifest = json.loads(read("references/runtime-manifest.json"))
         summary = json.loads(read("references/execution-summary.json"))
         self.assertEqual(core_version, "0.4.7")
-        self.assertEqual(skill_version, "0.4.62")
-        self.assertEqual(plugin["version"], "0.4.62")
+        self.assertEqual(skill_version, "0.4.63")
+        self.assertEqual(plugin["version"], "0.4.63")
         self.assertEqual(manifest["core_version"], core_version)
         self.assertEqual(manifest["skill_version"], skill_version)
         self.assertEqual(summary["core_version"], core_version)

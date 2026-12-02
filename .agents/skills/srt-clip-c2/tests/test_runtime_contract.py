@@ -60,6 +60,12 @@ class RuntimeContractTests(unittest.TestCase):
         self.assertIn("固定五部分交付", contract)
         self.assertIn("不重写整份五部分", contract)
 
+    def test_source_and_playback_durations_are_paired_per_output_plan(self):
+        contract = read("references/runtime-contract.md")
+        self.assertIn("每条实际成片分别列出", contract)
+        self.assertIn("按第三部分方案顺序逐项对应", contract)
+        self.assertIn("不得跨方案合计或移用", contract)
+
     def test_contract_skill_version_matches_current_skill_version(self):
         version = read("VERSION").strip()
         contract = read("references/runtime-contract.md")

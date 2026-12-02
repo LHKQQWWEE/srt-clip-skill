@@ -1,3 +1,6 @@
+## Skill / Plugin 0.4.65 / Core 0.4.7
+- Release-integrity patch: align companion manifest serialization with the installed plugin, then refresh generated hashes and mirrors. No business rules changed.
+
 # C2 Universal Current Release
 
 ## Skill / Plugin 0.4.64 / Core 0.4.7

@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.64"
+EXPECTED_SKILL = "0.4.65"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -145,6 +145,12 @@ def semantic_conflicts(text: str) -> list[tuple[int, str, str]]:
                 if version < expected and not _DIRECT_NEGATION.search(clause[: match.start()]):
                     conflicts.append((line_number, "stale_version", clause.strip()))
     return conflicts
+
+
+def current_changelog_entry(text: str) -> str:
+    """Keep semantic checks on the active release note, not historical entries."""
+    headings = list(re.finditer(r"(?m)^##\s+", text))
+    return text[: headings[1].start()] if len(headings) > 1 else text
 
 
 def tracked_files(root: Path) -> dict[str, bytes]:
@@ -401,6 +407,8 @@ def assert_semantic_surfaces() -> None:
     for path in paths:
         relative = path.relative_to(PLUGIN_ROOT).as_posix()
         text = path.read_text(encoding="utf-8")
+        if path.name == "CHANGELOG.md":
+            text = current_changelog_entry(text)
         if path.name == "selection.schema.json":
             speed = json.loads(text)["properties"]["full_clip_playback_speed"]
             if speed.get("const") != 1.2 or speed.get("default") != 1.2:

@@ -1,5 +1,5 @@
 {
-  "note": "Synthetic attribution fixtures; they are not an audit of the 910-cue source file.",
+  "note": "Synthetic and source-backed attribution fixtures. The Normandie cases come from the user-provided 464-cue transcript and correction. They do not assess audiovisual material.",
   "cases": [
     {
       "id": "B-number-is-not-identity",
@@ -24,6 +24,63 @@
       "current_cue": "灰色打底可以搭配这套黑色。",
       "context": "The main discussion is the gray base layer; the set is mentioned only to explain a usable outfit combination.",
       "expected": "matching-support"
+    },
+    {
+      "id": "B-matching-vest-does-not-own-outfit-winter-effect",
+      "target_product": "诺曼底马甲",
+      "source_cues": [
+        {"sequence": 136, "text": "你看扣子好好看"},
+        {"sequence": 137, "text": "配上这个毛衣"},
+        {"sequence": 139, "text": "如果你所在的城市是南方的话"},
+        {"sequence": 140, "text": "你穿它配一个马甲"},
+        {"sequence": 141, "text": "我觉得你过冬都 OK 了"},
+        {"sequence": 142, "text": "但是如果你是在北方的话"},
+        {"sequence": 143, "text": "你外面再搭配一个外套"},
+        {"sequence": 144, "text": "你给他三件，这么一穿"},
+        {"sequence": 145, "text": "我觉得冬天也就足够了"}
+      ],
+      "context": "The user confirms this passage belongs to another product. Cue 140 identifies the vest as the item paired with the garment under discussion. Cues 141-145 evaluate the layered outfit.",
+      "expected": {
+        "window_owner": "other-product",
+        "vest_role": "matching-support",
+        "effect_owner": "complete-outfit",
+        "include_in_target_product_window": false
+      }
+    },
+    {
+      "id": "B-target-vest-in-outfit-styling",
+      "target_product": "诺曼底马甲",
+      "source_cues": [
+        {"sequence": 162, "text": "你小白打底你一露"},
+        {"sequence": 163, "text": "你小绿棕绿毛衣你一穿"},
+        {"sequence": 164, "text": "你小马甲你一套"},
+        {"sequence": 165, "text": "你说你这你美成啥样了"}
+      ],
+      "context": "Adjacent source cue #159 addresses 'this vest'; cues #162–165 immediately continue with styling it as part of the outfit. The target vest is already the active product. The appearance praise describes the combined look.",
+      "expected": {
+        "window_owner": "target-product-styling",
+        "vest_role": "featured-layer",
+        "effect_owner": "complete-outfit",
+        "include_in_target_product_window": true
+      }
+    },
+    {
+      "id": "B-normandie-named-as-main-product",
+      "target_product": "诺曼底马甲",
+      "source_cues": [
+        {"sequence": 330, "text": "呃，这个诺曼底他有他的优势"},
+        {"sequence": 331, "text": "他很轻便"},
+        {"sequence": 332, "text": "他搭打底、搭毛衣都可以"},
+        {"sequence": 333, "text": "他叠穿也可以"},
+        {"sequence": 334, "text": "它还可以搭在你的羽绒服里面"}
+      ],
+      "context": "The presenter explicitly names Normandie and assigns the following properties and layering uses to it.",
+      "expected": {
+        "window_owner": "target-product",
+        "vest_role": "main-product",
+        "effect_owner": "target-product",
+        "include_in_target_product_window": true
+      }
     },
     {
       "id": "B-same-item-color-variant",

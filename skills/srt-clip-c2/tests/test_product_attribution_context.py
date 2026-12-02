@@ -57,6 +57,39 @@ class ProductAttributionContextTests(unittest.TestCase):
         self.assertEqual(expected["B-pronoun-resolved-from-context"], "assign-by-context")
         self.assertEqual(expected["B-product-switch-resolved-from-context"], "independent-product")
 
+    def test_matching_item_and_outfit_effect_have_separate_attribution(self):
+        for rule in (
+            "商品身份归属与评价对象归属分开判定",
+            "被“配”上的单品先判为搭配辅助",
+            "多件单品共同形成的效果归给完整穿搭",
+            "目标商品只是搭配辅助时，该窗口不并入目标商品窗口",
+            "目标商品是当前讲解主商品且穿搭展示与讲解连续时，可保留相关片段",
+            "窗口归属与评价对象不一致时分别保留",
+        ):
+            self.assertIn(rule, self.contract)
+        expected = {case["id"]: case["expected"] for case in self.cases}
+        self.assertEqual(
+            expected["B-matching-vest-does-not-own-outfit-winter-effect"],
+            {
+                "window_owner": "other-product",
+                "vest_role": "matching-support",
+                "effect_owner": "complete-outfit",
+                "include_in_target_product_window": False,
+            },
+        )
+        self.assertEqual(
+            expected["B-target-vest-in-outfit-styling"]["effect_owner"],
+            "complete-outfit",
+        )
+        self.assertEqual(
+            expected["B-target-vest-in-outfit-styling"]["include_in_target_product_window"],
+            True,
+        )
+        self.assertEqual(
+            expected["B-normandie-named-as-main-product"]["vest_role"],
+            "main-product",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

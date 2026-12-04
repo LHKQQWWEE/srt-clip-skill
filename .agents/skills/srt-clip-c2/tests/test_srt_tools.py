@@ -366,10 +366,10 @@ class SelectionPipelineTests(unittest.TestCase):
         self.assertEqual(result["source_sequence"], "1,2,4")
         self.assertEqual(result["body_text"], "主卖点\n补充证据\n适用条件")
         self.assertEqual(result["source_duration_ms"], 2000)
-        self.assertEqual(result["playback_duration_ms"], 1667)
+        self.assertEqual(result["playback_duration_ms"], 1333)
         self.assertEqual(result["full_clip_playback_speed"], 1.5)
         self.assertEqual(result["source_duration_display"], "\u7ea6 2 \u79d2")
-        self.assertEqual(result["playback_duration_display"], "\u7ea6 2 \u79d2")
+        self.assertEqual(result["playback_duration_display"], "\u7ea6 1 \u79d2")
         self.assertEqual([group["span_ms"] for group in result["source_groups"]], [1500, 500])
 
     def test_two_plan_records_keep_sequences_and_duration_fields_independent(self):
@@ -398,10 +398,10 @@ class SelectionPipelineTests(unittest.TestCase):
 
     def test_full_clip_duration_uses_fixed_speed_and_reviews_exactly_above_100_seconds(self):
         for evidence_seconds, expected_ms, needs_review in (
-            ("48", 90000, False),
-            ("60", 100000, False),
-            ("60.0001", 100000, True),
-            ("62.4", 102000, True),
+            ("75", 90000, False),
+            ("90", 100000, False),
+            ("90.0001", 100000, True),
+            ("93", 102000, True),
         ):
             with self.subTest(evidence_seconds=evidence_seconds):
                 source = srt_tools.parse_source(f"1 60 开头原话\n2 {evidence_seconds} 必要证据")
@@ -580,7 +580,7 @@ class SelectionPipelineTests(unittest.TestCase):
             result = json.loads(first.stdout.decode("utf-8"))
             self.assertEqual(result["source_sequence"], "1,2,4")
             self.assertEqual(result["fifth_part_sequence"], "1,2,4")
-        self.assertEqual(result["playback_duration_display"], "\u7ea6 2 \u79d2")
+        self.assertEqual(result["playback_duration_display"], "\u7ea6 1 \u79d2")
 
 
 class ReplayFixtureTests(unittest.TestCase):

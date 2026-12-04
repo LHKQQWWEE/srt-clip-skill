@@ -1,3 +1,6 @@
+## Skill / Plugin 0.4.68 / Core 0.4.7
+- Aligned regression expectations with 1.5x playback and 3/7.5-second opening references. No business rules changed.
+
 ## Skill / Plugin 0.4.67 / Core 0.4.7
 - Corrected the 1.5x release-gate pattern composition. No additional business rules changed.
 

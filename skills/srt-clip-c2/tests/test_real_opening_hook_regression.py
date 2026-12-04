@@ -26,7 +26,7 @@ class RealOpeningHookRegressionTests(unittest.TestCase):
     def test_report_distinguishes_manual_old_rule_replay_from_new_review(self):
         self.assertIn("不是旧版本运行日志", CASES)
         self.assertIn("A版人工复演（非旧运行日志）", CASES)
-        self.assertIn("B版 0.4.73 复核结论", CASES)
+        self.assertIn("B版 0.4.74 复核结论", CASES)
         self.assertIn("不证明真实平台自然流量留存、观看时长或成交变化", CASES)
 
     def test_target_product_interest_and_fit_limit_are_explicit(self):
@@ -43,6 +43,7 @@ class RealOpeningHookRegressionTests(unittest.TestCase):
 
     def test_playback_boundaries_are_reported_as_subtitle_level_estimates(self):
         self.assertIn("#446完整句约1.71秒播放", CASES)
+        self.assertIn("Q2待核（#313原字幕", CASES)
         self.assertIn("不表示第2秒或第5秒的精确字级落点", CASES)
 
 

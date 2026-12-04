@@ -1,3 +1,8 @@
+## Skill / Plugin 0.4.74 / Core 0.4.7
+
+- Corrected the real-material replay for A #309–313: the continuation is pending until its unclear transcript/audio is verified; cue start time alone does not prove the Q2 payoff.
+- Rebuilt the derived mirror, runtime, summary, portable file, and release packages from the current source; no business-policy, Core, architecture, plugin identity, permissions, or unique-entry changes.
+
 ## Skill / Plugin 0.4.73 / Core 0.4.7
 
 - Corrected the #479–484 first-five-second regression using actual cue-duration accumulation: the warmth result starts at about 4.69 seconds of playback and is not delivered within the first five seconds.

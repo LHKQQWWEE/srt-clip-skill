@@ -1,3 +1,8 @@
+## Skill / Plugin 0.4.73 / Core 0.4.7
+
+- Corrected the #479–484 first-five-second regression using actual cue-duration accumulation: the warmth result starts at about 4.69 seconds of playback and is not delivered within the first five seconds.
+- Added a targeted assertion and refreshed the real-material replay; business rules, Core, runtime architecture, permissions, and unique trigger remain unchanged.
+
 ## Skill / Plugin 0.4.72 / Core 0.4.7
 
 - Corrected release package overlay handling and removed stale `.agents/` duplicate paths from the active plugin release.

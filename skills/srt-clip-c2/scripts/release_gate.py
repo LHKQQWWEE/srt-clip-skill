@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.66"
+EXPECTED_SKILL = "0.4.67"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -81,7 +81,7 @@ _RETIRED_DURATION_SPEED = re.compile(
     r"|1\.2x[^。！？；;!?]{0,40}(?:only|solely)(?:to|for)[^。！？；;!?]{0,12}(?:opening|hook)"
     r"|(?:only|solely)(?:the)?(?:opening|hook)[^。！？；;!?]{0,25}1\.2x"
     r"|opening(?:-hook)?(?:'s)?1\.2xreferenceisseparatefromwhole-cut"
-    r"|full_clip_playback_speed[\"']\s*,\s*1(?:\.0+)?\s*\)",
+    r"|full_clip_playback_speed[\"']\s*,\s*1(?:\.0+)?\s*\)"
     r"|1\.2(?:倍速|倍|x)",
     re.IGNORECASE,
 )

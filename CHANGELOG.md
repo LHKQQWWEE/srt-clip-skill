@@ -1,3 +1,6 @@
+## Skill / Plugin 0.4.67 / Core 0.4.7
+- Corrected the 1.5x release-gate pattern composition. No additional business rules changed.
+
 ## Skill / Plugin 0.4.66 / Core 0.4.7
 - Unified playback speed across the whole cut at 1.5x and updated duration conversions. No other business rules changed.
 

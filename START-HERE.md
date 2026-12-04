@@ -1,6 +1,6 @@
 # SRT Clip C2 Universal Core 0.4.7｜开始使用
 
-插件包与 Skill 版本：**0.4.68**；业务内核：**0.4.7**。本 Skill 支持抖音电商增长咨询与 SRT 文案剪辑；咨询规则见 skills/srt-clip-c2/SKILL.md，SRT 运行规则见 skills/srt-clip-c2/references/runtime-current.md。工具边界仅限日常 SRT 剪辑：不调用 Python、脚本或 CLI；电商咨询涉及最新平台规则时，可按需核对官方权威来源。
+插件包与 Skill 版本：**0.4.69**；业务内核：**0.4.7**。本 Skill 支持抖音电商增长咨询与 SRT 文案剪辑；咨询规则见 skills/srt-clip-c2/SKILL.md，SRT 运行规则见 skills/srt-clip-c2/references/runtime-current.md。工具边界仅限日常 SRT 剪辑：不调用 Python、脚本或 CLI；电商咨询涉及最新平台规则时，可按需核对官方权威来源。
 
 ## 输入与边界
 

@@ -1,3 +1,6 @@
+## Skill / Plugin 0.4.69 / Core 0.4.7
+- Updated the development helper guide to match the 1.5x whole-cut speed. No business rules changed.
+
 ## Skill / Plugin 0.4.68 / Core 0.4.7
 - Aligned regression expectations with 1.5x playback and 3/7.5-second opening references. No business rules changed.
 

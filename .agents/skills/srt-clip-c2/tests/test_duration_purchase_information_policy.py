@@ -13,7 +13,7 @@ class DurationAndPurchaseInformationPolicyTests(unittest.TestCase):
         cls.final_check = (ROOT / "references" / "final-check.md").read_text(encoding="utf-8")
 
     def test_duration_uses_installed_90_second_target_without_new_fixed_tiers(self):
-        self.assertIn("全片统一按 1.2 倍速估算", self.duration_policy)
+        self.assertIn("全片统一按 1.5 倍速估算", self.duration_policy)
         self.assertIn("90 秒是有效信息密度目标", self.duration_policy)
         self.assertIn("100 秒可作为可接受参考", self.duration_policy)
         for phrase in ("90–95 秒为优先区间", "95–100 秒进入复核", "120 秒原始时长对应"):

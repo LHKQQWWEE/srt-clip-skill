@@ -35,9 +35,9 @@ class DynamicBlocksAndDurationTests(unittest.TestCase):
         contract = (ROOT / "references" / "runtime-contract.md").read_text(encoding="utf-8")
         editorial = (ROOT / "references" / "editorial-policy.md").read_text(encoding="utf-8")
         for text in (policy, contract):
-            self.assertIn("预计成片时长 = 原始选段累计时长 ÷ 1.2", text)
-        self.assertIn("沿用全片估时的 1.2 倍速", editorial)
-        self.assertIn("前 2 秒约对应原素材累计 2.4 秒", editorial)
+            self.assertIn("预计成片时长 = 原始选段累计时长 ÷ 1.5", text)
+        self.assertIn("沿用全片估时的 1.5 倍速", editorial)
+        self.assertIn("前 2 秒约对应原素材累计 3 秒", editorial)
         self.assertIn("前 5 秒约对应原素材累计 6 秒", editorial)
 
     def test_reference_surfaces_keep_the_same_two_duration_review_stages(self):
@@ -74,8 +74,8 @@ class DynamicBlocksAndDurationTests(unittest.TestCase):
         self.assertIn("content_blocks", schema["properties"])
         self.assertIn("duration_review", schema["properties"])
         speed = schema["properties"]["full_clip_playback_speed"]
-        self.assertEqual(speed["default"], 1.2)
-        self.assertEqual(speed["const"], 1.2)
+        self.assertEqual(speed["default"], 1.5)
+        self.assertEqual(speed["const"], 1.5)
         role = schema["properties"]["roles"]["items"]["properties"]
         self.assertNotIn("cta_type", role)
         self.assertIn("transaction_info", role)

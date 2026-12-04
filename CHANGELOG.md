@@ -1,3 +1,6 @@
+## Skill / Plugin 0.4.66 / Core 0.4.7
+- Unified playback speed across the whole cut at 1.5x and updated duration conversions. No other business rules changed.
+
 ## Skill / Plugin 0.4.65 / Core 0.4.7
 - Release-integrity patch: align companion manifest serialization with the installed plugin, then refresh generated hashes and mirrors. No business rules changed.
 

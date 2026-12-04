@@ -56,7 +56,7 @@ class BoardInternalExpressionPolicyTests(unittest.TestCase):
 
     def test_existing_duration_and_promotion_authorities_remain_unchanged(self) -> None:
         self.assertIn("100 秒是可接受参考而非硬上限", HIGHLIGHTS)
-        self.assertIn("全片统一按 1.2 倍速", HIGHLIGHTS)
+        self.assertIn("全片统一按 1.5 倍速", HIGHLIGHTS)
         self.assertIn("promotion-policy.md", FINAL)
         self.assertIn("促单仍按 `references/promotion-policy.md`", FINAL)
         self.assertIn("是两个不同层面的判断", HIGHLIGHTS)

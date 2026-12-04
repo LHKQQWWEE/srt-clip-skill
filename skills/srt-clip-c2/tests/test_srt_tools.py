@@ -367,7 +367,7 @@ class SelectionPipelineTests(unittest.TestCase):
         self.assertEqual(result["body_text"], "主卖点\n补充证据\n适用条件")
         self.assertEqual(result["source_duration_ms"], 2000)
         self.assertEqual(result["playback_duration_ms"], 1667)
-        self.assertEqual(result["full_clip_playback_speed"], 1.2)
+        self.assertEqual(result["full_clip_playback_speed"], 1.5)
         self.assertEqual(result["source_duration_display"], "\u7ea6 2 \u79d2")
         self.assertEqual(result["playback_duration_display"], "\u7ea6 2 \u79d2")
         self.assertEqual([group["span_ms"] for group in result["source_groups"]], [1500, 500])
@@ -422,13 +422,13 @@ class SelectionPipelineTests(unittest.TestCase):
 
                 self.assertEqual(result["status"], "PASS")
                 self.assertEqual(result["playback_duration_ms"], expected_ms)
-                self.assertEqual(result["full_clip_playback_speed"], 1.2)
+                self.assertEqual(result["full_clip_playback_speed"], 1.5)
                 self.assertEqual(result["selected_ids"], ["1", "2"])
                 self.assertEqual(result["body_text"], "开头原话\n必要证据")
 
     def test_invalid_full_clip_playback_speed_blocks_assembly(self):
         source = srt_tools.parse_source(SOURCE_WITH_GAPS)
-        for legacy_or_invalid_speed in (1, 0, "1.2", None):
+        for legacy_or_invalid_speed in (1, 0, 1.2, "1.2", None):
             with self.subTest(speed=legacy_or_invalid_speed):
                 selection = self.make_selection(source)
                 selection["full_clip_playback_speed"] = legacy_or_invalid_speed

@@ -68,7 +68,7 @@ class SourceReport:
     source_map_sha256: str = ""
 
 
-FULL_CLIP_SPEED = Decimal("1.2")
+FULL_CLIP_SPEED = Decimal("1.5")
 
 
 def _source_map_records(cues: Iterable[Cue]) -> list[dict[str, object]]:
@@ -698,7 +698,7 @@ def validate_selection(
     if playback_speed != float(FULL_CLIP_SPEED):
         failures.append(_failure(
             "invalid_full_clip_playback_speed",
-            "full_clip_playback_speed must be 1.2 for the whole clip",
+            "full_clip_playback_speed must be 1.5 for the whole clip",
         ))
 
     selected_raw = selection.get("selected_ids", [])

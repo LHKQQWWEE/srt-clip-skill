@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.65"
+EXPECTED_SKILL = "0.4.66"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -82,6 +82,7 @@ _RETIRED_DURATION_SPEED = re.compile(
     r"|(?:only|solely)(?:the)?(?:opening|hook)[^。！？；;!?]{0,25}1\.2x"
     r"|opening(?:-hook)?(?:'s)?1\.2xreferenceisseparatefromwhole-cut"
     r"|full_clip_playback_speed[\"']\s*,\s*1(?:\.0+)?\s*\)",
+    r"|1\.2(?:倍速|倍|x)",
     re.IGNORECASE,
 )
 
@@ -411,7 +412,7 @@ def assert_semantic_surfaces() -> None:
             text = current_changelog_entry(text)
         if path.name == "selection.schema.json":
             speed = json.loads(text)["properties"]["full_clip_playback_speed"]
-            if speed.get("const") != 1.2 or speed.get("default") != 1.2:
+            if speed.get("const") != 1.5 or speed.get("default") != 1.5:
                 raise ValueError(f"whole-cut speed schema mismatch in {relative}")
         if path.name == "execution-summary.json":
             text = json.loads(text).get("summary", "")
@@ -455,7 +456,7 @@ def assert_semantic_surfaces() -> None:
         (selection, "超过 100 秒须逐条复核", "clip-selection-policy.md"),
         (selection, "写出正文前完成首次容量规划", "clip-selection-policy.md"),
         (selection, "首稿必须以已完成容量优化的选段为基础", "clip-selection-policy.md"),
-        (selection, "预计成片时长 = 原始选段累计时长 ÷ 1.2", "clip-selection-policy.md"),
+        (selection, "预计成片时长 = 原始选段累计时长 ÷ 1.5", "clip-selection-policy.md"),
         (selection, "折算后 90 秒是有效信息密度目标", "clip-selection-policy.md"),
         (selection, "100 秒可作为可接受参考", "clip-selection-policy.md"),
         (selection, "不得自动截断", "clip-selection-policy.md"),

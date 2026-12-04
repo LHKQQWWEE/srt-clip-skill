@@ -70,7 +70,7 @@ class EmotionDrivenPromotionPolicyTests(unittest.TestCase):
         duration = read("references/clip-selection-policy.md")
         self.assertIn("板块内部", editorial)
         self.assertIn("全部有效卖点", duration)
-        self.assertIn("预计成片时长 = 原始选段累计时长 ÷ 1.2", duration)
+        self.assertIn("预计成片时长 = 原始选段累计时长 ÷ 1.5", duration)
         self.assertIn("90 秒是有效信息密度目标", duration)
         self.assertIn("100 秒可作为可接受参考", duration)
         self.assertIn("不得自动截断", duration)

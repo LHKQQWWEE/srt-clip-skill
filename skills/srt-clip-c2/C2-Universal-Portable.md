@@ -1,4 +1,4 @@
-# SRT Clip C2 Universal · Core 0.4.7 · Plugin 0.4.65 Portable
+# SRT Clip C2 Universal · Core 0.4.7 · Plugin 0.4.66 Portable
 
 This portable file embeds the slim entry and one compiled runtime body. The commerce advisory guide, long-context rules, and product knowledge packs are included for portability and loaded only when their stated conditions apply. Developer-only update procedures, tests, and scripts are excluded; the runtime manifest and source-line map remain included for integrity and traceability.
 
@@ -6,7 +6,7 @@ This portable file embeds the slim entry and one compiled runtime body. The comm
 
 ## 执行摘要与版本校验协议（不定义高于规则源的新业务规则）
 
-【C2 Universal Core 0.4.7 / Skill 0.4.65】电商咨询按 SKILL.md 路由并区分事实、推断、待核；重大工作流调整先给方案并等确认，时效问题查权威来源。SRT 按 SKILL.md 与 runtime-current.md 执行；全局准入依 content-admission-policy.md，陌生观众只看最终保留内容。多商品先确认目标。信息池完整后依 editorial-policy.md 用三问筛开头：信息缺口、结合后文的悬念时机、遮住封面标题后的独立留人；负面困扰开头须由紧邻回应支持具体购买理由。展示所有有开头价值的候选并逐一完整执行三问，保留真实状态；只推荐一个，有3/3时从中推荐，然后等待用户选择1–3个。未全通过不隐藏，推荐不等于选择，选择前不编排。默认两条仅是产出目标，不凑数、不降标准；成片数量等于用户选择数。每条从对应完整开头起，主体自然承接并兑现，独立覆盖全部有效卖点。整片连贯性优先，动态递进观看动力与购买价值，不机械按板块价值排序。写稿前完成重复表达竞争与首次容量优化；区分商品归属与评价对象，保留原话并逐条终检。主体按真实素材动态组织，不套固定结构或情绪曲线；有适用原话时自然承接末尾。促单依 promotion-policy.md 结合本片购买价值与未解顾虑筛选完整原话，保留改变购买结论的条件，遵守事实和广告边界；结尾自然、不堆叠、不造话术。促单无固定类别或时长上限；全片统一按1.2倍速估算，90秒为目标；开头前2秒和前5秒沿用同一倍速评估吸引力，见 clip-selection-policy.md。第一、三部分逐方案配对源/预计时长；第五部分序号与正文顺序一致。保持AI-First、日常零 Python、原插件ID/入口及固定五部分；促单分析放第三部分。
+【C2 Universal Core 0.4.7 / Skill 0.4.66】电商咨询按 SKILL.md 路由并区分事实、推断、待核；重大工作流调整先给方案并等确认，时效问题查权威来源。SRT 按 SKILL.md 与 runtime-current.md 执行；全局准入依 content-admission-policy.md，陌生观众只看最终保留内容。多商品先确认目标。信息池完整后依 editorial-policy.md 用三问筛开头：信息缺口、结合后文的悬念时机、遮住封面标题后的独立留人；负面困扰开头须由紧邻回应支持具体购买理由。展示所有有开头价值的候选并逐一完整执行三问，保留真实状态；只推荐一个，有3/3时从中推荐，然后等待用户选择1–3个。未全通过不隐藏，推荐不等于选择，选择前不编排。默认两条仅是产出目标，不凑数、不降标准；成片数量等于用户选择数。每条从对应完整开头起，主体自然承接并兑现，独立覆盖全部有效卖点。整片连贯性优先，动态递进观看动力与购买价值，不机械按板块价值排序。写稿前完成重复表达竞争与首次容量优化；区分商品归属与评价对象，保留原话并逐条终检。主体按真实素材动态组织，不套固定结构或情绪曲线；有适用原话时自然承接末尾。促单依 promotion-policy.md 结合本片购买价值与未解顾虑筛选完整原话，保留改变购买结论的条件，遵守事实和广告边界；结尾自然、不堆叠、不造话术。促单无固定类别或时长上限；全片统一按1.5倍速估算，90秒为目标；开头前2秒和前5秒沿用同一倍速评估吸引力，见 clip-selection-policy.md。第一、三部分逐方案配对源/预计时长；第五部分序号与正文顺序一致。保持AI-First、日常零 Python、原插件ID/入口及固定五部分；促单分析放第三部分。
 
 ---
 
@@ -19,7 +19,7 @@ description: "Use when discussing Douyin e-commerce growth or selling advice (�
 
 # SRT Clip C2 Universal Core 0.4.7｜运行入口
 
-Skill 版本：**0.4.65**。
+Skill 版本：**0.4.66**。
 
 ## 电商咨询路由
 
@@ -29,7 +29,7 @@ Skill 版本：**0.4.65**。
 
 触发后核验 Skill 版本及 `references/execution-summary.json`。摘要须绑定 Skill/Core 版本、运行 manifest 哈希及全部规则文件 SHA-256，只帮助恢复规则，不高于源文件。首次运行、摘要缺失/无效、Skill/Core 版本不匹配或哈希不匹配时，读取 `runtime-current.md` 和相关权威规则；摘要有效时直接复用，只读当前任务所需输入与规则。缓存可选且可丢失；摘要无法核验或规则冲突、缺失时回查原文。工具边界仅限日常 SRT：不调用 Python、脚本、CLI 或外部工具；不得用脚本生成或刷新摘要。电商咨询仅在时效规则会影响判断时按需查官方权威来源。
 
-`references/clip-selection-policy.md` 是时长与单条/多方案数量的唯一权威规则来源。`references/promotion-policy.md` 是促单语境分类、语义单元、候选竞争、最小完整组合、结尾编排和专项终检的唯一权威规则来源。全片估时统一除以 1.2。`references/runtime-current.md` 是生成的日常运行正文；版本、构建元数据和完整规则哈希见 `references/runtime-manifest.json`。
+`references/clip-selection-policy.md` 是时长与单条/多方案数量的唯一权威规则来源。`references/promotion-policy.md` 是促单语境分类、语义单元、候选竞争、最小完整组合、结尾编排和专项终检的唯一权威规则来源。全片估时统一除以 1.5。`references/runtime-current.md` 是生成的日常运行正文；版本、构建元数据和完整规则哈希见 `references/runtime-manifest.json`。
 
 准入与切片理解见 `references/content-admission-policy.md`：覆盖全部候选；陌生观众只按最终切片保留的字幕/语音和清晰画面判断，与 B 商品归属分开；检查并入现有终检。
 
@@ -67,35 +67,35 @@ Skill 版本：**0.4.65**。
 
 {
   "schema_version": 1,
-  "skill_version": "0.4.65",
+  "skill_version": "0.4.66",
   "core_version": "0.4.7",
   "hash_algorithm": "sha256-lf-normalized-v1",
-  "manifest_sha256": "1cfe38ebea5e70ba768f0414f5a2878e5edfe696fa50b6fdad1393f4fb887a0b",
+  "manifest_sha256": "13ff693f89851a735fa221fefe2e0eabea56da6a6ecefe447e98d1327f7914c6",
   "rule_hashes": {
-    "VERSION": "e8945590e7783ee3eca3d7034ca4a952300edc9711ba24568d922f82bb8d1aad",
-    "SKILL.md": "dda79d7d8fde7458789acaf03a3b570124ff409a7da30dde2275298a527df0cb",
-    "references/ai-first-constitution.md": "8a62783b718dc4dbfd7ad0f5cc6236d953fba90b21916a14cfac2a66f494f579",
-    "references/runtime-contract.md": "73302b031800997c5b28e8351ca697954f1522756db8c165e1f9abdc40c9bc89",
+    "VERSION": "76372b9ce46d405d11f0c15f3c2bd250c26260a5d10ac98464ee98c5816117f5",
+    "SKILL.md": "e5824fda0fa61dd8d0d640427d00263c164be39937098b4c03909ad8550b3a77",
+    "references/ai-first-constitution.md": "eb946d0cac2676412c346be9563e428df297303df57927797151052c83c7df7a",
+    "references/runtime-contract.md": "ff34a2171d76e58da9a81e97fc927d23ebb9a6e7b61055dfe55ca3d281d80649",
     "references/content-admission-policy.md": "7ff14f024e9316d209ec29ebbd23609b6e8d8c0db6147c044d3ec34f0c3f18c6",
-    "references/clip-selection-policy.md": "1ab10229ef3af44e5b40939a298985a3810356bffcfe10bb9758dad706624070",
+    "references/clip-selection-policy.md": "cbace5c2ea9edc29c0e58a745a4350ae05232f174b877f31f58c6bf2af952e84",
     "references/global-rules.md": "94d391d7ce4f952c317c79bf63f5f64037d27884425a77c99039bec68c936eaf",
-    "references/editorial-policy.md": "0ff7403decb7021baaf165a96c62653c49f0a0007cd4ccf96e861c080f00c000",
+    "references/editorial-policy.md": "44fff0a597fc9020cf16cea44e58000039fad298f57f0de73b9d500c2a43361d",
     "references/promotion-policy.md": "8bfd6effddaecf9cb95e96abad5027dab3cdc8ac6198c9461dd4dde7207c0b17",
-    "references/highlight-selection.md": "3cd59b02845e25d95a2dcb7f9fdc8b5dba8728436c1322e6dd0fef1749b885a2",
+    "references/highlight-selection.md": "4f96741861c80c46eff3336f3a45f7816068727fbb008d191e49c156d0e43d87",
     "references/product-knowledge-registry.md": "349cbac72d4cf8b3e87fb7b317acf20c2df0fb750fedeb9c0357c8513cc16bdf",
-    "references/final-check.md": "ce1f6d64042ffe961c0141ecc25fd1b30b3962f4ce993ef80177bfe0b5614833",
-    "references/runtime-current.md": "5b767730e15165c19cb0259d3feb87d1df3b94863331bd05dc66a87c23f1608d",
+    "references/final-check.md": "8c04a21021fc6bac740a5f8d729347da9c850d6a013cce90825095a2355835b1",
+    "references/runtime-current.md": "b8fe3a2367ac3c2e5bcc7247b545ec8fbaaa56c2df23655e918e984d08bc1a18",
     "references/commerce-advisory.md": "7b338c188abc976ffc6bf64f2ae03e00b87fced33975d1945e117a955ac80e55",
     "references/long-context-mode.md": "d13cb3575f25963b4c6e2069246a5bbb0a570e2f039f9fd8c204cbf1f7d895ac",
     "product-knowledge-packs/scarves.md": "138d3579b7a1f58b266e50373c42b782893b77fb55f85cf9e823e99e82714686",
     "product-knowledge-packs/shoes.md": "13a1711a10721fade8e61a6e8d01fd39375840f6fa398ce6431e2fecd215a272",
     "product-knowledge-packs/womens-fashion.md": "5ca22e0649f5e42c7ce69deab4f29098fcd023c988aed1fdfb5dd891dea7359f",
-    "agents/openai.yaml": "eebbeef49435c7f0bb4c5d5cb81b91ab1cf52732f4266b41d012864b084b1917",
-    "../../plugin.json": "a360e9487a643d0df2996887ee9ea78478b79e26287122ba7f39904068b8c948",
-    "../../.codex-plugin/plugin.json": "75aea4dd430b5bf339e0a3b0c89080296e9082ece6558157b0db691eb6f58f3f"
+    "agents/openai.yaml": "eafdb948d2c0480e29571f927ebf7736dc776a1bf98cf74772c7fa1ab82add58",
+    "../../plugin.json": "9628e22831a86217697ac0d52dde6ef5f06ba2b0ac692aed635888fd6a100c23",
+    "../../.codex-plugin/plugin.json": "601de1b9005b9d6405c4f31a990df863b93b316e35de55440ba3383eb720dcbd"
   },
-  "summary": "C2 Universal Core 0.4.7 / Skill 0.4.65. Opening-value identification and three-question quality review are independent: identify every genuine opening-value candidate without a count cap, then review each candidate separately against the existing three questions in their unchanged wording and order, using the complete opener and its downstream fulfillment. Keep honest pass/fail/pending results; no review status hides a valuable candidate. Display every candidate with full original subtitles, exact source cue IDs, and the complete-candidate source duration divided by 1.2. The single AI compares all candidates and recommends exactly one; if any candidate scores 3/3, recommend from that pool, otherwise recommend the most worthwhile candidate while preserving its actual defects. Stop and wait for the user to choose 1–3 candidates. The recommendation is not a selection; do not compile cuts before the user chooses. The default two-video goal is only a production target, never a quota, auto-selection rule, or reason to lower review standards. The chosen count determines the number of independent complete cuts, each with full selling-point coverage and its own dynamic composition. 三问必须完整执行且保持真实状态；候选识别与三问审核分开。整条视频连贯性优先，主体动态编排和多开头独立成片规则继续有效。\n\nPer-cut source/playback durations in sections one and three and cue sequences in section five follow plan order; never combine durations across cuts. A global content-admission policy covers opening, body, promotion and all candidates, judging actual consumer-facing function and preserving valuable material, experience, story, emotion, outfit, sizing/color, traceability and purchase-decision information without keyword blacklists. Admission outcomes remain admit, conditional, exclude, and pending. A and the existing final check judge a first-time viewer's understanding from only the retained cut subtitles/speech and sufficiently identifying real visuals; the full source SRT remains available for B product identity and attribution. #905–906 “11号套装” stays excluded as a complete unit if unexplained in the final cut; do not guess or rewrite. B retains current classification and product-choice gates, checks necessary context, marks unresolved attribution pending, and protects outfit-supporting and same-product color/size information. Promotion remains a separate final block without a fixed structure; whole-cut speed stays 1.2x, with a 90-second target and about 100-second reference. One AI, one semantic analysis, and one final check remain; the explicit user opening choice is the only new interaction, with no new agent, semantic round, or tool dependency. Original wording/source IDs/duration mapping, compliance boundaries, and the fixed five-part delivery stay in force.\n\nA 全局内容准入优先于 B 商品身份识别；商品链接、链接编号、商品卡/购物车/橱窗及寻找、识别、点击、选购、操作直播购物入口的话术一律硬性排除，即使混有颜色、尺码、商品信息或其他消费者价值。跨字幕、跨窗口链接问答整体排除，不留半组，不删词、截句、改写或重组抢救。真实链接编号与普通商品名称/编号分开判断，“11号套装”不因数字机械拦截；无购物入口关系的普通颜色搭配及“直播间”“姐妹”语境下的有用商品信息仍按现有消费者价值准入。促单同样受 A 硬规则约束。现有终检检查正文、标题与话题，防止链接内容和被过滤单元重新入片或通过改写绕过；命中 FAIL 后完整移除原字幕句/语义单元并按现有流程复检，不新增阶段。商品窗口归属与评价对象分别判定：搭配辅助单品不继承整套穿搭效果；目标商品正在被讲解时可保留连续的穿搭展示；已增加源字幕正反例回归。",
-  "summary_sha256": "090d3333cbde48d9ce7cc5eb94e659eaef201affe3ad4b108da51b8fde96c5b3"
+  "summary": "C2 Universal Core 0.4.7 / Skill 0.4.66. Opening-value identification and three-question quality review are independent: identify every genuine opening-value candidate without a count cap, then review each candidate separately against the existing three questions in their unchanged wording and order, using the complete opener and its downstream fulfillment. Keep honest pass/fail/pending results; no review status hides a valuable candidate. Display every candidate with full original subtitles, exact source cue IDs, and the complete-candidate source duration divided by 1.5. The single AI compares all candidates and recommends exactly one; if any candidate scores 3/3, recommend from that pool, otherwise recommend the most worthwhile candidate while preserving its actual defects. Stop and wait for the user to choose 1–3 candidates. The recommendation is not a selection; do not compile cuts before the user chooses. The default two-video goal is only a production target, never a quota, auto-selection rule, or reason to lower review standards. The chosen count determines the number of independent complete cuts, each with full selling-point coverage and its own dynamic composition. 三问必须完整执行且保持真实状态；候选识别与三问审核分开。整条视频连贯性优先，主体动态编排和多开头独立成片规则继续有效。\n\nPer-cut source/playback durations in sections one and three and cue sequences in section five follow plan order; never combine durations across cuts. A global content-admission policy covers opening, body, promotion and all candidates, judging actual consumer-facing function and preserving valuable material, experience, story, emotion, outfit, sizing/color, traceability and purchase-decision information without keyword blacklists. Admission outcomes remain admit, conditional, exclude, and pending. A and the existing final check judge a first-time viewer's understanding from only the retained cut subtitles/speech and sufficiently identifying real visuals; the full source SRT remains available for B product identity and attribution. #905–906 “11号套装” stays excluded as a complete unit if unexplained in the final cut; do not guess or rewrite. B retains current classification and product-choice gates, checks necessary context, marks unresolved attribution pending, and protects outfit-supporting and same-product color/size information. Promotion remains a separate final block without a fixed structure; whole-cut speed stays 1.5x, with a 90-second target and about 100-second reference. One AI, one semantic analysis, and one final check remain; the explicit user opening choice is the only new interaction, with no new agent, semantic round, or tool dependency. Original wording/source IDs/duration mapping, compliance boundaries, and the fixed five-part delivery stay in force.\n\nA 全局内容准入优先于 B 商品身份识别；商品链接、链接编号、商品卡/购物车/橱窗及寻找、识别、点击、选购、操作直播购物入口的话术一律硬性排除，即使混有颜色、尺码、商品信息或其他消费者价值。跨字幕、跨窗口链接问答整体排除，不留半组，不删词、截句、改写或重组抢救。真实链接编号与普通商品名称/编号分开判断，“11号套装”不因数字机械拦截；无购物入口关系的普通颜色搭配及“直播间”“姐妹”语境下的有用商品信息仍按现有消费者价值准入。促单同样受 A 硬规则约束。现有终检检查正文、标题与话题，防止链接内容和被过滤单元重新入片或通过改写绕过；命中 FAIL 后完整移除原字幕句/语义单元并按现有流程复检，不新增阶段。商品窗口归属与评价对象分别判定：搭配辅助单品不继承整套穿搭效果；目标商品正在被讲解时可保留连续的穿搭展示；已增加源字幕正反例回归。",
+  "summary_sha256": "f93f9035c76e224c92c6f922e753ceab00230a7ae14afe3e9c8095ca6f669011"
 }
 
 ## Embedded source: references/runtime-manifest.json
@@ -139,7 +139,7 @@ Skill 版本：**0.4.65**。
     "references/product-knowledge-registry.md",
     "references/final-check.md"
   ],
-  "skill_version": "0.4.65",
+  "skill_version": "0.4.66",
   "summary_file": "references/execution-summary.json",
   "summary_files": [
     "references/commerce-advisory.md",
@@ -152,26 +152,26 @@ Skill 版本：**0.4.65**。
     "../../.codex-plugin/plugin.json"
   ],
   "source_hashes": {
-    "references/ai-first-constitution.md": "8a62783b718dc4dbfd7ad0f5cc6236d953fba90b21916a14cfac2a66f494f579",
-    "references/runtime-contract.md": "73302b031800997c5b28e8351ca697954f1522756db8c165e1f9abdc40c9bc89",
+    "references/ai-first-constitution.md": "eb946d0cac2676412c346be9563e428df297303df57927797151052c83c7df7a",
+    "references/runtime-contract.md": "ff34a2171d76e58da9a81e97fc927d23ebb9a6e7b61055dfe55ca3d281d80649",
     "references/content-admission-policy.md": "7ff14f024e9316d209ec29ebbd23609b6e8d8c0db6147c044d3ec34f0c3f18c6",
-    "references/clip-selection-policy.md": "1ab10229ef3af44e5b40939a298985a3810356bffcfe10bb9758dad706624070",
+    "references/clip-selection-policy.md": "cbace5c2ea9edc29c0e58a745a4350ae05232f174b877f31f58c6bf2af952e84",
     "references/global-rules.md": "94d391d7ce4f952c317c79bf63f5f64037d27884425a77c99039bec68c936eaf",
-    "references/editorial-policy.md": "0ff7403decb7021baaf165a96c62653c49f0a0007cd4ccf96e861c080f00c000",
+    "references/editorial-policy.md": "44fff0a597fc9020cf16cea44e58000039fad298f57f0de73b9d500c2a43361d",
     "references/promotion-policy.md": "8bfd6effddaecf9cb95e96abad5027dab3cdc8ac6198c9461dd4dde7207c0b17",
-    "references/highlight-selection.md": "3cd59b02845e25d95a2dcb7f9fdc8b5dba8728436c1322e6dd0fef1749b885a2",
+    "references/highlight-selection.md": "4f96741861c80c46eff3336f3a45f7816068727fbb008d191e49c156d0e43d87",
     "references/product-knowledge-registry.md": "349cbac72d4cf8b3e87fb7b317acf20c2df0fb750fedeb9c0357c8513cc16bdf",
-    "references/final-check.md": "ce1f6d64042ffe961c0141ecc25fd1b30b3962f4ce993ef80177bfe0b5614833",
+    "references/final-check.md": "8c04a21021fc6bac740a5f8d729347da9c850d6a013cce90825095a2355835b1",
     "references/commerce-advisory.md": "7b338c188abc976ffc6bf64f2ae03e00b87fced33975d1945e117a955ac80e55",
     "references/long-context-mode.md": "d13cb3575f25963b4c6e2069246a5bbb0a570e2f039f9fd8c204cbf1f7d895ac",
     "product-knowledge-packs/scarves.md": "138d3579b7a1f58b266e50373c42b782893b77fb55f85cf9e823e99e82714686",
     "product-knowledge-packs/shoes.md": "13a1711a10721fade8e61a6e8d01fd39375840f6fa398ce6431e2fecd215a272",
     "product-knowledge-packs/womens-fashion.md": "5ca22e0649f5e42c7ce69deab4f29098fcd023c988aed1fdfb5dd891dea7359f",
-    "agents/openai.yaml": "eebbeef49435c7f0bb4c5d5cb81b91ab1cf52732f4266b41d012864b084b1917",
-    "../../plugin.json": "a360e9487a643d0df2996887ee9ea78478b79e26287122ba7f39904068b8c948",
-    "../../.codex-plugin/plugin.json": "75aea4dd430b5bf339e0a3b0c89080296e9082ece6558157b0db691eb6f58f3f"
+    "agents/openai.yaml": "eafdb948d2c0480e29571f927ebf7736dc776a1bf98cf74772c7fa1ab82add58",
+    "../../plugin.json": "9628e22831a86217697ac0d52dde6ef5f06ba2b0ac692aed635888fd6a100c23",
+    "../../.codex-plugin/plugin.json": "601de1b9005b9d6405c4f31a990df863b93b316e35de55440ba3383eb720dcbd"
   },
-  "runtime_sha256": "5b767730e15165c19cb0259d3feb87d1df3b94863331bd05dc66a87c23f1608d",
+  "runtime_sha256": "b8fe3a2367ac3c2e5bcc7247b545ec8fbaaa56c2df23655e918e984d08bc1a18",
   "source_map": [
     {
       "rule_id": "SRC01.L0001",
@@ -3154,7 +3154,7 @@ Skill 版本：**0.4.65**。
 
 ## Embedded source: references/runtime-current.md
 
-# C2 Universal Core 0.4.7 / Skill 0.4.65｜唯一运行规则正文
+# C2 Universal Core 0.4.7 / Skill 0.4.66｜唯一运行规则正文
 
 本文件为构建生成的日常运行正文。其下各权威源文件按原文收录；不要手工编辑本文件。
 源文件 → 规则行 ID → 本文件源章节及行号的完整映射见同目录 `runtime-manifest.json`。
@@ -3209,7 +3209,7 @@ AI 负责商品识别与切换、指代、归属、卖点与购买价值、重�
 2. 工具全部不可用时，只要文本可读，核心任务是否仍能完成？
 3. 是否新增隐性环境前置条件或角色间串行门槛？
 4. 知识包是否只约束事实，没有接管内容结构？
-5. 多商品是否仍先呈现商品与讲解窗口并等用户确认目标商品；完整信息池之后是否将候选识别与三问审核分开，识别并完整展示所有具有开头使用价值的候选；是否对每个候选按原文顺序完整执行三问并如实记录通过、未通过或待核；是否只推荐一个，且有 3/3 候选时从中推荐；展示后是否停止并等用户选择 1–3 个，选择前未编排成片。默认两条仅作为产出目标，不得凑数、降低三问标准或自动选中推荐项。前 2 秒/前 5 秒、开放式观看动力优先级、1.2 倍速参考且不硬截等规则保持；每个用户选定开头独立生成一条完整成片，其他内容与冻结业务规则保持。
+5. 多商品是否仍先呈现商品与讲解窗口并等用户确认目标商品；完整信息池之后是否将候选识别与三问审核分开，识别并完整展示所有具有开头使用价值的候选；是否对每个候选按原文顺序完整执行三问并如实记录通过、未通过或待核；是否只推荐一个，且有 3/3 候选时从中推荐；展示后是否停止并等用户选择 1–3 个，选择前未编排成片。默认两条仅作为产出目标，不得凑数、降低三问标准或自动选中推荐项。前 2 秒/前 5 秒、开放式观看动力优先级、1.5 倍速参考且不硬截等规则保持；每个用户选定开头独立生成一条完整成片，其他内容与冻结业务规则保持。
 
 任一答案不符合本宪章，修改不得发布。
 
@@ -3225,7 +3225,7 @@ AI 负责商品识别与切换、指代、归属、卖点与购买价值、重�
 
 ## 入口、版本与输入
 
-- 当前唯一业务内核为 Core `0.4.7`、Skill `0.4.65`。唯一触发词为 `srt文案`、`srt切片文案`、`str文案`、`C2完整精简版`；通用词 `切片文案` 不触发 C2。
+- 当前唯一业务内核为 Core `0.4.7`、Skill `0.4.66`。唯一触发词为 `srt文案`、`srt切片文案`、`str文案`、`C2完整精简版`；通用词 `切片文案` 不触发 C2。
 - 正式输入为 SRT 或逐条时长文本。只有 MP4 时请用户提供文本；同时提供 SRT/MP4 时按文本剪辑，不声称已核验未查看的画面或原声，不伪造字幕、序号或时间。
 - B 商品识别判定顺序为：先识别当前字幕 -> 查看必要前后文 -> 主商品/独立讲解商品/搭配辅助/仅提及/归属待定 -> 商品切换及关联关系。使用必要相邻原始字幕确认商品身份、代词指向和关联；当前句不能确定时先看必要前后文，上下文可确认则归属，上下文仍不能确认则归属待定，禁止猜测。
 - 上下文核对后仍按现有类别归类为主商品、独立讲解商品、搭配辅助或归属待定；仅提及单独标注，不据此猜测身份。
@@ -3253,7 +3253,7 @@ AI 负责商品识别与切换、指代、归属、卖点与购买价值、重�
 
 1. 完整解析来源并确认读取范围。为每条字幕保留不可变原始映射：原始序号、逐字原话、时间码或精确时长、来源顺序。存在缺行、重复编号、倒置时间、非正时长、乱码或截断时标明范围；未解析范围为 BLOCKED，不得当作已检查或据此推断。
 2. 完整读取目标商品全部有效窗口，并在同一次语义分析中建立完整信息池：有效独立购买信息、商品/款式归属、原话来源、必要证据与条件、重复/递进关系、待核事实和风险标记。按 `references/promotion-policy.md` 在完整上下文中另建促单候选与决策语义单元，不作为主体卖点或其支持信息排序；全量识别后进行真实重复竞争、独立价值判断和最小完整组合筛选，不以主题相同删除独立价值。
-3. 信息池完成后，按 `references/editorial-policy.md` 识别所有确有开头使用价值的真实候选，数量不设上限；候选识别与三问质量审核相互独立。每个候选都必须逐一执行三个原有问题，保持原文、顺序和标准，结合完整开头单元及后续实际承接和兑现记录每问通过、未通过或待核。三问未全部通过、部分通过、全部未通过或待核，都不能成为隐藏有开头价值候选的理由。前 2 秒吸引力和前 5 秒连续吸引力联合判断；1.2 倍速下原素材累计 2.4 秒、6 秒只作参考，不是硬剪辑点，不得硬截完整原话。
+3. 信息池完成后，按 `references/editorial-policy.md` 识别所有确有开头使用价值的真实候选，数量不设上限；候选识别与三问质量审核相互独立。每个候选都必须逐一执行三个原有问题，保持原文、顺序和标准，结合完整开头单元及后续实际承接和兑现记录每问通过、未通过或待核。三问未全部通过、部分通过、全部未通过或待核，都不能成为隐藏有开头价值候选的理由。前 2 秒吸引力和前 5 秒连续吸引力联合判断；1.5 倍速下原素材累计 3 秒、7.5 秒只作参考，不是硬剪辑点，不得硬截完整原话。
 4. 完成全量候选识别和逐候选三问审核后，按 `references/editorial-policy.md` 的简洁格式完整展示所有候选，并从全部候选中推荐且只推荐一个最佳开头。若有 3/3 候选，必须从 3/3 候选中比较推荐；若没有，仍从有开头价值的候选中推荐最值得考虑的一条并如实保留缺陷。状态和推荐标记只放在各候选标题下方一行；完整字幕、实际序号、完整片段时长都准确展示，不重复列审核信息或另设推荐框。AI 必须停在候选展示步骤，等待用户明确选择 1–3 个开头；推荐不等于选择。
 5. 用户选择前不得自动选中、预选、代选、补选或进入正式成片编排。用户选择几个开头，就生成几条独立完整成片。每条必须以对应开头的完整连续语义单元开始，不得以其他候选替换或顶替；每条先建立完整覆盖计划，在写正文前完成首次容量规划与重复表达竞争，首稿直接采用优化后的选段；完整覆盖独立有效卖点及必要证据、条件和限制，再动态划分板块、调整板块内原话顺序和板块间顺序。整条视频连贯性优先，保持观看动力与购买价值递进，不按板块价值高低机械排序；板块完整成组、禁止跨板块穿插，每条独立终检。主体可合理复用，但不能只是替换开头。默认两条视频只作产出目标，不决定开头选择数、不要求凑出两个开头、不降低三问质量标准。时长和必要省略唯一按 `references/clip-selection-policy.md`。
 6. 促单候选、语义单元、重复筛选、事实核验和动态结尾唯一遵循 `references/promotion-policy.md`；最终筛选组合置于最后独立板块。现有动态交易信息、正式禁词、绝对化宣传和真实标价边界保持不变，不编造、改写、补充或跨商品移用原话。
@@ -3265,7 +3265,7 @@ AI 负责商品识别与切换、指代、归属、卖点与购买价值、重�
 ## 工具、终检与修复
 
 - 日常执行不调用 Python、脚本或外部工具，不生成或依赖 JSON 中间流水线；AI 直接依据可靠文本、不可变序号/原话/时长映射及原有语义判断完成工作。工具不可用不是前置条件；日常核验方式标记为“模型逐条对照”。逐句精确对源、逐条序号与最终顺序都必须可核实，否则阻断交付，不称为程序核验。
-- 每条方案在写正文前完成首次容量规划，首稿直接以优化后的选段为基础；不得等用户指出过长后才开始压缩。全片统一按 1.2 倍速估算（预计成片时长 = 原始选段累计时长 ÷ 1.2），折算后 90 秒为目标。超过 90 秒比较板块增量；100 秒为可接受参考，超过 100 秒逐条复核且不自动截断。SRT 按连续源序号组计算“末条 end − 首条 start”并计组内间隔，逐条时长文本逐项相加，再按 1.2 倍速折算；时长显示采用整秒级粗估，阈值按未取整的折算时长判断。第一、三部分按每条成片分别复用同一最终计划记录中的源时长和 `playback_duration_display`；字幕定位保留原始时间码或原始序号。
+- 每条方案在写正文前完成首次容量规划，首稿直接以优化后的选段为基础；不得等用户指出过长后才开始压缩。全片统一按 1.5 倍速估算（预计成片时长 = 原始选段累计时长 ÷ 1.5），折算后 90 秒为目标。超过 90 秒比较板块增量；100 秒为可接受参考，超过 100 秒逐条复核且不自动截断。SRT 按连续源序号组计算“末条 end − 首条 start”并计组内间隔，逐条时长文本逐项相加，再按 1.5 倍速折算；时长显示采用整秒级粗估，阈值按未取整的折算时长判断。第一、三部分按每条成片分别复用同一最终计划记录中的源时长和 `playback_duration_display`；字幕定位保留原始时间码或原始序号。
 - 现有 Final Quality Auditor 在同一次任务内只对实际写出的成片完成一次终检：逐条核验适用覆盖、来源、归属、证据、条件、原话、合规和上下文连续性。方案数量与时长例外按唯一规则；不新增 Agent、模型轮次或独立台账。
 - 失败时按根因只修复受影响片段，并核对相邻语境；相同根因最多三轮实质修复。复修后重验导致失败的项目及受影响回归，并完成一次最终整体验收；只重出受影响段落，不重写整份五部分。不得通过删点、降低标准或隐藏 BLOCKED/FAIL 换取通过。
 
@@ -3358,7 +3358,7 @@ B 商品识别可以读取完整原始 SRT 和必要前后文，供 AI 识别主
 
 ## 90 秒目标与逐条容量复核
 
-- **全片统一按 1.2 倍速估算。预计成片时长 = 原始选段累计时长 ÷ 1.2。折算后 90 秒是有效信息密度目标；100 秒可作为可接受参考，不是硬上限。**SRT 累加连续选段组的时间跨度；逐条时长文本按入选条目时长逐条相加。先累计再折算，按未取整的折算时长判断是否超过 90 秒或 100 秒。开头前 2 秒和前 5 秒的吸引力参考沿用同一倍速，具体见 editorial-policy.md。每个所选开头都单独估算、单独优化。
+- **全片统一按 1.5 倍速估算。预计成片时长 = 原始选段累计时长 ÷ 1.5。折算后 90 秒是有效信息密度目标；100 秒可作为可接受参考，不是硬上限。**SRT 累加连续选段组的时间跨度；逐条时长文本按入选条目时长逐条相加。先累计再折算，按未取整的折算时长判断是否超过 90 秒或 100 秒。开头前 2 秒和前 5 秒的吸引力参考沿用同一倍速，具体见 editorial-policy.md。每个所选开头都单独估算、单独优化。折算示例：原始累计时长 135 秒对应最终 90 秒；150 秒对应最终 100 秒。
 - 首次容量规划优先合并重复表达的选择，保留最能表达本条信息且上下文完整的一条原话；大致重复/强调表达先竞争，递进信息、独立理由、必要证据及条件分别保留。不得为了接近 90 秒删去其他独立有效信息，也不得为凑足时长加入重复话术。
 - 首稿直接采用容量规划后的选段。优先通过压缩无新增价值的重复表达控制时长；只有在仍需优化时，才检查可整块省略的低贡献补充板块。任何取舍均不得省略唯一承载某个有效卖点或成立所必需的理由、证据、条件、上下文、顾虑回应、限制和衔接。
 - 超过 90 秒时，针对当前成片和购买核心动态比较各内容板块的增量价值，优先压缩无新增价值的重复表达。确有必要时，仅可整块省略没有尚未覆盖的独立有效卖点、也不承担必要理由、证据、条件、顾虑回应、事实边界或衔接作用的低贡献完整板块。不得预定低价值类别，不得按卖点名称或主题机械取舍；不确定时保留。
@@ -3464,7 +3464,7 @@ B 商品识别可以读取完整原始 SRT 和必要前后文，供 AI 识别主
 
 默认对象是第一次刷到视频、不了解主播和直播背景的陌生潜在买家。完整读取目标商品全部有效窗口、建立全部有效卖点信息池并完成粒度判断后，才识别开头候选。
 
-把真实钩子原话与理解、延续它所需的紧邻承接联合编排为一个连续开头单元，综合判断前 2 秒能否吸引注意，以及前 5 秒能否把观看兴趣连续承接下去。沿用全片估时的 1.2 倍速作吸引力参照：成片前 2 秒约对应原素材累计 2.4 秒，前 5 秒约对应原素材累计 6 秒。两个时间点只用于判断参考，不是选段资格线或硬剪辑点；不得为对齐时间硬截完整原话、半截句子、破坏自然语义或遗漏必要承接。完整自然表达或必要语境超出参考时长时，保留完整原话与必要承接。
+把真实钩子原话与理解、延续它所需的紧邻承接联合编排为一个连续开头单元，综合判断前 2 秒能否吸引注意，以及前 5 秒能否把观看兴趣连续承接下去。沿用全片估时的 1.5 倍速作吸引力参照：成片前 2 秒约对应原素材累计 3 秒，前 5 秒约对应原素材累计 7.5 秒。两个时间点只用于判断参考，不是选段资格线或硬剪辑点；不得为对齐时间硬截完整原话、半截句子、破坏自然语义或遗漏必要承接。完整自然表达或必要语境超出参考时长时，保留完整原话与必要承接。
 
 承接须依据当前原话动态延续或增强观看动力，例如情绪感染、视觉/动作期待、种草兴趣或具体购买收益；可体现其中一项或多项，也可由素材中的其他有效关系承担，不要求固定类型、顺序或组合。可观察情绪感染、视觉引导、好奇期待、审美种草、场景代入、共情、需求与收益、自然原生感、目标顾客相关性、事实支持及后文承接；这些只是当前素材的观察角度，不是封闭分类或固定检查清单。真实喜爱、动作展示、视觉好奇、具体购买收益等都可成为入口或承接点。以陌生潜在买家的继续观看欲望和与商品相关的购买兴趣作综合判断；这只是文本编排判断，不等于实际留存或成交结果。观看动力用于比较入口吸引力，不作为缩小候选范围的层级门槛；不得把卖点类别或类型名称机械映射为优先级，也不设固定顺序、权重、分数或额外语义轮次。入口之后仍按现有动态购买决策结构组织内容；开头不缩小后续信息池，每条方案继续覆盖全部有效卖点，促单遵循 `references/promotion-policy.md`。
 
@@ -3488,7 +3488,7 @@ B 商品识别可以读取完整原始 SRT 和必要前后文，供 AI 识别主
 
 AI 必须综合比较全部有开头价值的候选，并且只推荐一个最佳候选。只要有三问 3/3 候选，推荐须从 3/3 候选中比较产生；同时仍完整比较和展示其余候选，不因未达 3/3 而忽略其开头价值。没有 3/3 候选时，从仍有开头价值的候选中推荐最值得考虑的一条，并保留真实审核缺陷；不得伪造通过状态或为默认视频数量凑选第二个开头。
 
-候选展示严格沿用简洁列表结构，每项依次为：方案名称；标题下方的一行三问状态及可选的 `【AI推荐】` 标记；完整、逐行、顺序不变的原始开头字幕；实际 SRT 原始序号及完整候选片段的 1.2 倍速预计时长（原始累计时长 ÷ 1.2）。不得缩写、改写、截断字幕、以省略号代替内容、只展示首句、重复展示审核细项或另设推荐文本框。三问状态只在标题下方出现一次；只有一个候选标记 `【AI推荐】`。
+候选展示严格沿用简洁列表结构，每项依次为：方案名称；标题下方的一行三问状态及可选的 `【AI推荐】` 标记；完整、逐行、顺序不变的原始开头字幕；实际 SRT 原始序号及完整候选片段的 1.5 倍速预计时长（原始累计时长 ÷ 1.5）。不得缩写、改写、截断字幕、以省略号代替内容、只展示首句、重复展示审核细项或另设推荐文本框。三问状态只在标题下方出现一次；只有一个候选标记 `【AI推荐】`。
 
 展示全部候选和一个推荐后，停止开头选择流程并等待用户明确选择 1–3 个开头。推荐不等于选择；不得预选、自动选中、代选或补选。用户可选择推荐项、其他候选或三问未全部通过的候选；选择未全部通过的候选时保留真实审核状态。收到用户选择前不得进入正式成片编排。用户选择几个开头，才生成几条独立完整成片；默认两条视频只是产出目标，不是要求选择两个开头或降低审核标准的指令。
 
@@ -3579,7 +3579,7 @@ AI 必须综合比较全部有开头价值的候选，并且只推荐一个最�
 
 ### 90 秒信息密度与完整性
 
-首次容量优化、90 秒目标、100 秒参考、全片 1.2 倍速折算及逐条复核均按唯一规则源 `references/clip-selection-policy.md` 执行。本节不另行定义时长估算或首稿优化顺序。
+首次容量优化、90 秒目标、100 秒参考、全片 1.5 倍速折算及逐条复核均按唯一规则源 `references/clip-selection-policy.md` 执行。本节不另行定义时长估算或首稿优化顺序。
 
 
 ## 促单
@@ -3697,7 +3697,7 @@ AI 必须综合比较全部有开头价值的候选，并且只推荐一个最�
 
 同一购买理由的重复表达组合竞争，和在超时情况下省略低贡献完整板块，是两个不同层面的判断；依本文件优化组合时不得把仍有独立价值的信息改称冗余，低贡献板块省略只按 `references/clip-selection-policy.md` 的条件执行。
 
-**时长与信息密度：**全片统一按 1.2 倍速估算（预计成片时长 = 原始选段累计时长 ÷ 1.2），折算后 90 秒为目标；超过 90 秒开始比较板块增量，100 秒是可接受参考而非硬上限；超过 100 秒逐条复核，不自动截断。完整规则只见 `references/clip-selection-policy.md`。
+**时长与信息密度：**全片统一按 1.5 倍速估算（预计成片时长 = 原始选段累计时长 ÷ 1.5），折算后 90 秒为目标；超过 90 秒开始比较板块增量，100 秒是可接受参考而非硬上限；超过 100 秒逐条复核，不自动截断。完整规则只见 `references/clip-selection-policy.md`。
 
 
 ## 卖点覆盖与证据选择
@@ -3782,7 +3782,7 @@ AI 必须综合比较全部有开头价值的候选，并且只推荐一个最�
 - 记录解析块数、总块数、已解析与未解析范围、行号及诊断。无法解析的范围为 BLOCKED；不得将其描述为已完整核验。
 - 检查序号重复或倒置、时间码倒置和非正时长。SRT 按连续源序号组计算“末条 end − 首条 start”；逐条时长文本累计入选条目。
 - 序号硬门：对照不可变原始映射，逐条核对每个入选序号的原话、时长、商品归属和播放顺序；最终成片正文与第五部分原序号必须来自同一最终选择记录，并与原始映射逐项完全一致。最终序号输出必须与所选原始序号逐项完全一致。任一不一致即 FAIL；无法核实即 BLOCKED，禁止交付。
-- 开发回归可以机械检查选择结构、完整选段映射与最终序号输出；该检查不得替代日常模型逐条对照或语义覆盖判断。时长估算仍按 `references/clip-selection-policy.md` 统一按全片 1.2 倍速折算。整秒显示与超时复核使用同一估时依据。
+- 开发回归可以机械检查选择结构、完整选段映射与最终序号输出；该检查不得替代日常模型逐条对照或语义覆盖判断。时长估算仍按 `references/clip-selection-policy.md` 统一按全片 1.5 倍速折算。整秒显示与超时复核使用同一估时依据。
 - 正式禁词 gate 读取 `references/global-rules.md` 唯一词库：机械硬拦截 `direct` 词条及已明确登记的直接等价表达；`contextual` 词条按表内触发条件分类，明确商品绝对化宣传命中完整字幕句，确认的普通序数/操作顺序/时间表达放行，无法判断的表达仅提示复核。开发扫描器只覆盖词库明确登记的结构边界，不替代日常 AI 的商品归属与完整语境判断。疑似 ASR、谐音、简称及未入库风险单独提示，不自动拦截、不自动添加别名；不设客观事实证明或凭证明解禁的例外。任何命中均不得连带删除相邻字幕或改写原句。
 - `risk_hint` 仅供 AI 按语境判断，不自动升级为硬失败，也不是合规结论。
 
@@ -3795,9 +3795,9 @@ AI 必须综合比较全部有开头价值的候选，并且只推荐一个最�
 5. 正式词库之外的语义等价、事实边界和上下文风险；风险提示不自动拦截，也不构成事实核实或合规结论。
 6. `contextual` 词条是否满足 `references/global-rules.md` 的商品宣传触发条件；销量/行业/品牌/同类排名第一、商品品质/效果/推荐最好、商品语境中的首选及截图列出的其他商品绝对化主张拦截完整句。“第一件拿出来”“第一步先看版型”“第一条裤子是黑色的”“最好明天发货”“最好先看尺码”“你最好先试穿”等普通表达放行。商品语境中的“我的首选”“首选搭配”不得作为白名单；客观事实证明不解除拦截。“不易起球”是明确允许表达；促单中的绝对化表达仍审核。真实商品标价不是禁词命中，来源与 SKU 对应可核验时可在主体保留；结尾促单价格继续执行 `references/editorial-policy.md` 既有规则。
 7. 多商品是否先完成商品识别并等待用户选商品；之后是否识别并展示所有具有开头使用价值的候选，不以三问结果筛掉候选；是否逐一完整执行原有三问、保持原文顺序并记录真实状态；是否只推荐一个最佳开头，存在 3/3 时从中推荐；是否展示后停止并等待用户选择 1–3 个。默认两条只是产出目标，不得自动选择、凑数或放宽审核。
-8. 开头是否在完整信息池后把真实钩子原话与必要紧邻承接联合判断；是否逐条判断信息缺口清晰度、结合后续内容判断悬念揭晓时机、遮住封面和标题后仅凭开头单元判断独立留人能力；是否避免好奇刚建立就结束悬念或为留人刻意拖延；负面困扰型开头是否核实紧邻回应会自然引出具体购买理由，且未让负面印象主导。前 2 秒/前 5 秒参考、1.2 倍速时间点仅作参考且不硬截等既有规则保持；主播设问没有被包装为真实顾客反馈；仅凭 SRT 时音画效果标为未核验。
+8. 开头是否在完整信息池后把真实钩子原话与必要紧邻承接联合判断；是否逐条判断信息缺口清晰度、结合后续内容判断悬念揭晓时机、遮住封面和标题后仅凭开头单元判断独立留人能力；是否避免好奇刚建立就结束悬念或为留人刻意拖延；负面困扰型开头是否核实紧邻回应会自然引出具体购买理由，且未让负面印象主导。前 2 秒/前 5 秒参考、1.5 倍速时间点仅作参考且不硬截等既有规则保持；主播设问没有被包装为真实顾客反馈；仅凭 SRT 时音画效果标为未核验。
 9. 每条成片是否仅在用户选择后从对应完整开头单元开始，成片数量是否与用户所选数量一致；每条是否独立生成并覆盖全部有效卖点，不能仅替换开头或由其他成片补足。
-10. 是否在写正文前针对每条成片完成首次容量规划与重复表达竞争，并让首稿直接采用优化选段；独立有效卖点及必要支持仍逐条完整覆盖。全片统一按 1.2 倍速估算（预计成片时长 = 原始选段累计时长 ÷ 1.2），折算后 90 秒为目标。超过 90 秒比较当前方案的板块增量；只有没有尚未覆盖的独立有效卖点、也不承担必要理由、证据、条件、顾虑回应、事实边界或衔接作用的低贡献完整补充板块，才可整块省略。100 秒为可接受参考，超过 100 秒逐条复核且不自动截断。
+10. 是否在写正文前针对每条成片完成首次容量规划与重复表达竞争，并让首稿直接采用优化选段；独立有效卖点及必要支持仍逐条完整覆盖。全片统一按 1.5 倍速估算（预计成片时长 = 原始选段累计时长 ÷ 1.5），折算后 90 秒为目标。超过 90 秒比较当前方案的板块增量；只有没有尚未覆盖的独立有效卖点、也不承担必要理由、证据、条件、顾虑回应、事实边界或衔接作用的低贡献完整补充板块，才可整块省略。100 秒为可接受参考，超过 100 秒逐条复核且不自动截断。
 11. 原始映射是否不可变；每条原话、序号与时长是否逐条核对；第五部分序号是否与成片正文和播放顺序逐项一致，任一错配或无法核实即阻断交付。
 12. **标题、话题与交付**：标题与话题不得出现链接/购物入口信息，也不得转述被排除内容来绕过准入；确认最终正文、标题、话题无链接内容重新入片。终检所有实际写出的成片；最终输出仍只有原五部分，所有待核和未验证事项如实说明。
 
@@ -3806,11 +3806,11 @@ AI 必须综合比较全部有开头价值的候选，并且只推荐一个最�
 出现任一项，实际成片验收不通过：
 
 - 未完整读取目标商品有效窗口或未建立完整信息池，就比较开头或写方案。
-- 开头比较扩展为完整成片竞争、资格评分或多维排名；未纳入全部具有开头使用价值的候选，或将观看动力优先级误作候选排除条件；按卖点类别或类型名称机械归类；未检查信息缺口、揭晓时机或遮住封面标题后的独立留人能力；让好奇刚建立就结束悬念、为留人刻意拖延、依赖封面标题补足开头，或把直接确认的负面表现单独作为开头而未让紧邻回应引出具体购买理由；未把钩子与紧邻承接联合判断；把 1.2 倍速对应的 2.4 秒/6 秒当成硬剪辑点并硬截原话；主播设问被写成顾客真实反馈；仅凭 SRT 声称视觉、语气、表情或情绪已验证。
+- 开头比较扩展为完整成片竞争、资格评分或多维排名；未纳入全部具有开头使用价值的候选，或将观看动力优先级误作候选排除条件；按卖点类别或类型名称机械归类；未检查信息缺口、揭晓时机或遮住封面标题后的独立留人能力；让好奇刚建立就结束悬念、为留人刻意拖延、依赖封面标题补足开头，或把直接确认的负面表现单独作为开头而未让紧邻回应引出具体购买理由；未把钩子与紧邻承接联合判断；把 1.5 倍速对应的 3 秒/7.5 秒当成硬剪辑点并硬截原话；主播设问被写成顾客真实反馈；仅凭 SRT 声称视觉、语气、表情或情绪已验证。
 - 用户选择前进入正式成片编排；未识别或未展示仍有开头价值的候选；三问被跳过、改写、重排、放宽或把待核判为通过；三问未全部通过就隐藏有开头价值的候选；没有 3/3 时不如实保留缺陷或伪造通过；推荐多个候选或把推荐自动选成用户选择；未等待用户选择即成片；用户选几个开头却生成不同数量；默认两条被用于凑数或降低质量标准；任何成片未从用户对应完整开头单元起始、擅自替换开头、仅替换开头而未独立覆盖有效卖点。
 - 最终成片或第五部分序号与不可变原始映射中的序号、原话、时长或播放顺序不符，或无法逐项核实。
 - 摘要有效时仍强制重新完整读取所有规则，或摘要失效/缺失/哈希不匹配时继续按摘要执行。
-- 任一实际输出方案未先完成有效卖点覆盖，或未在写稿前完成首次容量规划、首稿没有直接采用优化选段、未遵循逐条容量复核和必要板块省略记录；全片估时未按原始选段累计时长 ÷ 1.2 折算也属失败。
+- 任一实际输出方案未先完成有效卖点覆盖，或未在写稿前完成首次容量规划、首稿没有直接采用优化选段、未遵循逐条容量复核和必要板块省略记录；全片估时未按原始选段累计时长 ÷ 1.5 折算也属失败。
 - 原话改写、补造、不连续拼接、来源编号错误、商品串用或条件/归属改变。
 - 主体介绍和促单按关键词或孤立字幕分类；未全量识别购买决策候选；不同顾客、商品、款式或必要条件被混拼；同一语义单元被拆碎或重排内部问答；真正重复未竞争、独立购买信息被删，或重复候选堆叠而未形成最小完整组合。
 - 未核验参数、护理、温度、尺码、吊牌或溯源等关键事实，却被表述为已核实；顾客选择情境被忽略，普通审美搭配被自动当成促单，或实际帮助购买选择的搭配建议被漏掉。
@@ -3830,7 +3830,7 @@ AI 必须综合比较全部有开头价值的候选，并且只推荐一个最�
 2. **读取顺序与完整信息池**：确认所有目标窗口读完后才建立完整信息池并控制粒度；未因第一条强卖点或局部方案提前锁定角度。
 3. **粒度、归属与事实边界**：有效独立购买信息未被拆得过细或合并遗漏；商品、款式、对象、限制和适用条件清楚。
 4. **商品与候选审核**：多商品先等待用户确认目标商品；之后在完整信息池后识别所有有开头价值的候选，并逐一完整执行三问，结合后续承接与兑现核验；三问状态只标一次，待核不算通过，候选不得因未全部通过而隐藏。完整展示所有候选并只推荐一个；如有 3/3，从中推荐。展示后等待用户选择 1–3 个，用户选择前不进入成片编排。默认两条只是产出目标。
-5. **开头判断**：按原文、原顺序逐一执行信息缺口、悬念揭晓时机、遮住封面和标题后的独立留人三问；每问结合完整开头单元，前两问同时检查后续实际承接和兑现。负面困扰须由真实顾客表达或主播清楚转述，直接确认负面表现不得单独起头，紧邻回应应自然引出具体购买理由；穿着限制可在主体中如实说明。保持动态观看动力优先级、前 2 秒/前 5 秒连续判断、1.2 倍速下原素材累计 2.4 秒/6 秒仅作参考且不硬截。未全部通过候选仍展示；未核实内容不判通过。仅凭 SRT 不声称音画已验证。
+5. **开头判断**：按原文、原顺序逐一执行信息缺口、悬念揭晓时机、遮住封面和标题后的独立留人三问；每问结合完整开头单元，前两问同时检查后续实际承接和兑现。负面困扰须由真实顾客表达或主播清楚转述，直接确认负面表现不得单独起头，紧邻回应应自然引出具体购买理由；穿着限制可在主体中如实说明。保持动态观看动力优先级、前 2 秒/前 5 秒连续判断、1.5 倍速下原素材累计 3 秒/7.5 秒仅作参考且不硬截。未全部通过候选仍展示；未核实内容不判通过。仅凭 SRT 不声称音画已验证。
 6. **逐条完整覆盖**：先从完整信息池覆盖每条成片的全部有效卖点和必要支持；容量复核若省略有效板块，记录其内容和本条理由；并集不代替逐条核对。
 7. **原话与促单专项终检**：按 `references/promotion-policy.md` 核对分类、候选完整性、问答和条件、商品/顾客归属、原始顺序、重复竞争、独立信息覆盖、事实待核状态及结尾连贯性；核对促单是否承接当前成片的种草情绪和购买价值、是否发生同类问答/说明堆叠、是否保留不可替代的购买信息，以及素材中的真实情绪、信心和行动原话是否获得适当竞争。不得因追求情绪或短时长导致业务规则退化；无适用情绪或行动原话不构成失败。选入促单不进入主体卖点支持或排序，筛选后的完整原话置于最后。现有动态交易信息、正式禁词和绝对化审核照常执行。
 8. **时长、信息密度与板块边界**：每条先完整覆盖再计算时长；90 秒为目标，超过 90 秒比较板块增量，100 秒为可接受参考，超过 100 秒逐条复核且不自动截断；仅可按唯一规则整块省略合格的低贡献补充板块，并说明针对本条核心的理由。板块分类开放，板块内可调序，板块间整块动态排序；整条视频连贯性优先，保持观看动力与购买价值递进，不按板块价值高低机械排序；禁止跨板块交叉穿插，每条成片独立完成排序和终检。

@@ -26,8 +26,8 @@ class PurchasePromptNeutralityTests(unittest.TestCase):
     def test_plugin_versions_are_current(self):
         plugin = ROOT.parents[1]
         self.assertEqual((plugin / "VERSION").read_text().strip(), "0.4.7")
-        self.assertEqual(json.loads((plugin / "plugin.json").read_text(encoding="utf-8"))["version"], "0.4.65")
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.65")
+        self.assertEqual(json.loads((plugin / "plugin.json").read_text(encoding="utf-8"))["version"], "0.4.66")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.66")
 
     def test_classification_uses_full_context_and_function_not_keywords(self):
         policy = (ROOT / "references" / "promotion-policy.md").read_text(encoding="utf-8")
@@ -73,7 +73,7 @@ class PurchasePromptNeutralityTests(unittest.TestCase):
     def test_existing_output_duration_and_runtime_boundaries_remain(self):
         clip = (ROOT / "references/clip-selection-policy.md").read_text(encoding="utf-8")
         contract = (ROOT / "references/runtime-contract.md").read_text(encoding="utf-8")
-        self.assertIn("预计成片时长 = 原始选段累计时长 ÷ 1.2", clip)
+        self.assertIn("预计成片时长 = 原始选段累计时长 ÷ 1.5", clip)
         self.assertIn("90 秒是有效信息密度目标", clip)
         self.assertIn("100 秒可作为可接受参考", clip)
         self.assertIn("固定五部分交付", contract)

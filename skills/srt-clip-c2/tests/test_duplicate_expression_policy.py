@@ -11,26 +11,26 @@ import test_repetition_semantics as prior_cases
 # Human-reviewed test source: broad appearance praise competes, while each
 # separately useful fit, construction, wearing, and outfit detail remains.
 CUES = {
-    500: (Decimal("5.0"), "这个针织衫真的特别好看"),
-    501: (Decimal("5.0"), "我真的太喜欢这个款了"),
-    502: (Decimal("5.0"), "你们看上身效果真的特别漂亮"),
-    503: (Decimal("5.0"), "这个款式真的太美了"),
-    510: (Decimal("7.25"), "腰线收得高，能修饰胯宽"),
-    511: (Decimal("7.25"), "大腿有点肉穿上也不紧"),
-    512: (Decimal("7.25"), "面料摸起来很柔软"),
-    513: (Decimal("7.25"), "内侧有一层薄磨毛"),
-    514: (Decimal("7.25"), "面料有弹性，抬手不扯"),
-    515: (Decimal("7.25"), "穿上不显得厚重"),
-    516: (Decimal("7.25"), "领口罗纹收边"),
-    517: (Decimal("7.25"), "袖口走线收得干净"),
-    518: (Decimal("7.25"), "衣摆盖过胯部"),
-    519: (Decimal("7.25"), "搭配西装裤适合通勤"),
-    520: (Decimal("7.25"), "搭配牛仔裤周末也合适"),
-    521: (Decimal("7.25"), "肩线往里收，视觉上更显腰"),
-    522: (Decimal("7.25"), "后背有一道竖向分割线"),
-    523: (Decimal("7.25"), "坐下后腰部没有明显拉扯感"),
-    524: (Decimal("7.25"), "短款外套叠穿时下摆不会堆在腰部"),
-    525: (Decimal("7.25"), "转身时后背活动没有明显牵扯"),
+    500: (Decimal("6.25"), "这个针织衫真的特别好看"),
+    501: (Decimal("6.25"), "我真的太喜欢这个款了"),
+    502: (Decimal("6.25"), "你们看上身效果真的特别漂亮"),
+    503: (Decimal("6.25"), "这个款式真的太美了"),
+    510: (Decimal("9.0625"), "腰线收得高，能修饰胯宽"),
+    511: (Decimal("9.0625"), "大腿有点肉穿上也不紧"),
+    512: (Decimal("9.0625"), "面料摸起来很柔软"),
+    513: (Decimal("9.0625"), "内侧有一层薄磨毛"),
+    514: (Decimal("9.0625"), "面料有弹性，抬手不扯"),
+    515: (Decimal("9.0625"), "穿上不显得厚重"),
+    516: (Decimal("9.0625"), "领口罗纹收边"),
+    517: (Decimal("9.0625"), "袖口走线收得干净"),
+    518: (Decimal("9.0625"), "衣摆盖过胯部"),
+    519: (Decimal("9.0625"), "搭配西装裤适合通勤"),
+    520: (Decimal("9.0625"), "搭配牛仔裤周末也合适"),
+    521: (Decimal("9.0625"), "肩线往里收，视觉上更显腰"),
+    522: (Decimal("9.0625"), "后背有一道竖向分割线"),
+    523: (Decimal("9.0625"), "坐下后腰部没有明显拉扯感"),
+    524: (Decimal("9.0625"), "短款外套叠穿时下摆不会堆在腰部"),
+    525: (Decimal("9.0625"), "转身时后背活动没有明显牵扯"),
 }
 DENSITY_KEEP = {502, *range(510, 524)}
 COMPLETE_KEEP = DENSITY_KEEP | {524, 525}
@@ -51,12 +51,12 @@ class Phase3DuplicateControlTests(unittest.TestCase):
     def test_removed_praise_frees_room_for_unique_information_near_90_seconds(self):
         kept_seconds = sum((CUES[i][0] for i in DENSITY_KEEP), Decimal("0"))
         unfiltered_seconds = sum((CUES[i][0] for i in DENSITY_KEEP | {500, 501, 503}), Decimal("0"))
-        self.assertEqual(kept_seconds / Decimal("1.2"), Decimal("88.75"))
-        self.assertEqual(unfiltered_seconds / Decimal("1.2"), Decimal("101.25"))
+        self.assertEqual(kept_seconds / Decimal("1.5"), Decimal("88.75"))
+        self.assertEqual(unfiltered_seconds / Decimal("1.5"), Decimal("101.25"))
 
     def test_useful_information_can_continue_past_90_seconds_without_hard_cut(self):
         kept_seconds = sum((CUES[i][0] for i in COMPLETE_KEEP), Decimal("0"))
-        self.assertGreater(kept_seconds / Decimal("1.2"), Decimal("90"))
+        self.assertGreater(kept_seconds / Decimal("1.5"), Decimal("90"))
         self.assertIn(524, COMPLETE_KEEP)
         self.assertIn(525, COMPLETE_KEEP)
 

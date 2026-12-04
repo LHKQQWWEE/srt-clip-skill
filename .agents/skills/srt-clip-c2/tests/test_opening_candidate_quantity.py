@@ -88,10 +88,10 @@ def render_candidates(items: list[dict[str, object]], recommended_id: str) -> li
         cues = [SOURCE_CUES[cue_id] for cue_id in item["cue_ids"]]
         source_ids = item["cue_ids"]
         source_span = f"#{source_ids[0]}–{source_ids[-1]}" if len(source_ids) > 1 else f"#{source_ids[0]}"
-        estimated = duration_seconds(source_ids) / Decimal("1.2")
+        estimated = duration_seconds(source_ids) / Decimal("1.5")
         lines = [f"{item['id']}｜{item['title']}", status_line(item, recommended_id=recommended_id)]
         lines.extend(str(cue["text"]) for cue in cues)
-        lines.append(f"原始序号 {source_span} · 1.2倍速约{format_seconds(estimated)}秒")
+        lines.append(f"原始序号 {source_span} · 1.5倍速约{format_seconds(estimated)}秒")
         rendered.append("\n".join(lines))
     return rendered
 
@@ -195,13 +195,13 @@ class OpeningCandidateQuantityTests(unittest.TestCase):
         self.assertEqual(first[1], "【三问：3/3通过】 【AI推荐】")
         self.assertEqual(first[2], SOURCE_CUES["1"]["text"])
         self.assertEqual(first[3], SOURCE_CUES["2"]["text"])
-        self.assertEqual(first[4], "原始序号 #1–2 · 1.2倍速约1.7秒")
+        self.assertEqual(first[4], "原始序号 #1–2 · 1.5倍速约1.3秒")
         self.assertEqual(sum(card.count("AI推荐") for card in cards), 1)
         self.assertFalse(any("审核表" in card or "问题一、问题二、问题三" in card for card in cards))
         self.assertNotIn("...", "\n".join(cards))
         for cue_id in ("3", "5"):
             self.assertIn(SOURCE_CUES[cue_id]["text"], "\n".join(cards))
-        self.assertIn("原始累计时长 ÷ 1.2", EDITORIAL)
+        self.assertIn("原始累计时长 ÷ 1.5", EDITORIAL)
 
     def test_candidate_identification_is_uncapped_and_excludes_only_no_value_content(self):
         items = [candidate(str(i), ["3"], ["failed"] * 3, value=True) for i in range(12)]

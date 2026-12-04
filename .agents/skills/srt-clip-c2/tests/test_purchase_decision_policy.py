@@ -11,8 +11,8 @@ def read(path):
 class PurchaseDecisionPolicyTests(unittest.TestCase):
     def test_inventory_precedes_review_recommendation_user_choice_and_plan_generation(self):
         contract = read("references/runtime-contract.md")
-        self.assertLess(contract.index("建立完整信息池"), contract.index("识别所有确有开头使用价值的真实候选"))
-        self.assertLess(contract.index("等待用户明确选择 1–3 个开头"), contract.index("用户选择几个开头，就生成几条独立完整成片"))
+        self.assertLess(contract.index("建立完整信息池"), contract.index("全量识别潜在钩子"))
+        self.assertLess(contract.index("等待用户明确选择1–3个开头"), contract.index("用户选择几个开头，就生成几条独立完整成片"))
 
     def test_each_plan_starts_from_the_same_pool_and_does_not_use_union_coverage(self):
         policy = read("references/clip-selection-policy.md")
@@ -29,7 +29,7 @@ class PurchaseDecisionPolicyTests(unittest.TestCase):
         policy = read("references/clip-selection-policy.md")
         contract = read("references/runtime-contract.md")
         self.assertLess(contract.index("等待用户选择商品"), contract.index("确认后才为所选商品生成开头候选"))
-        self.assertIn("候选识别不得以三问通过为资格条件", policy)
+        self.assertIn("只展示仍具备实际选择价值的候选", policy)
         self.assertIn("等待用户明确选择 1–3 个开头", policy)
         self.assertIn("默认两条视频是产出目标", policy)
         self.assertNotIn("默认自动选择", policy)

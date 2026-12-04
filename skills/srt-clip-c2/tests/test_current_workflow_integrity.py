@@ -19,20 +19,20 @@ class CurrentWorkflowIntegrityTests(unittest.TestCase):
     def test_opening_only_comparison_uses_dynamic_customer_motivation(self):
         editorial = read("references/editorial-policy.md")
         self.assertIn("动态顾客心理驱动钩子机制", editorial)
-        self.assertIn("候选识别只判断真实原话是否对目标商品具有开头使用价值", editorial)
+        self.assertIn("逐一判断原话是否真正值得作为陌生观众第一次接触本视频的内容", editorial)
         self.assertIn("开放观察角度", editorial)
-        self.assertIn("不缩小候选识别或展示范围", editorial)
-        self.assertIn("不设固定权重、数字评分、机械排序或类型配额", editorial)
+        self.assertIn("最终只展示仍具备实际选择价值", editorial)
+        self.assertIn("不设固定公式、权重、评分、数量配额或最低候选数", editorial)
         self.assertIn("不比较、评分或排名完整成片", editorial)
 
     def test_complete_pool_precedes_review_recommendation_and_user_choice(self):
         contract = read("references/runtime-contract.md")
         policy = read("references/clip-selection-policy.md")
-        self.assertLess(contract.index("建立完整信息池"), contract.index("识别所有确有开头使用价值的真实候选"))
-        self.assertLess(contract.index("等待用户明确选择 1–3 个开头"), contract.index("用户选择几个开头，就生成几条独立完整成片"))
+        self.assertLess(contract.index("建立完整信息池"), contract.index("全量识别潜在钩子"))
+        self.assertLess(contract.index("等待用户明确选择1–3个开头"), contract.index("用户选择几个开头，就生成几条独立完整成片"))
         self.assertLess(contract.index("先只呈现商品身份"), contract.index("确认前不得生成开头候选"))
         self.assertIn("用户实际选择几个开头，分别生成几条独立完整成片", policy)
-        self.assertIn("候选识别不得以三问通过为资格条件", policy)
+        self.assertIn("仍有独立选择价值的候选可以展示", policy)
         self.assertIn("默认两条视频是产出目标", policy)
 
     def test_each_plan_starts_from_complete_pool_and_capacity_review_is_explicit(self):
@@ -73,7 +73,7 @@ class CurrentWorkflowIntegrityTests(unittest.TestCase):
         manifest = json.loads(read("references/runtime-manifest.json"))
         runtime = ROOT / manifest["runtime_file"]
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.70")
+        self.assertEqual(manifest["skill_version"], "0.4.71")
         self.assertTrue(manifest["source_map"])
         self.assertEqual(text_sha256(runtime), manifest["runtime_sha256"])
         for relative, digest in manifest["source_hashes"].items():

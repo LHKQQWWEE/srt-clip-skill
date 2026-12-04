@@ -139,10 +139,10 @@ class ExecutionArchitectureBoundaryTests(unittest.TestCase):
         self.assertIn("不把某类商品信息固定成高、中、低等级", self.selection)
 
     def test_17_opening_comparison_is_dynamic_and_never_scores_full_cuts(self):
-        self.assertIn("候选识别只判断真实原话是否对目标商品具有开头使用价值", self.editorial)
+        self.assertIn("潜在钩子识别不等于开头资格", self.editorial)
         self.assertIn("开放观察角度", self.editorial)
-        self.assertIn("不缩小候选识别或展示范围", self.editorial)
-        self.assertIn("AI 必须综合比较全部有开头价值的候选，并且只推荐一个最佳候选", self.editorial)
+        self.assertIn("最终只展示仍具备实际选择价值", self.editorial)
+        self.assertIn("之后充分竞争", self.editorial)
         self.assertIn("每条从对应开头的完整连续语义单元开始", read("references/clip-selection-policy.md"))
         self.assertIn("动态顾客心理驱动钩子机制", self.editorial)
         self.assertIn("不比较、评分或排名完整成片", self.editorial)

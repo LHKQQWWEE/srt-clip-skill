@@ -20,20 +20,20 @@ class RuntimeContractTests(unittest.TestCase):
     def test_opening_compares_dynamic_hook_candidates_only(self):
         editorial = read("references/editorial-policy.md")
         self.assertIn("动态顾客心理驱动钩子机制", editorial)
-        self.assertIn("候选识别只判断真实原话是否对目标商品具有开头使用价值", editorial)
+        self.assertIn("潜在钩子识别不等于开头资格", editorial)
         self.assertIn("开放观察角度", editorial)
-        self.assertIn("不缩小候选识别或展示范围", editorial)
-        self.assertIn("开放观察角度用于理解当前素材", editorial)
-        self.assertIn("候选识别数量不设上限", editorial)
+        self.assertIn("最终只展示仍具备实际选择价值", editorial)
+        self.assertIn("它们只是开放观察角度", editorial)
+        self.assertIn("不设固定公式、权重、评分、数量配额或最低候选数", editorial)
         self.assertIn("三问审核", editorial)
         self.assertIn("主体素材可以合理复用", read("references/clip-selection-policy.md"))
         self.assertIn("不比较、评分或排名完整成片", editorial)
 
     def test_pool_and_user_choice_precede_generation(self):
         contract = read("references/runtime-contract.md")
-        self.assertLess(contract.index("建立完整信息池"), contract.index("等待用户明确选择 1–3 个开头"))
+        self.assertLess(contract.index("建立完整信息池"), contract.index("等待用户明确选择1–3个开头"))
         self.assertLess(contract.index("等待用户选择商品"), contract.index("确认后才为所选商品生成开头候选"))
-        self.assertIn("等待用户明确选择 1–3 个开头", contract)
+        self.assertIn("等待用户明确选择1–3个开头", contract)
         self.assertIn("整条视频连贯性优先", contract)
         self.assertIn("观看动力与购买价值递进", contract)
 

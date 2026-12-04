@@ -30,7 +30,7 @@ class SpecialUpgrade046Tests(unittest.TestCase):
     def test_user_opening_choice_and_capacity_review_are_explicit(self):
         policy = (ROOT / "references" / "clip-selection-policy.md").read_text(encoding="utf-8")
         contract = (ROOT / "references" / "runtime-contract.md").read_text(encoding="utf-8")
-        self.assertIn("识别数量不设上限", policy)
+        self.assertIn("不是必须找到或选择两个合格开头的配额", policy)
         self.assertIn("等待用户明确选择 1–3 个开头", policy)
         self.assertIn("用户实际选择几个开头，分别生成几条独立完整成片", policy)
         self.assertIn("不得凑数或自动调整用户选择数量", policy)

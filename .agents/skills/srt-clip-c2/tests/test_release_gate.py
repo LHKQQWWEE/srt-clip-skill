@@ -19,10 +19,10 @@ class ReleaseGateSemanticTests(unittest.TestCase):
         self.assertEqual(release_gate.EXPECTED_SKILL, (ROOT / "VERSION").read_text(encoding="utf-8").strip())
 
     def test_historical_changelog_version_does_not_block_current_release(self):
-        changelog = "## Skill / Plugin 0.4.70\nCurrent release.\n\n## Skill / Plugin 0.4.65\nHistorical release.\n"
+        changelog = "## Skill / Plugin 0.4.71\nCurrent release.\n\n## Skill / Plugin 0.4.70\nHistorical release.\n"
         current = release_gate.current_changelog_entry(changelog)
-        self.assertIn("0.4.70", current)
-        self.assertNotIn("0.4.65", current)
+        self.assertIn("0.4.71", current)
+        self.assertNotIn("0.4.70", current)
         self.assertEqual(release_gate.semantic_conflicts(current), [])
 
     def test_flags_retired_semantic_variants(self):
@@ -42,9 +42,13 @@ class ReleaseGateSemanticTests(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertEqual([item[1] for item in release_gate.semantic_conflicts(sample)], [label])
 
-    def test_allows_user_owned_choice_and_full_candidate_display(self):
-        current = "AI完整展示所有有开头价值的候选并只推荐一个。之后等待用户选择1–3个开头，用户选择几个开头就生成几条独立成片。"
+    def test_allows_user_owned_choice_and_value_filtered_display(self):
+        current = "先全量识别潜在钩子，只展示仍具备实际选择价值的候选；有独立价值的未通过候选仍可展示。AI只推荐一个，之后等待用户选择1–3个开头，用户选择几个开头就生成几条独立成片。"
         self.assertEqual(release_gate.semantic_conflicts(current), [])
+
+    def test_detects_unconditional_full_candidate_display(self):
+        stale = "完整展示所有有开头价值的候选并只推荐一个。"
+        self.assertEqual([item[1] for item in release_gate.semantic_conflicts(stale)], ["display_all_opening_candidates"])
 
     def test_blocks_automatic_opening_selection_and_failed_candidate_hiding(self):
         stale = (
@@ -58,7 +62,7 @@ class ReleaseGateSemanticTests(unittest.TestCase):
                 self.assertTrue(any(label in {"automatic_opening_selection", "hide_failed_opening_candidate"} for label in labels))
 
     def test_negated_auto_selection_and_candidate_hiding_are_allowed(self):
-        current = "不得自动选择或预选开头。未通过的候选不得隐藏；不能只展示三问全部通过的候选。"
+        current = "不得自动选择或预选开头。仅因未通过而隐藏仍有独立选择价值的候选是错误的；不能只展示三问全部通过的候选。"
         self.assertEqual(release_gate.semantic_conflicts(current), [])
 
     def test_detects_retired_user_opening_choice_wording(self):

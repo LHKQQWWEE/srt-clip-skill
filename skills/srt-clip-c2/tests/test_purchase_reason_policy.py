@@ -24,8 +24,8 @@ class PurchaseReasonPolicyTests(unittest.TestCase):
     def test_dynamic_opening_and_customer_value_remain(self):
         editorial = read("references/editorial-policy.md")
         self.assertIn("动态顾客心理驱动钩子机制", editorial)
-        self.assertIn("普通但具体、可信且有后文支撑的购买结果也可胜出", editorial)
-        self.assertIn("颜色、搭配、材质或外观表达不按关键词禁用或排除", editorial)
+        self.assertIn("平静、直接、具体且能迅速交付价值的表达同样可竞争", editorial)
+        self.assertIn("这些内容类别不构成禁区", editorial)
 
     def test_full_point_coverage_precedes_dynamic_board_review(self):
         policy = read("references/clip-selection-policy.md")

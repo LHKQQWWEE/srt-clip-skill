@@ -1,3 +1,13 @@
+# C2 Universal Current Release
+
+## Skill / Plugin 0.4.71 / Core 0.4.7
+
+- Refined opening selection: fully identify potential hooks, then filter for actual stranger-viewer interest and target-product direction.
+- Added minimum-sufficient core-hook and necessary-continuation handling; first 2 seconds and first 5 seconds are judged from the actual planned playback.
+- Kept the existing three questions and user choice, while showing only candidates with real selection value. Independent pending or failed candidates may still be shown; no candidate quota was added.
+- Added four real-material regression replays for 3,334 source cues, including the pants-versus-shoes interest correction. These are semantic text reviews, not evidence of platform performance.
+- Core 0.4.7 and unrelated body, promotion, compliance, timing, output, and execution rules remain unchanged.
+
 ## Skill / Plugin 0.4.70 / Core 0.4.7
 - Replaced the opening review with three new questions and clarified the 2-second attraction and 5-second continuity judgments.
 - Made suspense optional; updated viewer-centered emotion, complete-opening comparison, and honest weak-material handling.

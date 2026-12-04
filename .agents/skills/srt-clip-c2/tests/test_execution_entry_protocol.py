@@ -20,7 +20,7 @@ class EntryProtocolTests(unittest.TestCase):
         self.assertIn("clip-selection-policy.md", skill)
         self.assertIn("clip-selection-policy.md", prompt)
         self.assertIn("摘要有效时直接复用", skill)
-        self.assertIn("展示所有有开头价值的候选", prompt)
+        self.assertIn("只展示仍具备实际选择价值的候选", prompt)
         self.assertIn("等待用户选择1–3个", prompt)
         self.assertIn("写稿前完成重复表达竞争与首次容量优化", prompt)
         self.assertIn("全片统一按1.5倍速估算", prompt)
@@ -46,11 +46,11 @@ class EntryProtocolTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         manifest = json.loads((ROOT / "references/runtime-manifest.json").read_text(encoding="utf-8"))
         self.assertEqual((PLUGIN / "VERSION").read_text(encoding="utf-8").strip(), "0.4.7")
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.70")
-        self.assertEqual(plugin["version"], "0.4.70")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.71")
+        self.assertEqual(plugin["version"], "0.4.71")
         self.assertEqual(companion["version"], plugin["version"])
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.70")
+        self.assertEqual(manifest["skill_version"], "0.4.71")
 
 
 if __name__ == "__main__":

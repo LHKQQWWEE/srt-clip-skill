@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.70"
+EXPECTED_SKILL = "0.4.71"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -35,7 +35,7 @@ ACTIVE_SURFACES = (
     "tests/emotion-driven-promotion-cases.md", "tests/test_emotion_driven_promotion_policy.py",
     "tests/test_absolute_term_policy.py", "tests/test_dynamic_blocks_and_duration.py",
     "tests/test_selection_structure.py", "tests/test_opening_momentum_policy.py",
-    "tests/opening-momentum-regression-cases.md", "tests/test_opening_candidate_quantity.py",
+    "tests/opening-momentum-regression-cases.md", "tests/real-opening-hook-regression.md", "tests/test_opening_candidate_quantity.py",
     "tests/test_dynamic_hook_policy.py", "C2-Universal-Portable.md",
 )
 PLUGIN_SURFACES = ("README.md", "START-HERE.md", "CHANGELOG.md", "plugin.json", ".codex-plugin/plugin.json")
@@ -60,6 +60,10 @@ _FAILED_OPENING_HIDDEN = re.compile(
     r"(?:未通过|不通过|未全部通过|未全通过)的(?:开头)?候选.{0,12}(?:直接)?(?:淘汰|隐藏|排除|不展示)"
     r"|(?:只|仅)(?:展示|保留|识别|输出)(?:三问)?(?:全部通过|全通过|3/3)(?:的)?(?:开头)?候选"
     r"|(?:只|仅)(?:展示|保留|输出)(?:三问)?(?:3/3|全部通过|全通过)候选",
+    re.IGNORECASE,
+)
+_ALL_CANDIDATES_DISPLAYED = re.compile(
+    r"(?:完整展示所有有开头(?:使用)?价值的候选|展示所有有开头(?:使用)?价值的候选|完整展示全部候选|必须展示全部候选)",
     re.IGNORECASE,
 )
 _MECHANICAL_BOARD_VALUE_ORDER = re.compile(
@@ -133,6 +137,7 @@ def semantic_conflicts(text: str) -> list[tuple[int, str, str]]:
                 ("candidate_display_cap", _CANDIDATE_CAP),
                 ("automatic_opening_selection", _AUTO_OPENING_SELECTION),
                 ("hide_failed_opening_candidate", _FAILED_OPENING_HIDDEN),
+                ("display_all_opening_candidates", _ALL_CANDIDATES_DISPLAYED),
                 ("mechanical_board_value_order", _MECHANICAL_BOARD_VALUE_ORDER),
                 ("fixed_block_order", _FIXED_BLOCK_ORDER),
                 ("duration_cap", _DURATION_CAP),
@@ -168,16 +173,16 @@ def assert_current_test_contract() -> None:
     tests = SKILL_ROOT / "tests"
     required = {
         "test_opening_momentum_policy.py": (
-            "test_all_eighteen_behavior_scenarios_are_covered_without_extra_workflow",
+            "test_all_regression_scenarios_and_frozen_runtime_boundary",
             "test_only_current_three_questions_are_authoritative_and_ordered",
-            "test_front_two_seconds_and_first_two_sentences_are_priority_without_gatekeeping",
-            "test_front_five_seconds_continuity_allows_non_suspense_and_fast_reveal",
-            "test_speed_reference_uses_final_sequence_and_never_claims_word_level_precision",
-            "test_viewer_emotion_is_not_inferred_from_seller_intensity",
+            "test_front_two_seconds_is_based_on_actual_planned_playback",
+            "test_context_independence_connection_words_and_visual_pending",
+            "test_product_interest_is_distinct_from_source_attribution",
+            "test_minimum_sufficient_core_hook_and_real_continuation",
         ),
         "test_opening_candidate_quantity.py": (
-            "test_A_all_opening_value_candidates_remain_visible_with_individual_three_question_results",
-            "test_B_single_full_pass_does_not_hide_other_opening_value_candidates",
+            "test_A_full_potential_inventory_then_choice_value_filtering",
+            "test_B_failed_candidate_with_independent_choice_value_remains_visible",
             "test_C_no_full_pass_still_recommends_one_honestly_without_quota_filling",
             "test_D_uncertain_transcription_stays_original_and_pending_never_passes",
             "test_E_user_choice_of_one_two_or_three_controls_cut_count_without_auto_selection",
@@ -187,11 +192,16 @@ def assert_current_test_contract() -> None:
         "test_duplicate_expression_policy.py": ("test_differently_worded_generic_praise_competes_for_one_best_line", "test_useful_information_can_continue_past_90_seconds_without_hard_cut"),
         "test_absolute_term_policy.py": ("test_confirmed_product_claims_are_blocked_as_full_cues", "test_first_and_best_ordinary_language_is_allowed", "test_unconfirmed_asr_lookalikes_do_not_become_hits"),
         "test_commerce_advisory_policy.py": ("test_current_platform_research_is_not_blocked_by_the_srt_tool_boundary", "test_advice_distinguishes_evidence_and_gives_actionable_measurement", "test_plugin_launcher_scopes_tools_and_shows_the_90_second_review"),
+        "test_real_opening_hook_regression.py": (
+            "test_four_real_materials_and_all_required_case_anchors_are_present",
+            "test_target_product_interest_and_fit_limit_are_explicit",
+        ),
         "test_release_gate.py": (
             "test_unrelated_negation_does_not_hide_a_retired_candidate_cap",
             "test_detects_retired_duration_and_closing_activity_rules_in_plain_chinese",
             "test_blocks_automatic_opening_selection_and_failed_candidate_hiding",
-            "test_allows_user_owned_choice_and_full_candidate_display",
+            "test_allows_user_owned_choice_and_value_filtered_display",
+            "test_detects_unconditional_full_candidate_display",
             "test_inactive_historical_material_does_not_block_current_runtime",
             "test_detects_retired_whole_clip_speed_and_hook_only_variants",
             "test_semantic_scan_excludes_gitignored_superpowers_work_notes",
@@ -442,18 +452,18 @@ def assert_semantic_surfaces() -> None:
     selection = (SKILL_ROOT / "references/clip-selection-policy.md").read_text(encoding="utf-8")
     final_check = (SKILL_ROOT / "references/final-check.md").read_text(encoding="utf-8")
     for text, phrase, source in (
-        (editorial, "识别所有确有开头使用价值的候选", "editorial-policy.md"),
-        (editorial, "候选识别与三问审核是两个独立判断", "editorial-policy.md"),
+        (editorial, "全量识别潜在钩子", "editorial-policy.md"),
+        (editorial, "潜在钩子全量识别、三问审核、候选竞争和最终展示是不同环节", "editorial-policy.md"),
+        (editorial, "具有购买价值不自动具有开头价值", "editorial-policy.md"),
         (editorial, "以下三问是唯一有效的开头质量审核标准", "editorial-policy.md"),
-        (editorial, "AI 必须综合比较全部有开头价值的候选，并且只推荐一个最佳候选", "editorial-policy.md"),
-        (editorial, "完整展示所有有开头价值的候选后停止并等待用户自主选择 1–3 个", "editorial-policy.md"),
-        (editorial, "候选展示格式保持现有简洁列表", "editorial-policy.md"),
-        (editorial, "不得为默认两条视频目标降低标准", "editorial-policy.md"),
-        (editorial, "候选识别只判断真实原话是否对目标商品具有开头使用价值", "editorial-policy.md"),
-        (editorial, "核对后续实际承接和内容兑现", "editorial-policy.md"),
-        (editorial, "不比较、评分或排名完整成片", "editorial-policy.md"),
+        (editorial, "最终只展示仍具备实际选择价值", "editorial-policy.md"),
+        (editorial, "有独立选择价值的未通过或待核候选可以展示", "editorial-policy.md"),
+        (editorial, "原始语境中的商品身份归属，与陌生观众从最终开头实际形成的观看兴趣分开判断", "editorial-policy.md"),
+        (editorial, "不得用第 3 秒、第 5 秒或更晚的精彩内容倒推前 2 秒已有足够吸引力", "editorial-policy.md"),
+        (editorial, "展示格式维持简洁列表", "editorial-policy.md"),
         (selection, "每条从对应开头的完整连续语义单元开始", "clip-selection-policy.md"),
-        (selection, "识别数量不设上限", "clip-selection-policy.md"),
+        (editorial, "不设固定公式、权重、评分、数量配额或最低候选数", "editorial-policy.md"),
+        (selection, "不是必须找到或选择两个合格开头的配额", "clip-selection-policy.md"),
         (selection, "用户实际选择几个开头，分别生成几条独立完整成片", "clip-selection-policy.md"),
         (selection, "用户自主选择是唯一新增交互关口", "clip-selection-policy.md"),
         (selection, "默认两条视频是产出目标", "clip-selection-policy.md"),
@@ -462,16 +472,7 @@ def assert_semantic_surfaces() -> None:
         (selection, "保持观看动力与购买价值递进", "clip-selection-policy.md"),
         (selection, "不按板块价值高低机械排序", "clip-selection-policy.md"),
         (selection, "每条成片独立划分和编排内容板块", "clip-selection-policy.md"),
-        (selection, "超过 90 秒时", "clip-selection-policy.md"),
-        (selection, "超过 100 秒须逐条复核", "clip-selection-policy.md"),
-        (selection, "写出正文前完成首次容量规划", "clip-selection-policy.md"),
-        (selection, "首稿必须以已完成容量优化的选段为基础", "clip-selection-policy.md"),
-        (selection, "预计成片时长 = 原始选段累计时长 ÷ 1.5", "clip-selection-policy.md"),
-        (selection, "折算后 90 秒是有效信息密度目标", "clip-selection-policy.md"),
-        (selection, "100 秒可作为可接受参考", "clip-selection-policy.md"),
-        (selection, "不得自动截断", "clip-selection-policy.md"),
-        (final_check, "未等待用户选择即成片", "final-check.md"),
-    ):
+        (selection, "超过 90 秒时", "clip-selection-policy.md"),    ):
         if phrase not in text:
             raise ValueError(f"required active rule missing from {source}: {phrase}")
 

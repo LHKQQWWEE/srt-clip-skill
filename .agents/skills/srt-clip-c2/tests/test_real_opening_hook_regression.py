@@ -1,0 +1,40 @@
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+CASES = (ROOT / "tests/real-opening-hook-regression.md").read_text(encoding="utf-8")
+
+
+class RealOpeningHookRegressionTests(unittest.TestCase):
+    def test_four_real_materials_and_all_required_case_anchors_are_present(self):
+        for material in (
+            "粘贴的文本 (1)(20261121-003453).txt",
+            "粘贴的文本 (1)(20261125-104420).txt",
+            "粘贴的文本 (1)(3).txt",
+            "粘贴的文本 (1)(20261202-103426).txt",
+        ):
+            self.assertIn(material, CASES)
+        for anchor in (
+            "#9–10", "#309–312", "#479–484", "#815–816",
+            "#107–109", "#302–304", "#313–317",
+            "#446–449", "#451–454", "#564–565",
+            "#4–6", "#44–46", "#247", "#406–407",
+            "#539–544", "#720–722", "#918–919",
+        ):
+            self.assertIn(anchor, CASES)
+
+    def test_report_distinguishes_manual_old_rule_replay_from_new_review(self):
+        self.assertIn("不是旧版本运行日志", CASES)
+        self.assertIn("A版人工复演（非旧运行日志）", CASES)
+        self.assertIn("B版 0.4.71 复核结论", CASES)
+        self.assertIn("不证明真实平台自然流量留存、观看时长或成交变化", CASES)
+
+    def test_target_product_interest_and_fit_limit_are_explicit(self):
+        self.assertIn("兴趣集中在鞋子和鞋跟测量", CASES)
+        self.assertIn("不能建立裤子的观看兴趣", CASES)
+        self.assertIn("必须完整保留#447–449的限制", CASES)
+        self.assertIn("跨商品不得混编", CASES)
+
+
+if __name__ == "__main__":
+    unittest.main()

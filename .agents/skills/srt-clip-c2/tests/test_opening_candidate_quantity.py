@@ -40,19 +40,25 @@ def _seconds(timestamp: str) -> Decimal:
 SOURCE_CUES = parse_fixture_srt(SRT_TEXT)
 
 
-def candidate(candidate_id: str, cue_ids: list[str], results: list[str], *, value: bool = True) -> dict[str, object]:
+def candidate(candidate_id: str, cue_ids: list[str], results: list[str], *, value: bool = True, choice_value: bool = True) -> dict[str, object]:
     return {
         "id": candidate_id,
         "title": f"方案 {candidate_id}",
         "cue_ids": cue_ids,
         "question_results": results,
         "opening_value": value,
+        "choice_value": choice_value,
     }
 
 
-def identify_candidates(items: list[dict[str, object]]) -> list[dict[str, object]]:
-    # Opening value is the inventory gate; three-question results never filter it.
+def identify_potential_hooks(items: list[dict[str, object]]) -> list[dict[str, object]]:
+    # Internal discovery is broad and independent of final presentation.
     return [item for item in items if item["opening_value"]]
+
+
+def identify_candidates(items: list[dict[str, object]]) -> list[dict[str, object]]:
+    # Display only choices that remain independently worth the user considering.
+    return [item for item in identify_potential_hooks(items) if item["choice_value"]]
 
 
 def status_line(item: dict[str, object], *, recommended_id: str) -> str:
@@ -140,23 +146,27 @@ class OpeningCandidateQuantityTests(unittest.TestCase):
         self.candidates = [
             candidate("A", ["1", "2"], ["passed", "passed", "passed"]),
             candidate("B", ["3"], ["passed", "failed", "passed"]),
-            candidate("C", ["5"], ["passed", "failed", "failed"]),
+            candidate("C", ["5"], ["passed", "failed", "failed"], choice_value=False),
         ]
 
-    def test_A_all_opening_value_candidates_remain_visible_with_individual_three_question_results(self):
-        visible = identify_candidates(self.candidates)
-        self.assertEqual([item["id"] for item in visible], ["A", "B", "C"])
-        self.assertEqual([sum(value == "passed" for value in item["question_results"]) for item in visible], [3, 2, 1])
+    def test_A_full_potential_inventory_then_choice_value_filtering(self):
+        potential = identify_potential_hooks(self.candidates)
+        visible = identify_candidates(potential)
+        self.assertEqual([item["id"] for item in potential], ["A", "B", "C"])
+        self.assertEqual([item["id"] for item in visible], ["A", "B"])
+        self.assertEqual([sum(value == "passed" for value in item["question_results"]) for item in visible], [3, 2])
         self.assertIn("以下三问是唯一有效的开头质量审核标准", EDITORIAL)
-        self.assertIn("三问未全部通过、部分通过、全部未通过或待核", EDITORIAL)
+        self.assertIn("三问状态本身不自动决定展示或淘汰", EDITORIAL)
+        self.assertIn("仍具备实际选择价值", EDITORIAL)
         self.assertLess(EDITORIAL.index(QUESTION_LABELS[0]), EDITORIAL.index(QUESTION_LABELS[1]))
         self.assertLess(EDITORIAL.index(QUESTION_LABELS[1]), EDITORIAL.index(QUESTION_LABELS[2]))
         self.assertTrue(all(EDITORIAL.count(label) == 1 for label in QUESTION_LABELS))
 
-    def test_B_single_full_pass_does_not_hide_other_opening_value_candidates(self):
+    def test_B_failed_candidate_with_independent_choice_value_remains_visible(self):
         visible = identify_candidates(self.candidates)
         self.assertEqual(recommend_one(visible, "A"), "A")
-        self.assertEqual(len(visible), 3)
+        self.assertEqual([item["id"] for item in visible], ["A", "B"])
+        self.assertIn("B", [item["id"] for item in visible])
         self.assertIn("默认两条视频是产出目标", POLICY)
         self.assertIn("候选不足两个、没有 3/3 候选或用户只选一个/三个时，不得凑数", POLICY)
 
@@ -191,8 +201,8 @@ class OpeningCandidateQuantityTests(unittest.TestCase):
         self.assertEqual(selected_unrecommended[0]["opening_review"], ["passed", "failed", "passed"])
 
     def test_F_display_is_compact_complete_source_mapped_and_uses_full_candidate_duration(self):
-        cards = render_candidates(self.candidates, "A")
-        self.assertEqual(len(cards), 3)
+        cards = render_candidates(identify_candidates(self.candidates), "A")
+        self.assertEqual(len(cards), 2)
         first = cards[0].splitlines()
         self.assertEqual(first[0], "A｜方案 A")
         self.assertEqual(first[1], "【三问：3/3通过】 【AI推荐】")
@@ -202,15 +212,18 @@ class OpeningCandidateQuantityTests(unittest.TestCase):
         self.assertEqual(sum(card.count("AI推荐") for card in cards), 1)
         self.assertFalse(any("审核表" in card or "问题一、问题二、问题三" in card for card in cards))
         self.assertNotIn("...", "\n".join(cards))
-        for cue_id in ("3", "5"):
-            self.assertIn(SOURCE_CUES[cue_id]["text"], "\n".join(cards))
-        self.assertIn("原始累计时长 ÷ 1.5", EDITORIAL)
+        self.assertIn(SOURCE_CUES["3"]["text"], "\n".join(cards))
+        self.assertNotIn(SOURCE_CUES["5"]["text"], "\n".join(cards))
+        self.assertIn("按 1.5 倍速估算的时长", EDITORIAL)
 
     def test_candidate_identification_is_uncapped_and_excludes_only_no_value_content(self):
         items = [candidate(str(i), ["3"], ["failed"] * 3, value=True) for i in range(12)]
+        items += [candidate("weak", ["4"], ["passed"] * 3, value=True, choice_value=False)]
         items += [candidate("body", ["4"], ["passed"] * 3, value=False)]
+        self.assertEqual(len(identify_potential_hooks(items)), 13)
         self.assertEqual(len(identify_candidates(items)), 12)
-        self.assertNotIn("body", [item["id"] for item in identify_candidates(items)])
+        self.assertNotIn("weak", [item["id"] for item in identify_candidates(items)])
+        self.assertNotIn("body", [item["id"] for item in identify_potential_hooks(items)])
 
     def test_independent_complete_cuts_keep_full_coverage_and_opening_specific_order(self):
         openers = [candidate("A", ["1", "2"], ["passed"] * 3), candidate("B", ["3"], ["failed"] * 3)]
@@ -225,7 +238,7 @@ class OpeningCandidateQuantityTests(unittest.TestCase):
         self.assertIn("用户实际选择几个开头，分别生成几条独立完整成片", POLICY)
 
     def test_display_checkpoint_stops_before_full_cut_compilation(self):
-        self.assertIn("等待用户明确选择 1–3 个开头", CONTRACT)
+        self.assertIn("等待用户明确选择1–3个开头", CONTRACT)
         self.assertIn("用户选择前不得自动选中", CONTRACT)
         self.assertIn("正式成片", POLICY)
         self.assertIn("只推荐一个最佳开头", FINAL_CHECK)

@@ -35,8 +35,8 @@ class ConfirmedWorkflowPolicyTests(unittest.TestCase):
         self.assertIn("确认前不得生成开头候选", self.contract)
 
     def test_02_reviews_all_candidates_and_waits_for_user_choice(self):
-        self.assertIn("识别全部真实、完整且彼此实质不同并确有开头使用价值的候选", self.policy)
-        self.assertIn("候选识别不得以三问通过为资格条件", self.policy)
+        self.assertIn("全量识别潜在钩子", self.policy)
+        self.assertIn("仍有独立选择价值的候选可以展示", self.policy)
         self.assertIn("AI 展示候选和推荐后必须停止并等待用户明确选择 1–3 个开头", self.policy)
         self.assertIn("默认两条视频是产出目标", self.policy)
         self.assertIn("不得自动选中推荐项，不得预选、代选、补选", self.policy)

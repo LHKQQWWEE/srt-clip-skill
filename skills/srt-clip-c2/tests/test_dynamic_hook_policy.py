@@ -33,41 +33,38 @@ class DynamicHookPolicyTests(unittest.TestCase):
     def test_open_ended_types_and_joint_timing_windows_remain(self):
         policy = read("references/editorial-policy.md")
         contract = read("references/runtime-contract.md")
-        for dimension in ("情绪感染", "审美种草", "视觉好奇", "动作展示", "穿搭种草", "反差惊喜", "情感共鸣", "上身效果", "场景代入", "悬念期待", "质感种草", "设计吸引", "体验感染", "需求唤醒"):
+        for dimension in ("情绪感染", "审美享受", "视觉好奇", "动作展示", "穿搭种草", "反差惊喜", "共鸣", "上身效果", "场景代入", "悬念期待", "真实体验", "需求唤醒"):
             self.assertIn(dimension, policy)
-        self.assertIn("联合编排为一个连续开头单元", policy)
-        self.assertIn("前 2 秒能否吸引注意", policy)
-        self.assertIn("前 5 秒能否把观看兴趣连续承接下去", policy)
-        self.assertIn("沿用全片估时的 1.5 倍速", policy)
-        self.assertIn("原素材累计 3 秒", policy)
-        self.assertIn("原素材累计 7.5 秒", policy)
+        self.assertIn("完整开头单元", policy)
+        self.assertIn("前 2 秒实际观看吸引力是开头候选比较和推荐中的核心优先判断维度", policy)
+        self.assertIn("前 5 秒及完整开头单元重点判断观众为什么继续看", policy)
+        self.assertIn("沿用全片估时的 1.5 倍速作吸引力参照", policy)
+        self.assertIn("原始素材累计 3 秒", policy)
+        self.assertIn("原始素材累计 7.5 秒", policy)
         self.assertIn("不得为对齐时间硬截完整原话", policy)
-        self.assertIn("开放式观看动力优先级", policy)
-        self.assertIn("不设固定类型清单", policy)
+        self.assertIn("开放观察角度", policy)
+        self.assertIn("不设固定权重、数字评分、机械排序或类型配额", policy)
+        self.assertIn("不缩小候选识别或展示范围", policy)
 
-    def test_three_original_questions_are_verbatim_ordered_and_mandatory(self):
+    def test_new_three_questions_are_verbatim_ordered_and_mandatory(self):
         policy = read("references/editorial-policy.md")
-        expected = (
-            "**信息缺口是否清楚？**听完开头单元，观众会期待知道什么？这个信息缺口或观看期待是否与目标商品相关，并能由本条后文真实承接？",
-            "**悬念多久揭晓合适？**若开头形成悬念或期待，结合本条后续内容检查揭晓时机是否合理。不能在好奇刚建立时就立即结束悬念、让观看动力中断，也不能为留人而刻意拖延；应以新的真实信息、体验、发现或购买价值持续推进并自然揭晓，不设固定秒数。",
-            "**遮住封面和标题后，能否独立留住观众？**只看开头单元本身，陌生观众能否理解并有继续观看的理由？",
-        )
+        expected = ("**凭什么停下来？**", "**凭什么继续看？**", "**开头能否独立成立，并自然开启整条种草视频？**")
         positions = [policy.index(question) for question in expected]
         self.assertEqual(positions, sorted(positions))
         self.assertTrue(all(policy.count(question) == 1 for question in expected))
-        self.assertIn("每个候选必须分别、完整执行以下三个原有问题", policy)
+        self.assertIn("以下三问是唯一有效的开头质量审核标准", policy)
         self.assertIn("不得跳题", policy)
-        self.assertIn("结合完整开头单元判断，并核对其后续实际承接和内容兑现", policy)
+        self.assertIn("审核时结合完整开头单元，并核对后续实际承接和内容兑现", policy)
         self.assertIn("待核不计为通过", policy)
 
     def test_recommendation_preference_and_display_are_exact(self):
         policy = read("references/editorial-policy.md")
         contract = read("references/runtime-contract.md")
-        self.assertIn("只要有三问 3/3 候选，推荐须从 3/3 候选中比较产生", policy)
+        self.assertIn("存在三问 3/3 候选时，必须从 3/3 候选中比较推荐", policy)
         self.assertIn("没有 3/3 候选时，从仍有开头价值的候选中推荐", policy)
         self.assertIn("每项依次为：方案名称", policy)
         self.assertIn("完整、逐行、顺序不变的原始开头字幕", policy)
-        self.assertIn("不得缩写、改写、截断字幕", policy)
+        self.assertIn("不得缩写、改写、省略或截断字幕", policy)
         self.assertIn("只有一个候选标记 `【AI推荐】`", policy)
         self.assertIn("候选展示步骤", contract)
         self.assertIn("推荐不等于选择", contract)
@@ -101,8 +98,8 @@ class DynamicHookPolicyTests(unittest.TestCase):
         manifest = json.loads(read("references/runtime-manifest.json"))
         summary = json.loads(read("references/execution-summary.json"))
         self.assertEqual(core_version, "0.4.7")
-        self.assertEqual(skill_version, "0.4.69")
-        self.assertEqual(plugin["version"], "0.4.69")
+        self.assertEqual(skill_version, "0.4.70")
+        self.assertEqual(plugin["version"], "0.4.70")
         self.assertEqual(manifest["core_version"], core_version)
         self.assertEqual(manifest["skill_version"], skill_version)
         self.assertEqual(summary["core_version"], core_version)

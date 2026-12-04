@@ -1,6 +1,6 @@
 {
   "product": "糖果羽绒服（三星绒）",
-  "calculation": "原始选段累计时长 ÷ 1.2",
+  "calculation": "原始选段累计时长 ÷ 1.5",
   "source": {
     "filename": "已粘贴的文本.txt",
     "sha256": "BB2E80D50950B0360A33C9F7EBAA36C31B4AF94AD980A6E2DABA8803C273ECF5",
@@ -130,8 +130,7 @@
         1951,
         1952
       ],
-      "raw_duration_seconds": "170.870",
-      "playback_duration_seconds": "142.3916666666666666666666667"
+      "raw_duration_seconds": "170.870"
     },
     "E114": {
       "cue_count": 114,
@@ -251,8 +250,7 @@
         1951,
         1952
       ],
-      "raw_duration_seconds": "170.870",
-      "playback_duration_seconds": "142.3916666666666666666666667"
+      "raw_duration_seconds": "170.870"
     },
     "A70": {
       "cue_count": 70,
@@ -328,8 +326,7 @@
         1951,
         1952
       ],
-      "raw_duration_seconds": "104.970",
-      "playback_duration_seconds": "87.475"
+      "raw_duration_seconds": "104.970"
     },
     "E69": {
       "cue_count": 69,
@@ -404,8 +401,7 @@
         1951,
         1952
       ],
-      "raw_duration_seconds": "104.370",
-      "playback_duration_seconds": "86.975"
+      "raw_duration_seconds": "104.370"
     },
     "C74": {
       "cue_count": 74,
@@ -485,8 +481,7 @@
         1217,
         1110
       ],
-      "raw_duration_seconds": "113.910",
-      "playback_duration_seconds": "94.925"
+      "raw_duration_seconds": "113.910"
     }
   },
   "selected_cue_durations_seconds": {

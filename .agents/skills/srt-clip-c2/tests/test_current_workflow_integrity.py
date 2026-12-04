@@ -20,9 +20,9 @@ class CurrentWorkflowIntegrityTests(unittest.TestCase):
         editorial = read("references/editorial-policy.md")
         self.assertIn("动态顾客心理驱动钩子机制", editorial)
         self.assertIn("候选识别只判断真实原话是否对目标商品具有开头使用价值", editorial)
-        self.assertIn("开放式观看动力优先级", editorial)
+        self.assertIn("开放观察角度", editorial)
         self.assertIn("不缩小候选识别或展示范围", editorial)
-        self.assertIn("第一优先级内部不设固定类型清单、顺序、权重或分数", editorial)
+        self.assertIn("不设固定权重、数字评分、机械排序或类型配额", editorial)
         self.assertIn("不比较、评分或排名完整成片", editorial)
 
     def test_complete_pool_precedes_review_recommendation_and_user_choice(self):
@@ -73,7 +73,7 @@ class CurrentWorkflowIntegrityTests(unittest.TestCase):
         manifest = json.loads(read("references/runtime-manifest.json"))
         runtime = ROOT / manifest["runtime_file"]
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.65")
+        self.assertEqual(manifest["skill_version"], "0.4.70")
         self.assertTrue(manifest["source_map"])
         self.assertEqual(text_sha256(runtime), manifest["runtime_sha256"])
         for relative, digest in manifest["source_hashes"].items():

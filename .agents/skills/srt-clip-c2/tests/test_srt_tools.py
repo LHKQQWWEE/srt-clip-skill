@@ -472,7 +472,7 @@ class SelectionPipelineTests(unittest.TestCase):
         result = srt_tools.assemble_selection(source, selection, formal_terms=[])
 
         self.assertEqual(result["source_duration_ms"], 3)
-        self.assertEqual(result["playback_duration_ms"], 3)
+        self.assertEqual(result["playback_duration_ms"], 2)
         self.assertEqual(result["playback_duration_display"], "\u7ea6 1 \u79d2\u5185")
 
     def test_fractional_duration_display_remains_approximate(self):

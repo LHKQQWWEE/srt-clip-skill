@@ -1,3 +1,9 @@
+## Skill / Plugin 0.4.70 / Core 0.4.7
+- Replaced the opening review with three new questions and clarified the 2-second attraction and 5-second continuity judgments.
+- Made suspense optional; updated viewer-centered emotion, complete-opening comparison, and honest weak-material handling.
+- Synced final checks, launch summaries, tests, runtime, manifest, mirror, portable package, and plugin prompt. No body/promotion business rules changed.
+- Text-editing judgments do not establish real platform retention, watch-time, click, or conversion lift.
+
 ## Skill / Plugin 0.4.69 / Core 0.4.7
 - Updated the development helper guide to match the 1.5x whole-cut speed. No business rules changed.
 
@@ -22,7 +28,7 @@
 - Made the default two-video target subordinate to opening quality and user choice; each selected opening still receives its own complete independent cut.
 - Added regression coverage for mixed review states, no-3/3 cases, transcription uncertainty, exact candidate display, and user-selected cut counts.
 
-- Added the three opening checks: a clear information gap, reasonable suspense timing based on the selected cut's later content, and standalone appeal with the cover and title hidden. Kept the 2-second/5-second reference and complete-semantic-unit rules.
+- The opening review wording from this release was superseded by the current standard in Skill 0.4.70.
 - Clarified that concern-based hooks need an immediate, source-supported purchase reason; a direct negative confirmation such as “会显肚子” is not a standalone opener. Real wearing limits may still be stated in the body.
 - Required each independent cut's body to continue and fulfill its own opening, and paired each cut's source/playback duration and cue sequence across the existing five sections.
 - Removed the retired user-opening-choice flow from guides and adapter specs; broadened release-gate coverage for legacy wording.

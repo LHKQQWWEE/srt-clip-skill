@@ -19,9 +19,9 @@ class ReleaseGateSemanticTests(unittest.TestCase):
         self.assertEqual(release_gate.EXPECTED_SKILL, (ROOT / "VERSION").read_text(encoding="utf-8").strip())
 
     def test_historical_changelog_version_does_not_block_current_release(self):
-        changelog = "## Skill / Plugin 0.4.69\nCurrent release.\n\n## Skill / Plugin 0.4.65\nHistorical release.\n"
+        changelog = "## Skill / Plugin 0.4.70\nCurrent release.\n\n## Skill / Plugin 0.4.65\nHistorical release.\n"
         current = release_gate.current_changelog_entry(changelog)
-        self.assertIn("0.4.69", current)
+        self.assertIn("0.4.70", current)
         self.assertNotIn("0.4.65", current)
         self.assertEqual(release_gate.semantic_conflicts(current), [])
 
@@ -145,7 +145,7 @@ class ReleaseGateSemanticTests(unittest.TestCase):
             (refs / "editorial-policy.md").write_text("current user-owned rule", encoding="utf-8")
             (refs / "runtime-current.md").write_text("current runtime", encoding="utf-8")
             (skill / "SKILL.md").write_text("entry", encoding="utf-8")
-            (root / "CHANGELOG.md").write_text("## Skill / Plugin 0.4.65\n\ncurrent\n\n## Skill / Plugin 0.4.42\n\narchived", encoding="utf-8")
+            (root / "CHANGELOG.md").write_text(f"## Skill / Plugin {release_gate.EXPECTED_SKILL}\n\ncurrent\n\n## Skill / Plugin 0.4.42\n\narchived", encoding="utf-8")
             with patch.object(release_gate, "PLUGIN_ROOT", root), patch.object(release_gate, "SKILL_ROOT", skill):
                 release_gate.assert_no_historical_package_files()
 
@@ -179,7 +179,7 @@ class ReleaseGateSemanticTests(unittest.TestCase):
     def test_current_changelog_keeps_current_release_first_and_can_retain_history(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / "CHANGELOG.md").write_text("## Skill / Plugin 0.4.65\n\nCurrent.\n\n## Skill / Plugin 0.4.46\n\nHistorical.\n", encoding="utf-8")
+            (root / "CHANGELOG.md").write_text(f"## Skill / Plugin {release_gate.EXPECTED_SKILL}\n\nCurrent.\n\n## Skill / Plugin 0.4.46\n\nHistorical.\n", encoding="utf-8")
             skill = root / "skills" / "srt-clip-c2"
             refs = skill / "references"
             refs.mkdir(parents=True)

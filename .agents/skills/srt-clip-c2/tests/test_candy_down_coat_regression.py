@@ -17,11 +17,11 @@ class CandyDownCoatRegressionTests(unittest.TestCase):
         self.assertEqual(self.fixture["source"]["cue_count"], 2166)
         self.assertEqual(self.fixture["source"]["sha256"], "BB2E80D50950B0360A33C9F7EBAA36C31B4AF94AD980A6E2DABA8803C273ECF5")
         expected = {
-            "A114": (114, "170.870", "142.3916666666666666666666667"),
-            "E114": (114, "170.870", "142.3916666666666666666666667"),
-            "A70": (70, "104.970", "87.475"),
-            "E69": (69, "104.370", "86.975"),
-            "C74": (74, "113.910", "94.925"),
+            "A114": (114, "170.870", "113.9133333333333333333333333"),
+            "E114": (114, "170.870", "113.9133333333333333333333333"),
+            "A70": (70, "104.970", "69.98"),
+            "E69": (69, "104.370", "69.58"),
+            "C74": (74, "113.910", "75.94"),
         }
         durations = self.fixture["selected_cue_durations_seconds"]
         for name, (count, raw_expected, playback_expected) in expected.items():
@@ -33,18 +33,18 @@ class CandyDownCoatRegressionTests(unittest.TestCase):
                 self.assertEqual(len(set(ids)), count)
                 self.assertTrue(set(ids) <= set(durations))
                 raw = sum((Decimal(durations[cue_id]) for cue_id in ids), Decimal(0))
-                playback = raw / Decimal("1.2")
+                playback = raw / Decimal("1.5")
                 self.assertEqual(format(raw, "f"), raw_expected)
                 self.assertEqual(format(playback, "f"), playback_expected)
 
     def test_third_version_conflicting_duration_claim_is_resolved_from_its_74_ids(self):
         row = self.fixture["selection_sets"]["C74"]
         raw = sum((Decimal(self.fixture["selected_cue_durations_seconds"][str(cue_id)]) for cue_id in row["sequence_ids"]), Decimal(0))
-        playback = raw / Decimal("1.2")
+        playback = raw / Decimal("1.5")
         self.assertNotEqual(raw, Decimal("113.37"))
         self.assertEqual(raw, Decimal("113.910"))
-        self.assertEqual(playback, Decimal("94.925"))
-        self.assertEqual(playback.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), Decimal("94.93"))
+        self.assertEqual(playback, Decimal("75.94"))
+        self.assertEqual(playback.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP), Decimal("75.94"))
 
     def test_c_version_keeps_distinct_purchase_conditions_and_supporting_details(self):
         selected = set(self.fixture["selection_sets"]["C74"]["sequence_ids"])

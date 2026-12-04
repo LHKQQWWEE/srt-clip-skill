@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.69"
+EXPECTED_SKILL = "0.4.70"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -34,7 +34,9 @@ ACTIVE_SURFACES = (
     "tests/test_product_attribution_context.py", "tests/test_content_product_linkage.py",
     "tests/emotion-driven-promotion-cases.md", "tests/test_emotion_driven_promotion_policy.py",
     "tests/test_absolute_term_policy.py", "tests/test_dynamic_blocks_and_duration.py",
-    "tests/test_selection_structure.py", "C2-Universal-Portable.md",
+    "tests/test_selection_structure.py", "tests/test_opening_momentum_policy.py",
+    "tests/opening-momentum-regression-cases.md", "tests/test_opening_candidate_quantity.py",
+    "tests/test_dynamic_hook_policy.py", "C2-Universal-Portable.md",
 )
 PLUGIN_SURFACES = ("README.md", "START-HERE.md", "CHANGELOG.md", "plugin.json", ".codex-plugin/plugin.json")
 
@@ -165,6 +167,14 @@ def tracked_files(root: Path) -> dict[str, bytes]:
 def assert_current_test_contract() -> None:
     tests = SKILL_ROOT / "tests"
     required = {
+        "test_opening_momentum_policy.py": (
+            "test_all_eighteen_behavior_scenarios_are_covered_without_extra_workflow",
+            "test_only_current_three_questions_are_authoritative_and_ordered",
+            "test_front_two_seconds_and_first_two_sentences_are_priority_without_gatekeeping",
+            "test_front_five_seconds_continuity_allows_non_suspense_and_fast_reveal",
+            "test_speed_reference_uses_final_sequence_and_never_claims_word_level_precision",
+            "test_viewer_emotion_is_not_inferred_from_seller_intensity",
+        ),
         "test_opening_candidate_quantity.py": (
             "test_A_all_opening_value_candidates_remain_visible_with_individual_three_question_results",
             "test_B_single_full_pass_does_not_hide_other_opening_value_candidates",
@@ -434,15 +444,15 @@ def assert_semantic_surfaces() -> None:
     for text, phrase, source in (
         (editorial, "识别所有确有开头使用价值的候选", "editorial-policy.md"),
         (editorial, "候选识别与三问审核是两个独立判断", "editorial-policy.md"),
-        (editorial, "每个候选必须分别、完整执行以下三个原有问题", "editorial-policy.md"),
+        (editorial, "以下三问是唯一有效的开头质量审核标准", "editorial-policy.md"),
         (editorial, "AI 必须综合比较全部有开头价值的候选，并且只推荐一个最佳候选", "editorial-policy.md"),
-        (editorial, "展示全部候选和一个推荐后，停止开头选择流程并等待用户明确选择 1–3 个开头", "editorial-policy.md"),
-        (editorial, "候选展示严格沿用简洁列表结构", "editorial-policy.md"),
-        (editorial, "默认两条视频只是产出目标", "editorial-policy.md"),
+        (editorial, "完整展示所有有开头价值的候选后停止并等待用户自主选择 1–3 个", "editorial-policy.md"),
+        (editorial, "候选展示格式保持现有简洁列表", "editorial-policy.md"),
+        (editorial, "不得为默认两条视频目标降低标准", "editorial-policy.md"),
         (editorial, "候选识别只判断真实原话是否对目标商品具有开头使用价值", "editorial-policy.md"),
-        (editorial, "后文是否实际承接和兑现按第二问审核", "editorial-policy.md"),
+        (editorial, "核对后续实际承接和内容兑现", "editorial-policy.md"),
         (editorial, "不比较、评分或排名完整成片", "editorial-policy.md"),
-        (editorial, "每个用户选定的入口", "editorial-policy.md"),
+        (selection, "每条从对应开头的完整连续语义单元开始", "clip-selection-policy.md"),
         (selection, "识别数量不设上限", "clip-selection-policy.md"),
         (selection, "用户实际选择几个开头，分别生成几条独立完整成片", "clip-selection-policy.md"),
         (selection, "用户自主选择是唯一新增交互关口", "clip-selection-policy.md"),

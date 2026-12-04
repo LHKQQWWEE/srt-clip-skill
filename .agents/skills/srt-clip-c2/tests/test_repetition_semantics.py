@@ -59,7 +59,7 @@ PANTS_SELECTED = [498, 499, 501, 502, 504, 506, 507]
 
 def estimate(selected, cues):
     raw = sum(Decimal(cues[i][0]) for i in selected)
-    accelerated = (raw / Decimal("1.2")).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
+    accelerated = (raw / Decimal("1.5")).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
     return raw, accelerated
 
 
@@ -107,12 +107,12 @@ class RepetitionSemanticRegressionTests(unittest.TestCase):
         self.assertNotIn(149, SHOE_SELECTED)  # suspected ASR error; 106 already states the clear advice
 
     def test_human_reviewed_duration_numbers_are_display_only(self):
-        shoe_raw, shoe_1_2x = estimate(SHOE_SELECTED, SHOE)
-        pants_raw, pants_1_2x = estimate(PANTS_SELECTED, PANTS)
+        shoe_raw, shoe_1_5x = estimate(SHOE_SELECTED, SHOE)
+        pants_raw, pants_1_5x = estimate(PANTS_SELECTED, PANTS)
         self.assertEqual(shoe_raw, Decimal("37.280"))
-        self.assertEqual(shoe_1_2x, Decimal("31.067"))
+        self.assertEqual(shoe_1_5x, Decimal("24.853"))
         self.assertEqual(pants_raw, Decimal("13.90"))
-        self.assertEqual(pants_1_2x, Decimal("11.583"))
+        self.assertEqual(pants_1_5x, Decimal("9.267"))
         # These historical calculations are display estimates only; they do not
         # establish a quality gate, acceptance threshold, or reason to split.
 

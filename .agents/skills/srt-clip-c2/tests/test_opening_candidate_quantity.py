@@ -13,7 +13,7 @@ FINAL_CHECK = (ROOT / "references/final-check.md").read_text(encoding="utf-8")
 QUALITY_RUBRIC = (ROOT / "tests/quality-rubric.md").read_text(encoding="utf-8")
 SRT_TEXT = (ROOT / "tests/fixtures/runtime-replay.srt").read_text(encoding="utf-8")
 
-QUESTION_LABELS = ("信息缺口是否清楚？", "悬念多久揭晓合适？", "遮住封面和标题后，能否独立留住观众？")
+QUESTION_LABELS = ("凭什么停下来？", "凭什么继续看？", "开头能否独立成立，并自然开启整条种草视频？")
 
 
 def parse_fixture_srt(text: str) -> dict[str, dict[str, object]]:
@@ -40,14 +40,13 @@ def _seconds(timestamp: str) -> Decimal:
 SOURCE_CUES = parse_fixture_srt(SRT_TEXT)
 
 
-def candidate(candidate_id: str, cue_ids: list[str], results: list[str], *, value: bool = True, score: int = 0) -> dict[str, object]:
+def candidate(candidate_id: str, cue_ids: list[str], results: list[str], *, value: bool = True) -> dict[str, object]:
     return {
         "id": candidate_id,
         "title": f"方案 {candidate_id}",
         "cue_ids": cue_ids,
         "question_results": results,
         "opening_value": value,
-        "score": score,
     }
 
 
@@ -96,12 +95,16 @@ def render_candidates(items: list[dict[str, object]], recommended_id: str) -> li
     return rendered
 
 
-def recommend_one(items: list[dict[str, object]]) -> str | None:
+def recommend_one(items: list[dict[str, object]], recommended_id: str | None) -> str | None:
     if not items:
         return None
+    by_id = {item["id"]: item for item in items}
+    if recommended_id not in by_id:
+        raise ValueError("推荐必须来自已展示候选")
     full_pass = [item for item in items if item["question_results"] == ["passed"] * 3]
-    pool = full_pass or items
-    return max(pool, key=lambda item: item["score"])["id"]
+    if full_pass and by_id[recommended_id] not in full_pass:
+        raise ValueError("存在 3/3 候选时推荐必须来自其中")
+    return recommended_id
 
 
 def render_clips(candidates: list[dict[str, object]], user_selected_ids: list[str] | None, bodies: dict[str, list[dict[str, object]]], required_points: set[str]) -> list[dict[str, object]]:
@@ -135,16 +138,16 @@ class OpeningCandidateQuantityTests(unittest.TestCase):
     def setUp(self):
         # Exact cue text and timings come from the bundled six-cue SRT regression fixture.
         self.candidates = [
-            candidate("A", ["1", "2"], ["passed", "passed", "passed"], score=4),
-            candidate("B", ["3"], ["passed", "failed", "passed"], score=9),
-            candidate("C", ["5"], ["passed", "failed", "failed"], score=8),
+            candidate("A", ["1", "2"], ["passed", "passed", "passed"]),
+            candidate("B", ["3"], ["passed", "failed", "passed"]),
+            candidate("C", ["5"], ["passed", "failed", "failed"]),
         ]
 
     def test_A_all_opening_value_candidates_remain_visible_with_individual_three_question_results(self):
         visible = identify_candidates(self.candidates)
         self.assertEqual([item["id"] for item in visible], ["A", "B", "C"])
         self.assertEqual([sum(value == "passed" for value in item["question_results"]) for item in visible], [3, 2, 1])
-        self.assertIn("每个候选必须分别、完整执行以下三个原有问题", EDITORIAL)
+        self.assertIn("以下三问是唯一有效的开头质量审核标准", EDITORIAL)
         self.assertIn("三问未全部通过、部分通过、全部未通过或待核", EDITORIAL)
         self.assertLess(EDITORIAL.index(QUESTION_LABELS[0]), EDITORIAL.index(QUESTION_LABELS[1]))
         self.assertLess(EDITORIAL.index(QUESTION_LABELS[1]), EDITORIAL.index(QUESTION_LABELS[2]))
@@ -152,14 +155,14 @@ class OpeningCandidateQuantityTests(unittest.TestCase):
 
     def test_B_single_full_pass_does_not_hide_other_opening_value_candidates(self):
         visible = identify_candidates(self.candidates)
-        self.assertEqual(recommend_one(visible), "A")
+        self.assertEqual(recommend_one(visible, "A"), "A")
         self.assertEqual(len(visible), 3)
         self.assertIn("默认两条视频是产出目标", POLICY)
         self.assertIn("候选不足两个、没有 3/3 候选或用户只选一个/三个时，不得凑数", POLICY)
 
     def test_C_no_full_pass_still_recommends_one_honestly_without_quota_filling(self):
-        items = [candidate("B", ["3"], ["passed", "failed", "passed"], score=2), candidate("C", ["5"], ["passed", "failed", "failed"], score=8)]
-        self.assertEqual(recommend_one(items), "C")
+        items = [candidate("B", ["3"], ["passed", "failed", "passed"]), candidate("C", ["5"], ["passed", "failed", "failed"])]
+        self.assertEqual(recommend_one(items, "C"), "C")
         cards = render_candidates(items, "C")
         self.assertEqual(sum("【AI推荐】" in card for card in cards), 1)
         self.assertIn("【三问：1/3通过】 【问题二未通过】 【问题三未通过】", cards[1])
@@ -167,7 +170,7 @@ class OpeningCandidateQuantityTests(unittest.TestCase):
 
     def test_D_uncertain_transcription_stays_original_and_pending_never_passes(self):
         original_text = SOURCE_CUES["4"]["text"]
-        uncertain = candidate("D", ["4"], ["passed", "pending", "failed"], score=5)
+        uncertain = candidate("D", ["4"], ["passed", "pending", "failed"])
         card = render_candidates([uncertain], "D")[0]
         self.assertIn(original_text, card)
         self.assertIn("【三问：待核（1/3通过）】 【问题二待核】 【问题三未通过】", card)

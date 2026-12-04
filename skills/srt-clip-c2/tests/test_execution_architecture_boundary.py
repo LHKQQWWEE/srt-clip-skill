@@ -140,7 +140,7 @@ class ExecutionArchitectureBoundaryTests(unittest.TestCase):
 
     def test_17_opening_comparison_is_dynamic_and_never_scores_full_cuts(self):
         self.assertIn("候选识别只判断真实原话是否对目标商品具有开头使用价值", self.editorial)
-        self.assertIn("开放式观看动力优先级", self.editorial)
+        self.assertIn("开放观察角度", self.editorial)
         self.assertIn("不缩小候选识别或展示范围", self.editorial)
         self.assertIn("AI 必须综合比较全部有开头价值的候选，并且只推荐一个最佳候选", self.editorial)
         self.assertIn("每条从对应开头的完整连续语义单元开始", read("references/clip-selection-policy.md"))

@@ -36,9 +36,9 @@ class DynamicBlocksAndDurationTests(unittest.TestCase):
         editorial = (ROOT / "references" / "editorial-policy.md").read_text(encoding="utf-8")
         for text in (policy, contract):
             self.assertIn("预计成片时长 = 原始选段累计时长 ÷ 1.5", text)
-        self.assertIn("沿用全片估时的 1.5 倍速", editorial)
-        self.assertIn("前 2 秒约对应原素材累计 3 秒", editorial)
-        self.assertIn("前 5 秒约对应原素材累计 7.5 秒", editorial)
+        self.assertIn("沿用全片估时的 1.5 倍速作吸引力参照", editorial)
+        self.assertIn("前 2 秒约对应原始素材累计 3 秒", editorial)
+        self.assertIn("前 5 秒约对应原始素材累计 7.5 秒", editorial)
 
     def test_reference_surfaces_keep_the_same_two_duration_review_stages(self):
         policy = (ROOT / "references" / "clip-selection-policy.md").read_text(encoding="utf-8")

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://c2-universal.local/schemas/selection-0.4.69.json",
+  "$id": "https://c2-universal.local/schemas/selection-0.4.70.json",
   "title": "C2 Selection JSON",
   "description": "Development/test record for one final cut that starts with an opening the user explicitly selected. Selling points describe product reasons only, while content_blocks records this plan's open, dynamic section order and roles keep promotion separate. Routine SRT execution never calls this JSON schema or Python tools. Create one independent record for each user-selected opening.",
   "type": "object",
@@ -469,7 +469,7 @@
                 "items": {
                   "type": "object"
                 },
-                "description": "Q1 information gap; Q2 suspense timing based on downstream payoff; Q3 standalone retention with cover and title hidden. Preserve exact editorial-policy.md question wording and order."
+                "description": "Store the three independent opening-review outcomes; preserve the exact current question wording and order from references/editorial-policy.md. Front-2-second attraction and front-5-second continuity are evaluated without making suspense mandatory."
               }
             },
             "additionalProperties": false

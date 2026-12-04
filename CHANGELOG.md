@@ -1,3 +1,8 @@
+## Skill / Plugin 0.4.72 / Core 0.4.7
+
+- Corrected release package overlay handling and removed stale `.agents/` duplicate paths from the active plugin release.
+- No Core, business-rule, runtime architecture, permission, or trigger changes in this repackaging.
+
 # C2 Universal Current Release
 
 ## Skill / Plugin 0.4.71 / Core 0.4.7

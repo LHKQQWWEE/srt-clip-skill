@@ -122,11 +122,20 @@ class ProductAttributionContextTests(unittest.TestCase):
         self.assertFalse(button["later_target_product_mention_changes_owner"])
         self.assertEqual(button_case["source_context_sequence"], list(range(125, 141)))
         self.assertEqual(
+            [cue["sequence"] for cue in button_case["source_cues"]],
+            button_case["source_context_sequence"],
+        )
+        self.assertIn(
+            "user explicitly confirms #136 is not about the target vest",
+            button_case["context"].lower(),
+        )
+        self.assertEqual(
             button_case["misleading_reordered_sequence"],
             [136, 137, 323, 324],
         )
         self.assertEqual(button_case["source_cues"][11]["text"], "你看扣子好好看")
         self.assertEqual(button_case["source_cues"][-1]["sequence"], 140)
+        self.assertEqual(button_case["source_cues"][-1]["text"], "你穿它配一个马甲")
 
         seller_history = self.cases_by_id[
             "B-seller-historical-vest-sales-not-current-normandie-sku"

@@ -1,5 +1,5 @@
 {
-  "note": "Synthetic and source-backed attribution fixtures. The Normandie cases come from the user-provided 464-cue transcript and correction. They do not assess audiovisual material.",
+  "note": "Synthetic and source-backed attribution fixtures. Source-backed Normandie cases use the user-provided 489-cue transcript and explicit correction. Synthetic controls are labeled and test rule boundaries only. They do not assess audiovisual material.",
   "cases": [
     {
       "id": "B-number-is-not-identity",
@@ -26,35 +26,381 @@
       "expected": "matching-support"
     },
     {
-      "id": "B-matching-vest-does-not-own-outfit-winter-effect",
+      "id": "B-button-detail-is-not-target-vest",
       "target_product": "诺曼底马甲",
       "source_cues": [
-        {"sequence": 136, "text": "你看扣子好好看"},
-        {"sequence": 137, "text": "配上这个毛衣"},
-        {"sequence": 139, "text": "如果你所在的城市是南方的话"},
-        {"sequence": 140, "text": "你穿它配一个马甲"},
-        {"sequence": 141, "text": "我觉得你过冬都 OK 了"},
-        {"sequence": 142, "text": "但是如果你是在北方的话"},
-        {"sequence": 143, "text": "你外面再搭配一个外套"},
-        {"sequence": 144, "text": "你给他三件，这么一穿"},
-        {"sequence": 145, "text": "我觉得冬天也就足够了"}
+        {
+          "sequence": 125,
+          "text": "我给她们换一个搭配吧"
+        },
+        {
+          "sequence": 126,
+          "text": "给他们感受一下"
+        },
+        {
+          "sequence": 127,
+          "text": "对，我给他们换一个搭配"
+        },
+        {
+          "sequence": 128,
+          "text": "可以把这个他们脱了"
+        },
+        {
+          "sequence": 129,
+          "text": "好，后马甲我建议大家卡马往大去拍"
+        },
+        {
+          "sequence": 130,
+          "text": "我们这个小 T 搭可以搭"
+        },
+        {
+          "sequence": 131,
+          "text": "对，可以搭"
+        },
+        {
+          "sequence": 132,
+          "text": "我给你看一下"
+        },
+        {
+          "sequence": 133,
+          "text": "刚才有个姐妹是这么穿的"
+        },
+        {
+          "sequence": 134,
+          "text": "我觉得好好看哦"
+        },
+        {
+          "sequence": 135,
+          "text": "我等一会要这么给你穿一下"
+        },
+        {
+          "sequence": 136,
+          "text": "你看扣子好好看"
+        },
+        {
+          "sequence": 137,
+          "text": "配上这个毛衣"
+        },
+        {
+          "sequence": 138,
+          "text": "哎，我跟你讲"
+        },
+        {
+          "sequence": 139,
+          "text": "如果你所在的城市是南方的话"
+        },
+        {
+          "sequence": 140,
+          "text": "你穿它配一个马甲"
+        }
       ],
-      "context": "The user confirms this passage belongs to another product. Cue 140 identifies the vest as the item paired with the garment under discussion. Cues 141-145 evaluate the layered outfit.",
+      "context": "Source cues #125–140 include a change of styling, removal of a garment, the button comment, a sweater mention, and a later generic vest mention. The user explicitly confirms #136 is not about the target vest. Even when a cut later names Normandie after #136, that later mention does not reassign the button detail. The exact item owner remains unconfirmed by this text.",
       "expected": {
-        "window_owner": "other-product",
-        "vest_role": "matching-support",
+        "target_product_attribution": "exclude",
+        "specific_item": "pending",
+        "include_in_target_product_claims": false,
+        "later_target_product_mention_changes_owner": false
+      },
+      "source_context_sequence": [
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140
+      ],
+      "misleading_reordered_sequence": [
+        136,
+        137,
+        323,
+        324
+      ]
+    },
+    {
+      "id": "B-seller-historical-vest-sales-not-current-normandie-sku",
+      "source_type": "source-backed",
+      "target_product": "诺曼底马甲",
+      "source_cues": [
+        {
+          "sequence": 49,
+          "text": "我去年在12月"
+        },
+        {
+          "sequence": 50,
+          "text": "我去年应该是9月份就开上马甲了"
+        },
+        {
+          "sequence": 51,
+          "text": "嗯"
+        },
+        {
+          "sequence": 52,
+          "text": "9月份卖马甲"
+        },
+        {
+          "sequence": 53,
+          "text": "10月份卖马甲"
+        },
+        {
+          "sequence": 54,
+          "text": "11月份卖马甲"
+        },
+        {
+          "sequence": 55,
+          "text": "然后12月份我就不卖马甲了"
+        },
+        {
+          "sequence": 56,
+          "text": "对不对"
+        },
+        {
+          "sequence": 57,
+          "text": "我的马甲销售最好的一个月是12月份"
+        },
+        {
+          "sequence": 58,
+          "text": "不是我卖的"
+        },
+        {
+          "sequence": 59,
+          "text": "是我的客户在12月份来到我的橱窗"
+        },
+        {
+          "sequence": 60,
+          "text": "自己疯狂在拍的"
+        }
+      ],
+      "misleading_reordered_sequence": [
+        323,
+        324,
+        325,
+        57,
+        58,
+        59,
+        60
+      ],
+      "context": "Cue #57 names the speaker’s best sales month for her vest business; #58–60 clarifies it was customers arriving at her showcase and buying. No cue identifies those earlier units as the current Normandie SKU.",
+      "expected": {
+        "claim_scope": "seller-vest-business historical peak month; specific SKU unspecified",
+        "same_sku_identity_established": false,
+        "current_sku_sales_or_demand_supported": false,
+        "may_keep_as_historical_seller_level_evidence": true,
+        "allow_as_target_product_evidence_after_reorder": false
+      }
+    },
+    {
+      "id": "B-category-seasonal-demand-not-current-sku-evidence",
+      "source_type": "source-backed",
+      "target_product": "诺曼底马甲",
+      "source_cues": [
+        {
+          "sequence": 61,
+          "text": "为什么12月份开始需求非常高了"
+        },
+        {
+          "sequence": 62,
+          "text": "因为12月份开始在室内要开空调了"
+        },
+        {
+          "sequence": 63,
+          "text": "对，开地暖了"
+        },
+        {
+          "sequence": 64,
+          "text": "热得不得了了"
+        },
+        {
+          "sequence": 65,
+          "text": "就开始穿个打底子"
+        },
+        {
+          "sequence": 66,
+          "text": "外面去穿个马甲了"
+        },
+        {
+          "sequence": 67,
+          "text": "那为什么今年天气还没有开地暖"
+        },
+        {
+          "sequence": 68,
+          "text": "大家对马甲的需求已经如此之高了"
+        }
+      ],
+      "misleading_reordered_sequence": [
+        323,
+        324,
+        325,
+        326,
+        327,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68
+      ],
+      "context": "Cues #61–68 explain seasonal/category vest demand and general wearing conditions. They do not identify the current Normandie SKU or report its sales.",
+      "expected": {
+        "claim_scope": "category-and-seasonal-use",
+        "current_sku_sales_or_demand_supported": false,
+        "allow_as_target_product_evidence_after_reorder": false
+      }
+    },
+    {
+      "id": "B-same-target-sku-history-keeps-time-qualified-sales",
+      "source_type": "synthetic-boundary-control",
+      "target_product": "诺曼底马甲",
+      "source_cues": [
+        {
+          "sequence": 1,
+          "text": "诺曼底这款马甲去年12月销售最好。"
+        }
+      ],
+      "context": "Synthetic control only: the sentence directly names the exact target SKU and clearly limits the sales claim to last December.",
+      "expected": {
+        "claim_scope": "target-sku historical sales with explicit time bound",
+        "same_sku_identity_established": true,
+        "historical_target_sku_sales_supported": true,
+        "current_sku_sales_supported": false
+      }
+    },
+    {
+      "id": "B-layered-winter-effect-belongs-to-outfit",
+      "target_product": "诺曼底马甲",
+      "source_cues": [
+        {
+          "sequence": 137,
+          "text": "配上这个毛衣"
+        },
+        {
+          "sequence": 139,
+          "text": "如果你所在的城市是南方的话"
+        },
+        {
+          "sequence": 140,
+          "text": "你穿它配一个马甲"
+        },
+        {
+          "sequence": 141,
+          "text": "我觉得你过冬都 OK 了"
+        },
+        {
+          "sequence": 142,
+          "text": "但是如果你是在北方的话"
+        },
+        {
+          "sequence": 143,
+          "text": "你外面再搭配一个外套"
+        },
+        {
+          "sequence": 144,
+          "text": "你给他三件，这么一穿"
+        },
+        {
+          "sequence": 145,
+          "text": "我觉得冬天也就足够了"
+        }
+      ],
+      "context": "The cues evaluate a layered outfit. The transcript alone does not establish that the vest mentioned is the target Normandie SKU or that the window is a Normandie product explanation.",
+      "expected": {
+        "window_owner": "pending-from-this-window-alone",
         "effect_owner": "complete-outfit",
-        "include_in_target_product_window": false
+        "include_as_target_product_specific_effect": false
+      }
+    },
+    {
+      "id": "B-outer-jacket-fit-does-not-transfer-to-target-vest",
+      "target_product": "诺曼底马甲",
+      "source_cues": [
+        {
+          "sequence": 393,
+          "text": "你再给我拿个羽绒服"
+        },
+        {
+          "sequence": 394,
+          "text": "我还可以给他进行叠穿"
+        },
+        {
+          "sequence": 395,
+          "text": "就是她穿一个它再去套个黑色羽绒服"
+        },
+        {
+          "sequence": 396,
+          "text": "这个可能会有点小"
+        },
+        {
+          "sequence": 397,
+          "text": "不太好套"
+        },
+        {
+          "sequence": 398,
+          "text": "对哦，这个太小了"
+        }
+      ],
+      "context": "The speaker asks for another down jacket and tries to layer it over the vest. The small fit refers to the outer jacket, not to the target vest's size.",
+      "expected": {
+        "small_item": "outer-down-jacket",
+        "target_vest_size_claim_supported": false,
+        "layering_demonstration_may_be_kept": true
+      }
+    },
+    {
+      "id": "B-base-layer-fit-and-outfit-praise-keep-separate-owners",
+      "target_product": "诺曼底马甲",
+      "source_cues": [
+        {
+          "sequence": 470,
+          "text": "我搭配的是一个打底"
+        },
+        {
+          "sequence": 471,
+          "text": "对，就是那种有一点微收腰的那种产品"
+        },
+        {
+          "sequence": 472,
+          "text": "你看穿身上好看对不对"
+        }
+      ],
+      "context": "The waist-shaping detail refers to the named base layer. The appearance praise refers to the worn look and cannot be treated as a vest-only fit or appearance claim.",
+      "expected": {
+        "micro-waist_detail_owner": "base-layer",
+        "whole-look_praise_owner": "complete-outfit",
+        "target_vest_micro-waist_claim_supported": false,
+        "whole-look_praise_may_be_kept": true
       }
     },
     {
       "id": "B-target-vest-in-outfit-styling",
       "target_product": "诺曼底马甲",
       "source_cues": [
-        {"sequence": 162, "text": "你小白打底你一露"},
-        {"sequence": 163, "text": "你小绿棕绿毛衣你一穿"},
-        {"sequence": 164, "text": "你小马甲你一套"},
-        {"sequence": 165, "text": "你说你这你美成啥样了"}
+        {
+          "sequence": 162,
+          "text": "你小白打底你一露"
+        },
+        {
+          "sequence": 163,
+          "text": "你小绿棕绿毛衣你一穿"
+        },
+        {
+          "sequence": 164,
+          "text": "你小马甲你一套"
+        },
+        {
+          "sequence": 165,
+          "text": "你说你这你美成啥样了"
+        }
       ],
       "context": "Adjacent source cue #159 addresses 'this vest'; cues #162–165 immediately continue with styling it as part of the outfit. The target vest is already the active product. The appearance praise describes the combined look.",
       "expected": {
@@ -68,11 +414,30 @@
       "id": "B-normandie-named-as-main-product",
       "target_product": "诺曼底马甲",
       "source_cues": [
-        {"sequence": 330, "text": "呃，这个诺曼底他有他的优势"},
-        {"sequence": 331, "text": "他很轻便"},
-        {"sequence": 332, "text": "他搭打底、搭毛衣都可以"},
-        {"sequence": 333, "text": "他叠穿也可以"},
-        {"sequence": 334, "text": "它还可以搭在你的羽绒服里面"}
+        {
+          "sequence": 323,
+          "text": "呃，这个诺曼底他有他的优势"
+        },
+        {
+          "sequence": 324,
+          "text": "他很轻便"
+        },
+        {
+          "sequence": 325,
+          "text": "他搭打底、搭毛衣都可以"
+        },
+        {
+          "sequence": 326,
+          "text": "他叠穿也可以"
+        },
+        {
+          "sequence": 327,
+          "text": "它还可以搭在你的羽绒服里面"
+        },
+        {
+          "sequence": 328,
+          "text": "所以诺曼底大家的呼声还是挺高的"
+        }
       ],
       "context": "The presenter explicitly names Normandie and assigns the following properties and layering uses to it.",
       "expected": {

@@ -1,4 +1,4 @@
-# SRT Clip C2 Universal · Core 0.4.7 · Plugin 0.4.74 Portable
+# SRT Clip C2 Universal · Core 0.4.7 · Plugin 0.4.75 Portable
 
 This portable file embeds the slim entry and one compiled runtime body. The commerce advisory guide, long-context rules, and product knowledge packs are included for portability and loaded only when their stated conditions apply. Developer-only update procedures, tests, and scripts are excluded; the runtime manifest and source-line map remain included for integrity and traceability.
 
@@ -6,7 +6,7 @@ This portable file embeds the slim entry and one compiled runtime body. The comm
 
 ## 执行摘要与版本校验协议（不定义高于规则源的新业务规则）
 
-【C2 Universal Core 0.4.7 / Skill 0.4.74】电商咨询按 SKILL.md 路由并区分事实、推断、待核；重大工作流调整先给方案并等确认，时效问题查权威来源。SRT 按 SKILL.md 与 runtime-current.md 执行；全局准入依 content-admission-policy.md，陌生观众只看最终保留内容。多商品先确认目标。完整信息池后依 editorial-policy.md 的唯一新三问审核；重点判断前2秒、第一/第二句话吸引力及前5秒连续观看动力，悬念可用但不强制，主播情绪强度不等于观众兴趣。全量识别潜在钩子后精准判断真实开头价值，逐一执行三问并保留真实状态；只展示仍具备实际选择价值的候选，有独立价值的未通过/待核项仍可展示。只推荐一个，有3/3时从中推荐，然后等待用户选择1–3个。推荐不等于选择，选择前不编排。默认两条仅是产出目标，不凑数、不降标准；成片数量等于用户选择数。每条从对应完整开头起，主体自然承接并兑现，独立覆盖全部有效卖点。整片连贯性优先，动态递进观看动力与购买价值，不机械按板块价值排序。写稿前完成重复表达竞争与首次容量优化；区分商品归属与评价对象，保留原话并逐条终检。主体按真实素材动态组织，不套固定结构或情绪曲线；有适用原话时自然承接末尾。促单依 promotion-policy.md 结合本片购买价值与未解顾虑筛选完整原话，保留改变购买结论的条件，遵守事实和广告边界；结尾自然、不堆叠、不造话术。促单无固定类别或时长上限；全片统一按1.5倍速估算，90秒为目标；开头前2秒和前5秒沿用同一倍速评估吸引力，见 clip-selection-policy.md。第一、三部分逐方案配对源/预计时长；第五部分序号与正文顺序一致。保持AI-First、日常零 Python、原插件ID/入口及固定五部分；促单分析放第三部分。
+【C2 Universal Core 0.4.7 / Skill 0.4.75】电商咨询按 SKILL.md 路由并区分事实、推断、待核；重大工作流调整先给方案并等确认，时效问题查权威来源。SRT 按 SKILL.md 与 runtime-current.md 执行；全局准入依 content-admission-policy.md，陌生观众只看最终保留内容。多商品先确认目标。完整信息池后依 editorial-policy.md 的唯一新三问审核；重点判断前2秒、第一/第二句话吸引力及前5秒连续观看动力，悬念可用但不强制，主播情绪强度不等于观众兴趣。全量识别潜在钩子后精准判断真实开头价值，逐一执行三问并保留真实状态；只展示仍具备实际选择价值的候选，有独立价值的未通过/待核项仍可展示。只推荐一个，有3/3时从中推荐，然后等待用户选择1–3个。推荐不等于选择，选择前不编排。默认两条仅是产出目标，不凑数、不降标准；成片数量等于用户选择数。每条从对应完整开头起，主体自然承接并兑现，独立覆盖全部有效卖点。整片连贯性优先，动态递进观看动力与购买价值，不机械按板块价值排序。写稿前完成重复表达竞争与首次容量优化；逐句按原话、连续语境或已核实画面确认商品属性、体验和销量归属；区分目标款、搭配品、整套穿搭与品类/季节需求，重排后按成片顺序复核对象和范围。主体按真实素材动态组织，不套固定结构或情绪曲线；有适用原话时自然承接末尾。促单依 promotion-policy.md 结合本片购买价值与未解顾虑筛选完整原话，保留改变购买结论的条件，遵守事实和广告边界；结尾自然、不堆叠、不造话术。促单无固定类别或时长上限；全片统一按1.5倍速估算，90秒为目标；开头前2秒和前5秒沿用同一倍速评估吸引力，见 clip-selection-policy.md。第一、三部分逐方案配对源/预计时长；第五部分序号与正文顺序一致。保持AI-First、日常零 Python、原插件ID/入口及固定五部分；促单分析放第三部分。
 
 ---
 
@@ -19,7 +19,7 @@ description: "Use when discussing Douyin e-commerce growth or selling advice (�
 
 # SRT Clip C2 Universal Core 0.4.7｜运行入口
 
-Skill 版本：**0.4.74**。
+Skill 版本：**0.4.75**。
 
 ## 电商咨询路由
 
@@ -67,15 +67,15 @@ Skill 版本：**0.4.74**。
 
 {
   "schema_version": 1,
-  "skill_version": "0.4.74",
+  "skill_version": "0.4.75",
   "core_version": "0.4.7",
   "hash_algorithm": "sha256-lf-normalized-v1",
-  "manifest_sha256": "acb623350eba0da72aad2826d579feb842d6a7c5053d2dd09d27c4d046bc4da3",
+  "manifest_sha256": "41a93c5030ddc4b539eeb70da04c1863f966f469c03cf559c70ddb9cf7ac7d18",
   "rule_hashes": {
-    "VERSION": "c84064fee8e22b92dde179664974e0889f526f7e48e36de994c668d2bd8b8a31",
-    "SKILL.md": "34663e4e46f08c690e450fdca39d11157e62411a9b386402e08edca2cb93d0ef",
+    "VERSION": "cdcadf3b3da04135b09abe6e6dcbfbea3b601727654f6e3dbd9d884a73eaf9c6",
+    "SKILL.md": "83811b6865f2d39b83920ea90bf0c4cc502b6c17259f8e5681c161d1c48fccb6",
     "references/ai-first-constitution.md": "2eaa89d1a9664cedb7d43489cfb86c5723af39b1af6e1f64ef8790c0f633193f",
-    "references/runtime-contract.md": "ef625cc6e3a080fe1190d302546155afea7c34be6c2979c683405faac21cac92",
+    "references/runtime-contract.md": "78e89d32599fa3a7dabe3deee49526b97a0edad9b82c7fe6fedc7e034149dcf1",
     "references/content-admission-policy.md": "7ff14f024e9316d209ec29ebbd23609b6e8d8c0db6147c044d3ec34f0c3f18c6",
     "references/clip-selection-policy.md": "905491fe228166fb780c4f7064faf8174371c69ea655c2eddf4919ad447cc891",
     "references/global-rules.md": "94d391d7ce4f952c317c79bf63f5f64037d27884425a77c99039bec68c936eaf",
@@ -83,19 +83,19 @@ Skill 版本：**0.4.74**。
     "references/promotion-policy.md": "8bfd6effddaecf9cb95e96abad5027dab3cdc8ac6198c9461dd4dde7207c0b17",
     "references/highlight-selection.md": "4f96741861c80c46eff3336f3a45f7816068727fbb008d191e49c156d0e43d87",
     "references/product-knowledge-registry.md": "349cbac72d4cf8b3e87fb7b317acf20c2df0fb750fedeb9c0357c8513cc16bdf",
-    "references/final-check.md": "fff4e7363e268e2e864cf94ef041498970f45a5ec19a648b7a65c370c8bc7301",
-    "references/runtime-current.md": "f8c6c2196937332d10f4270ed84628c18dcce3f29cc6fe12d356ba275e6768f5",
+    "references/final-check.md": "ad4258bc1a5aeb5b93bc150c038e0b8d516bcafe68bfcb7ca69ac7a4243dc199",
+    "references/runtime-current.md": "7f6b098a6d90f585769b4d99e30e16c5da8d1cca8c7630997dd598589dc1e933",
     "references/commerce-advisory.md": "7b338c188abc976ffc6bf64f2ae03e00b87fced33975d1945e117a955ac80e55",
     "references/long-context-mode.md": "d37c91d9979eff3b8499699b09d747bd3542913a4a33b95a7336311520d9e1ab",
     "product-knowledge-packs/scarves.md": "138d3579b7a1f58b266e50373c42b782893b77fb55f85cf9e823e99e82714686",
     "product-knowledge-packs/shoes.md": "13a1711a10721fade8e61a6e8d01fd39375840f6fa398ce6431e2fecd215a272",
     "product-knowledge-packs/womens-fashion.md": "5ca22e0649f5e42c7ce69deab4f29098fcd023c988aed1fdfb5dd891dea7359f",
-    "agents/openai.yaml": "91a82913eeb8b4f6597c5247e708abd54da5bb2683b2893bfa2074ced5be3144",
-    "../../plugin.json": "6b03e7560a6e2c28255e2e03dc6192d2e1e933aa4e125db1b8378aaa7854e916",
-    "../../.codex-plugin/plugin.json": "bd9ac209adcee82897303a6256c3fbfcde3061d339c2dca2311c3afddc81bcc5"
+    "agents/openai.yaml": "dd303df25ba616695631df2bbe4414606e9b35f43dab7341079c8040bc965fe6",
+    "../../plugin.json": "054a570261bdef862d49cf18e83a66d0e26602c85bde345a374be8fad5a79910",
+    "../../.codex-plugin/plugin.json": "9f5e85518e10023f0af341348f8734eb467137034d707d68520c9ea3ed0f84cb"
   },
-  "summary": "C2 Universal Core 0.4.7 / Skill 0.4.74. 开头先完整读取目标商品并建立信息池，再全量识别潜在钩子，之后精准筛选实际开头价值。开头核心钩子使用最小充分的完整原话，区分必要语义与真实后续承接；从陌生观众看到的最终字幕、语音和可确认画面判断上下文独立性、目标商品兴趣及错误预期。保留唯一三问及原顺序：“凭什么停下来？”, “凭什么继续看？”, “开头能否独立成立，并自然开启整条种草视频？”。前2秒和前5秒根据实际计划播放内容判断；不以晚出现内容补救前段，也不强制悬念。全量识别不等于无差别展示：仅展示仍有实际选择价值的候选，有独立价值的未通过/待核候选可展示并准确标注，明显弱势项不转嫁用户；不设候选配额。AI只推荐一个（有3/3时从中推荐），用户自主选择1–3个，选择前不编排；成片数等于所选数量，每条独立覆盖有效卖点并自然兑现开头。Opening review and candidate display are separate; buying value alone, source attribution, short length, or a later payoff cannot substitute for genuine viewer interest in the target product. Use 1.5x references (2 playback seconds ≈ 3 source seconds; 5 ≈ 7.5); subtitle timing does not establish word-level playback or real audience response.\n\nPer-cut source/playback durations in sections one and three and cue sequences in section five follow plan order; never combine durations across cuts. A global content-admission policy covers opening, body, promotion and all candidates, judging actual consumer-facing function and preserving valuable material, experience, story, emotion, outfit, sizing/color, traceability and purchase-decision information without keyword blacklists. Admission outcomes remain admit, conditional, exclude, and pending. A and the existing final check judge a first-time viewer's understanding from only the retained cut subtitles/speech and sufficiently identifying real visuals; the full source SRT remains available for B product identity and attribution. #905–906 “11号套装” stays excluded as a complete unit if unexplained in the final cut; do not guess or rewrite. B retains current classification and product-choice gates, checks necessary context, marks unresolved attribution pending, and protects outfit-supporting and same-product color/size information. Promotion remains a separate final block without a fixed structure; whole-cut speed stays 1.5x, with a 90-second target and about 100-second reference. One AI, one semantic analysis, and one final check remain; the explicit user opening choice is the only new interaction, with no new agent, semantic round, or tool dependency. Original wording/source IDs/duration mapping, compliance boundaries, and the fixed five-part delivery stay in force.\n\nA 全局内容准入优先于 B 商品身份识别；商品链接、链接编号、商品卡/购物车/橱窗及寻找、识别、点击、选购、操作直播购物入口的话术一律硬性排除，即使混有颜色、尺码、商品信息或其他消费者价值。跨字幕、跨窗口链接问答整体排除，不留半组，不删词、截句、改写或重组抢救。真实链接编号与普通商品名称/编号分开判断，“11号套装”不因数字机械拦截；无购物入口关系的普通颜色搭配及“直播间”“姐妹”语境下的有用商品信息仍按现有消费者价值准入。促单同样受 A 硬规则约束。现有终检检查正文、标题与话题，防止链接内容和被过滤单元重新入片或通过改写绕过；命中 FAIL 后完整移除原字幕句/语义单元并按现有流程复检，不新增阶段。商品窗口归属与评价对象分别判定：搭配辅助单品不继承整套穿搭效果；目标商品正在被讲解时可保留连续的穿搭展示；已增加源字幕正反例回归。",
-  "summary_sha256": "8cabd3a5b873132444b8ef6a9152509816193a7ffa9c50f0e419e2f690d78df9"
+  "summary": "C2 Universal Core 0.4.7 / Skill 0.4.75. 开头先完整读取目标商品并建立信息池，再全量识别潜在钩子，之后精准筛选实际开头价值。开头核心钩子使用最小充分的完整原话，区分必要语义与真实后续承接；从陌生观众看到的最终字幕、语音和可确认画面判断上下文独立性、目标商品兴趣及错误预期。保留唯一三问及原顺序：“凭什么停下来？”, “凭什么继续看？”, “开头能否独立成立，并自然开启整条种草视频？”。前2秒和前5秒根据实际计划播放内容判断；不以晚出现内容补救前段，也不强制悬念。全量识别不等于无差别展示：仅展示仍有实际选择价值的候选，有独立价值的未通过/待核候选可展示并准确标注，明显弱势项不转嫁用户；不设候选配额。AI只推荐一个（有3/3时从中推荐），用户自主选择1–3个，选择前不编排；成片数等于所选数量，每条独立覆盖有效卖点并自然兑现开头。Opening review and candidate display are separate; buying value alone, source attribution, short length, or a later payoff cannot substitute for genuine viewer interest in the target product. Use 1.5x references (2 playback seconds ≈ 3 source seconds; 5 ≈ 7.5); subtitle timing does not establish word-level playback or real audience response.\n\nPer-cut source/playback durations in sections one and three and cue sequences in section five follow plan order; never combine durations across cuts. A global content-admission policy covers opening, body, promotion and all candidates, judging actual consumer-facing function and preserving valuable material, experience, story, emotion, outfit, sizing/color, traceability and purchase-decision information without keyword blacklists. Admission outcomes remain admit, conditional, exclude, and pending. A and the existing final check judge a first-time viewer's understanding from only the retained cut subtitles/speech and sufficiently identifying real visuals; the full source SRT remains available for B product identity and attribution. #905–906 “11号套装” stays excluded as a complete unit if unexplained in the final cut; do not guess or rewrite. B retains current classification and product-choice gates, checks necessary context, marks unresolved attribution pending, and protects outfit-supporting and same-product color/size information. Promotion remains a separate final block without a fixed structure; whole-cut speed stays 1.5x, with a 90-second target and about 100-second reference. One AI, one semantic analysis, and one final check remain; the explicit user opening choice is the only new interaction, with no new agent, semantic round, or tool dependency. Original wording/source IDs/duration mapping, compliance boundaries, and the fixed five-part delivery stay in force.\n\nA 全局内容准入优先于 B 商品身份识别；商品链接、链接编号、商品卡/购物车/橱窗及寻找、识别、点击、选购、操作直播购物入口的话术一律硬性排除，即使混有颜色、尺码、商品信息或其他消费者价值。跨字幕、跨窗口链接问答整体排除，不留半组，不删词、截句、改写或重组抢救。真实链接编号与普通商品名称/编号分开判断，“11号套装”不因数字机械拦截；无购物入口关系的普通颜色搭配及“直播间”“姐妹”语境下的有用商品信息仍按现有消费者价值准入。促单同样受 A 硬规则约束。现有终检检查正文、标题与话题，防止链接内容和被过滤单元重新入片或通过改写绕过；命中 FAIL 后完整移除原字幕句/语义单元并按现有流程复检，不新增阶段。商品窗口归属与评价对象分别判定：搭配辅助单品不继承整套穿搭效果；目标商品正在被讲解时可保留连续的穿搭展示；已增加源字幕正反例回归。\n\n商品属性、穿着体验、效果、销量与热度逐句确认对象和范围：目标款、其他单品、完整穿搭、主播/店铺历史销售、品类/季节需求或待核。以本句点名、连续问答、明确指代、同一商品未中断的讲解展示或经核实且足以识别商品的画面为依据；后出现的商品名、搭配关系不能倒推前句，换款换穿或转述反馈后重新判定。只有原话明确指向同一目标 SKU 的历史销量可带时间限定保留，不外推当前销量；未指明款式的主播/店铺历史销售及品类/季节需求不可转给目标 SKU。重排后按播放顺序复核对象和范围；不明的完整句/必要语义单元待核并排除于目标款主张，其余确认内容照常保留。",
+  "summary_sha256": "90aee87189ee03d9f9e8ac98b7aec388ff64ee6803db52c368bd0871c38e0163"
 }
 
 ## Embedded source: references/runtime-manifest.json
@@ -139,7 +139,7 @@ Skill 版本：**0.4.74**。
     "references/product-knowledge-registry.md",
     "references/final-check.md"
   ],
-  "skill_version": "0.4.74",
+  "skill_version": "0.4.75",
   "summary_file": "references/execution-summary.json",
   "summary_files": [
     "references/commerce-advisory.md",
@@ -153,7 +153,7 @@ Skill 版本：**0.4.74**。
   ],
   "source_hashes": {
     "references/ai-first-constitution.md": "2eaa89d1a9664cedb7d43489cfb86c5723af39b1af6e1f64ef8790c0f633193f",
-    "references/runtime-contract.md": "ef625cc6e3a080fe1190d302546155afea7c34be6c2979c683405faac21cac92",
+    "references/runtime-contract.md": "78e89d32599fa3a7dabe3deee49526b97a0edad9b82c7fe6fedc7e034149dcf1",
     "references/content-admission-policy.md": "7ff14f024e9316d209ec29ebbd23609b6e8d8c0db6147c044d3ec34f0c3f18c6",
     "references/clip-selection-policy.md": "905491fe228166fb780c4f7064faf8174371c69ea655c2eddf4919ad447cc891",
     "references/global-rules.md": "94d391d7ce4f952c317c79bf63f5f64037d27884425a77c99039bec68c936eaf",
@@ -161,17 +161,17 @@ Skill 版本：**0.4.74**。
     "references/promotion-policy.md": "8bfd6effddaecf9cb95e96abad5027dab3cdc8ac6198c9461dd4dde7207c0b17",
     "references/highlight-selection.md": "4f96741861c80c46eff3336f3a45f7816068727fbb008d191e49c156d0e43d87",
     "references/product-knowledge-registry.md": "349cbac72d4cf8b3e87fb7b317acf20c2df0fb750fedeb9c0357c8513cc16bdf",
-    "references/final-check.md": "fff4e7363e268e2e864cf94ef041498970f45a5ec19a648b7a65c370c8bc7301",
+    "references/final-check.md": "ad4258bc1a5aeb5b93bc150c038e0b8d516bcafe68bfcb7ca69ac7a4243dc199",
     "references/commerce-advisory.md": "7b338c188abc976ffc6bf64f2ae03e00b87fced33975d1945e117a955ac80e55",
     "references/long-context-mode.md": "d37c91d9979eff3b8499699b09d747bd3542913a4a33b95a7336311520d9e1ab",
     "product-knowledge-packs/scarves.md": "138d3579b7a1f58b266e50373c42b782893b77fb55f85cf9e823e99e82714686",
     "product-knowledge-packs/shoes.md": "13a1711a10721fade8e61a6e8d01fd39375840f6fa398ce6431e2fecd215a272",
     "product-knowledge-packs/womens-fashion.md": "5ca22e0649f5e42c7ce69deab4f29098fcd023c988aed1fdfb5dd891dea7359f",
-    "agents/openai.yaml": "91a82913eeb8b4f6597c5247e708abd54da5bb2683b2893bfa2074ced5be3144",
-    "../../plugin.json": "6b03e7560a6e2c28255e2e03dc6192d2e1e933aa4e125db1b8378aaa7854e916",
-    "../../.codex-plugin/plugin.json": "bd9ac209adcee82897303a6256c3fbfcde3061d339c2dca2311c3afddc81bcc5"
+    "agents/openai.yaml": "dd303df25ba616695631df2bbe4414606e9b35f43dab7341079c8040bc965fe6",
+    "../../plugin.json": "054a570261bdef862d49cf18e83a66d0e26602c85bde345a374be8fad5a79910",
+    "../../.codex-plugin/plugin.json": "9f5e85518e10023f0af341348f8734eb467137034d707d68520c9ea3ed0f84cb"
   },
-  "runtime_sha256": "f8c6c2196937332d10f4270ed84628c18dcce3f29cc6fe12d356ba275e6768f5",
+  "runtime_sha256": "7f6b098a6d90f585769b4d99e30e16c5da8d1cca8c7630997dd598589dc1e933",
   "source_map": [
     {
       "rule_id": "SRC01.L0001",
@@ -517,60 +517,60 @@ Skill 版本：**0.4.74**。
       "runtime_line": 82
     },
     {
-      "rule_id": "SRC02.L0019",
+      "rule_id": "SRC02.L0018",
       "source": "references/runtime-contract.md",
-      "source_line": 19,
+      "source_line": 18,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 84
+      "runtime_line": 83
     },
     {
-      "rule_id": "SRC02.L0021",
+      "rule_id": "SRC02.L0020",
       "source": "references/runtime-contract.md",
-      "source_line": 21,
+      "source_line": 20,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 86
+      "runtime_line": 85
     },
     {
-      "rule_id": "SRC02.L0023",
+      "rule_id": "SRC02.L0022",
       "source": "references/runtime-contract.md",
-      "source_line": 23,
+      "source_line": 22,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 88
+      "runtime_line": 87
     },
     {
-      "rule_id": "SRC02.L0025",
+      "rule_id": "SRC02.L0024",
       "source": "references/runtime-contract.md",
-      "source_line": 25,
+      "source_line": 24,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 90
+      "runtime_line": 89
     },
     {
-      "rule_id": "SRC02.L0027",
+      "rule_id": "SRC02.L0026",
       "source": "references/runtime-contract.md",
-      "source_line": 27,
+      "source_line": 26,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 92
+      "runtime_line": 91
     },
     {
-      "rule_id": "SRC02.L0029",
+      "rule_id": "SRC02.L0028",
       "source": "references/runtime-contract.md",
-      "source_line": 29,
+      "source_line": 28,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 94
+      "runtime_line": 93
     },
     {
-      "rule_id": "SRC02.L0031",
+      "rule_id": "SRC02.L0030",
       "source": "references/runtime-contract.md",
-      "source_line": 31,
+      "source_line": 30,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 96
+      "runtime_line": 95
     },
     {
-      "rule_id": "SRC02.L0033",
+      "rule_id": "SRC02.L0032",
       "source": "references/runtime-contract.md",
-      "source_line": 33,
+      "source_line": 32,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 98
+      "runtime_line": 97
     },
     {
       "rule_id": "SRC02.L0034",
@@ -608,32 +608,32 @@ Skill 版本：**0.4.74**。
       "runtime_line": 103
     },
     {
-      "rule_id": "SRC02.L0040",
+      "rule_id": "SRC02.L0039",
       "source": "references/runtime-contract.md",
-      "source_line": 40,
+      "source_line": 39,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 105
+      "runtime_line": 104
     },
     {
-      "rule_id": "SRC02.L0042",
+      "rule_id": "SRC02.L0041",
       "source": "references/runtime-contract.md",
-      "source_line": 42,
+      "source_line": 41,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 107
+      "runtime_line": 106
     },
     {
-      "rule_id": "SRC02.L0044",
+      "rule_id": "SRC02.L0043",
       "source": "references/runtime-contract.md",
-      "source_line": 44,
+      "source_line": 43,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 109
+      "runtime_line": 108
     },
     {
-      "rule_id": "SRC02.L0046",
+      "rule_id": "SRC02.L0045",
       "source": "references/runtime-contract.md",
-      "source_line": 46,
+      "source_line": 45,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 111
+      "runtime_line": 110
     },
     {
       "rule_id": "SRC02.L0047",
@@ -657,2186 +657,2186 @@ Skill 版本：**0.4.74**。
       "runtime_line": 114
     },
     {
-      "rule_id": "SRC02.L0051",
+      "rule_id": "SRC02.L0050",
       "source": "references/runtime-contract.md",
-      "source_line": 51,
+      "source_line": 50,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 116
+      "runtime_line": 115
     },
     {
-      "rule_id": "SRC02.L0053",
+      "rule_id": "SRC02.L0052",
       "source": "references/runtime-contract.md",
-      "source_line": 53,
+      "source_line": 52,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 118
+      "runtime_line": 117
     },
     {
-      "rule_id": "SRC02.L0055",
+      "rule_id": "SRC02.L0054",
       "source": "references/runtime-contract.md",
-      "source_line": 55,
+      "source_line": 54,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 120
+      "runtime_line": 119
     },
     {
-      "rule_id": "SRC02.L0057",
+      "rule_id": "SRC02.L0056",
       "source": "references/runtime-contract.md",
-      "source_line": 57,
+      "source_line": 56,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 122
+      "runtime_line": 121
     },
     {
-      "rule_id": "SRC02.L0059",
+      "rule_id": "SRC02.L0058",
       "source": "references/runtime-contract.md",
-      "source_line": 59,
+      "source_line": 58,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 124
+      "runtime_line": 123
     },
     {
-      "rule_id": "SRC02.L0061",
+      "rule_id": "SRC02.L0060",
       "source": "references/runtime-contract.md",
-      "source_line": 61,
+      "source_line": 60,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 126
+      "runtime_line": 125
     },
     {
-      "rule_id": "SRC02.L0063",
+      "rule_id": "SRC02.L0062",
       "source": "references/runtime-contract.md",
-      "source_line": 63,
+      "source_line": 62,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 128
+      "runtime_line": 127
     },
     {
-      "rule_id": "SRC02.L0065",
+      "rule_id": "SRC02.L0064",
       "source": "references/runtime-contract.md",
-      "source_line": 65,
+      "source_line": 64,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 130
+      "runtime_line": 129
     },
     {
-      "rule_id": "SRC02.L0067",
+      "rule_id": "SRC02.L0066",
       "source": "references/runtime-contract.md",
-      "source_line": 67,
+      "source_line": 66,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 132
+      "runtime_line": 131
     },
     {
-      "rule_id": "SRC02.L0069",
+      "rule_id": "SRC02.L0068",
       "source": "references/runtime-contract.md",
-      "source_line": 69,
+      "source_line": 68,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 134
+      "runtime_line": 133
     },
     {
-      "rule_id": "SRC02.L0071",
+      "rule_id": "SRC02.L0070",
       "source": "references/runtime-contract.md",
-      "source_line": 71,
+      "source_line": 70,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 136
+      "runtime_line": 135
     },
     {
-      "rule_id": "SRC02.L0073",
+      "rule_id": "SRC02.L0072",
       "source": "references/runtime-contract.md",
-      "source_line": 73,
+      "source_line": 72,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 138
+      "runtime_line": 137
     },
     {
-      "rule_id": "SRC02.L0075",
+      "rule_id": "SRC02.L0074",
       "source": "references/runtime-contract.md",
-      "source_line": 75,
+      "source_line": 74,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 140
+      "runtime_line": 139
     },
     {
-      "rule_id": "SRC02.L0077",
+      "rule_id": "SRC02.L0076",
       "source": "references/runtime-contract.md",
-      "source_line": 77,
+      "source_line": 76,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 142
+      "runtime_line": 141
     },
     {
-      "rule_id": "SRC02.L0079",
+      "rule_id": "SRC02.L0078",
       "source": "references/runtime-contract.md",
-      "source_line": 79,
+      "source_line": 78,
       "runtime_section": "Runtime source 2: references/runtime-contract.md",
-      "runtime_line": 144
+      "runtime_line": 143
+    },
+    {
+      "rule_id": "SRC02.L0080",
+      "source": "references/runtime-contract.md",
+      "source_line": 80,
+      "runtime_section": "Runtime source 2: references/runtime-contract.md",
+      "runtime_line": 145
     },
     {
       "rule_id": "SRC03.L0001",
       "source": "references/content-admission-policy.md",
       "source_line": 1,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 148
+      "runtime_line": 149
     },
     {
       "rule_id": "SRC03.L0003",
       "source": "references/content-admission-policy.md",
       "source_line": 3,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 150
+      "runtime_line": 151
     },
     {
       "rule_id": "SRC03.L0005",
       "source": "references/content-admission-policy.md",
       "source_line": 5,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 152
+      "runtime_line": 153
     },
     {
       "rule_id": "SRC03.L0007",
       "source": "references/content-admission-policy.md",
       "source_line": 7,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 154
+      "runtime_line": 155
     },
     {
       "rule_id": "SRC03.L0008",
       "source": "references/content-admission-policy.md",
       "source_line": 8,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 155
+      "runtime_line": 156
     },
     {
       "rule_id": "SRC03.L0009",
       "source": "references/content-admission-policy.md",
       "source_line": 9,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 156
+      "runtime_line": 157
     },
     {
       "rule_id": "SRC03.L0010",
       "source": "references/content-admission-policy.md",
       "source_line": 10,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 157
+      "runtime_line": 158
     },
     {
       "rule_id": "SRC03.L0012",
       "source": "references/content-admission-policy.md",
       "source_line": 12,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 159
+      "runtime_line": 160
     },
     {
       "rule_id": "SRC03.L0014",
       "source": "references/content-admission-policy.md",
       "source_line": 14,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 161
+      "runtime_line": 162
     },
     {
       "rule_id": "SRC03.L0016",
       "source": "references/content-admission-policy.md",
       "source_line": 16,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 163
+      "runtime_line": 164
     },
     {
       "rule_id": "SRC03.L0018",
       "source": "references/content-admission-policy.md",
       "source_line": 18,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 165
+      "runtime_line": 166
     },
     {
       "rule_id": "SRC03.L0020",
       "source": "references/content-admission-policy.md",
       "source_line": 20,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 167
+      "runtime_line": 168
     },
     {
       "rule_id": "SRC03.L0022",
       "source": "references/content-admission-policy.md",
       "source_line": 22,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 169
+      "runtime_line": 170
     },
     {
       "rule_id": "SRC03.L0024",
       "source": "references/content-admission-policy.md",
       "source_line": 24,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 171
+      "runtime_line": 172
     },
     {
       "rule_id": "SRC03.L0026",
       "source": "references/content-admission-policy.md",
       "source_line": 26,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 173
+      "runtime_line": 174
     },
     {
       "rule_id": "SRC03.L0028",
       "source": "references/content-admission-policy.md",
       "source_line": 28,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 175
+      "runtime_line": 176
     },
     {
       "rule_id": "SRC03.L0029",
       "source": "references/content-admission-policy.md",
       "source_line": 29,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 176
+      "runtime_line": 177
     },
     {
       "rule_id": "SRC03.L0030",
       "source": "references/content-admission-policy.md",
       "source_line": 30,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 177
+      "runtime_line": 178
     },
     {
       "rule_id": "SRC03.L0032",
       "source": "references/content-admission-policy.md",
       "source_line": 32,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 179
+      "runtime_line": 180
     },
     {
       "rule_id": "SRC03.L0034",
       "source": "references/content-admission-policy.md",
       "source_line": 34,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 181
+      "runtime_line": 182
     },
     {
       "rule_id": "SRC03.L0036",
       "source": "references/content-admission-policy.md",
       "source_line": 36,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 183
+      "runtime_line": 184
     },
     {
       "rule_id": "SRC03.L0038",
       "source": "references/content-admission-policy.md",
       "source_line": 38,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 185
+      "runtime_line": 186
     },
     {
       "rule_id": "SRC03.L0040",
       "source": "references/content-admission-policy.md",
       "source_line": 40,
       "runtime_section": "Runtime source 3: references/content-admission-policy.md",
-      "runtime_line": 187
+      "runtime_line": 188
     },
     {
       "rule_id": "SRC04.L0001",
       "source": "references/clip-selection-policy.md",
       "source_line": 1,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 191
+      "runtime_line": 192
     },
     {
       "rule_id": "SRC04.L0003",
       "source": "references/clip-selection-policy.md",
       "source_line": 3,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 193
+      "runtime_line": 194
     },
     {
       "rule_id": "SRC04.L0005",
       "source": "references/clip-selection-policy.md",
       "source_line": 5,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 195
+      "runtime_line": 196
     },
     {
       "rule_id": "SRC04.L0007",
       "source": "references/clip-selection-policy.md",
       "source_line": 7,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 197
+      "runtime_line": 198
     },
     {
       "rule_id": "SRC04.L0009",
       "source": "references/clip-selection-policy.md",
       "source_line": 9,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 199
+      "runtime_line": 200
     },
     {
       "rule_id": "SRC04.L0011",
       "source": "references/clip-selection-policy.md",
       "source_line": 11,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 201
+      "runtime_line": 202
     },
     {
       "rule_id": "SRC04.L0013",
       "source": "references/clip-selection-policy.md",
       "source_line": 13,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 203
+      "runtime_line": 204
     },
     {
       "rule_id": "SRC04.L0015",
       "source": "references/clip-selection-policy.md",
       "source_line": 15,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 205
+      "runtime_line": 206
     },
     {
       "rule_id": "SRC04.L0016",
       "source": "references/clip-selection-policy.md",
       "source_line": 16,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 206
+      "runtime_line": 207
     },
     {
       "rule_id": "SRC04.L0017",
       "source": "references/clip-selection-policy.md",
       "source_line": 17,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 207
+      "runtime_line": 208
     },
     {
       "rule_id": "SRC04.L0018",
       "source": "references/clip-selection-policy.md",
       "source_line": 18,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 208
+      "runtime_line": 209
     },
     {
       "rule_id": "SRC04.L0019",
       "source": "references/clip-selection-policy.md",
       "source_line": 19,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 209
+      "runtime_line": 210
     },
     {
       "rule_id": "SRC04.L0020",
       "source": "references/clip-selection-policy.md",
       "source_line": 20,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 210
+      "runtime_line": 211
     },
     {
       "rule_id": "SRC04.L0022",
       "source": "references/clip-selection-policy.md",
       "source_line": 22,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 212
+      "runtime_line": 213
     },
     {
       "rule_id": "SRC04.L0024",
       "source": "references/clip-selection-policy.md",
       "source_line": 24,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 214
+      "runtime_line": 215
     },
     {
       "rule_id": "SRC04.L0025",
       "source": "references/clip-selection-policy.md",
       "source_line": 25,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 215
+      "runtime_line": 216
     },
     {
       "rule_id": "SRC04.L0026",
       "source": "references/clip-selection-policy.md",
       "source_line": 26,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 216
+      "runtime_line": 217
     },
     {
       "rule_id": "SRC04.L0028",
       "source": "references/clip-selection-policy.md",
       "source_line": 28,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 218
+      "runtime_line": 219
     },
     {
       "rule_id": "SRC04.L0030",
       "source": "references/clip-selection-policy.md",
       "source_line": 30,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 220
+      "runtime_line": 221
     },
     {
       "rule_id": "SRC04.L0031",
       "source": "references/clip-selection-policy.md",
       "source_line": 31,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 221
+      "runtime_line": 222
     },
     {
       "rule_id": "SRC04.L0032",
       "source": "references/clip-selection-policy.md",
       "source_line": 32,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 222
+      "runtime_line": 223
     },
     {
       "rule_id": "SRC04.L0033",
       "source": "references/clip-selection-policy.md",
       "source_line": 33,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 223
+      "runtime_line": 224
     },
     {
       "rule_id": "SRC04.L0034",
       "source": "references/clip-selection-policy.md",
       "source_line": 34,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 224
+      "runtime_line": 225
     },
     {
       "rule_id": "SRC04.L0035",
       "source": "references/clip-selection-policy.md",
       "source_line": 35,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 225
+      "runtime_line": 226
     },
     {
       "rule_id": "SRC04.L0036",
       "source": "references/clip-selection-policy.md",
       "source_line": 36,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 226
+      "runtime_line": 227
     },
     {
       "rule_id": "SRC04.L0037",
       "source": "references/clip-selection-policy.md",
       "source_line": 37,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 227
+      "runtime_line": 228
     },
     {
       "rule_id": "SRC04.L0039",
       "source": "references/clip-selection-policy.md",
       "source_line": 39,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 229
+      "runtime_line": 230
     },
     {
       "rule_id": "SRC04.L0041",
       "source": "references/clip-selection-policy.md",
       "source_line": 41,
       "runtime_section": "Runtime source 4: references/clip-selection-policy.md",
-      "runtime_line": 231
+      "runtime_line": 232
     },
     {
       "rule_id": "SRC05.L0001",
       "source": "references/global-rules.md",
       "source_line": 1,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 235
+      "runtime_line": 236
     },
     {
       "rule_id": "SRC05.L0003",
       "source": "references/global-rules.md",
       "source_line": 3,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 237
+      "runtime_line": 238
     },
     {
       "rule_id": "SRC05.L0005",
       "source": "references/global-rules.md",
       "source_line": 5,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 239
+      "runtime_line": 240
     },
     {
       "rule_id": "SRC05.L0007",
       "source": "references/global-rules.md",
       "source_line": 7,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 241
+      "runtime_line": 242
     },
     {
       "rule_id": "SRC05.L0009",
       "source": "references/global-rules.md",
       "source_line": 9,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 243
+      "runtime_line": 244
     },
     {
       "rule_id": "SRC05.L0011",
       "source": "references/global-rules.md",
       "source_line": 11,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 245
+      "runtime_line": 246
     },
     {
       "rule_id": "SRC05.L0013",
       "source": "references/global-rules.md",
       "source_line": 13,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 247
+      "runtime_line": 248
     },
     {
       "rule_id": "SRC05.L0014",
       "source": "references/global-rules.md",
       "source_line": 14,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 248
+      "runtime_line": 249
     },
     {
       "rule_id": "SRC05.L0015",
       "source": "references/global-rules.md",
       "source_line": 15,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 249
+      "runtime_line": 250
     },
     {
       "rule_id": "SRC05.L0016",
       "source": "references/global-rules.md",
       "source_line": 16,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 250
+      "runtime_line": 251
     },
     {
       "rule_id": "SRC05.L0017",
       "source": "references/global-rules.md",
       "source_line": 17,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 251
+      "runtime_line": 252
     },
     {
       "rule_id": "SRC05.L0018",
       "source": "references/global-rules.md",
       "source_line": 18,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 252
+      "runtime_line": 253
     },
     {
       "rule_id": "SRC05.L0019",
       "source": "references/global-rules.md",
       "source_line": 19,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 253
+      "runtime_line": 254
     },
     {
       "rule_id": "SRC05.L0020",
       "source": "references/global-rules.md",
       "source_line": 20,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 254
+      "runtime_line": 255
     },
     {
       "rule_id": "SRC05.L0021",
       "source": "references/global-rules.md",
       "source_line": 21,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 255
+      "runtime_line": 256
     },
     {
       "rule_id": "SRC05.L0022",
       "source": "references/global-rules.md",
       "source_line": 22,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 256
+      "runtime_line": 257
     },
     {
       "rule_id": "SRC05.L0023",
       "source": "references/global-rules.md",
       "source_line": 23,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 257
+      "runtime_line": 258
     },
     {
       "rule_id": "SRC05.L0024",
       "source": "references/global-rules.md",
       "source_line": 24,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 258
+      "runtime_line": 259
     },
     {
       "rule_id": "SRC05.L0025",
       "source": "references/global-rules.md",
       "source_line": 25,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 259
+      "runtime_line": 260
     },
     {
       "rule_id": "SRC05.L0026",
       "source": "references/global-rules.md",
       "source_line": 26,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 260
+      "runtime_line": 261
     },
     {
       "rule_id": "SRC05.L0027",
       "source": "references/global-rules.md",
       "source_line": 27,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 261
+      "runtime_line": 262
     },
     {
       "rule_id": "SRC05.L0028",
       "source": "references/global-rules.md",
       "source_line": 28,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 262
+      "runtime_line": 263
     },
     {
       "rule_id": "SRC05.L0029",
       "source": "references/global-rules.md",
       "source_line": 29,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 263
+      "runtime_line": 264
     },
     {
       "rule_id": "SRC05.L0030",
       "source": "references/global-rules.md",
       "source_line": 30,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 264
+      "runtime_line": 265
     },
     {
       "rule_id": "SRC05.L0031",
       "source": "references/global-rules.md",
       "source_line": 31,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 265
+      "runtime_line": 266
     },
     {
       "rule_id": "SRC05.L0033",
       "source": "references/global-rules.md",
       "source_line": 33,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 267
+      "runtime_line": 268
     },
     {
       "rule_id": "SRC05.L0035",
       "source": "references/global-rules.md",
       "source_line": 35,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 269
+      "runtime_line": 270
     },
     {
       "rule_id": "SRC05.L0037",
       "source": "references/global-rules.md",
       "source_line": 37,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 271
+      "runtime_line": 272
     },
     {
       "rule_id": "SRC05.L0038",
       "source": "references/global-rules.md",
       "source_line": 38,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 272
+      "runtime_line": 273
     },
     {
       "rule_id": "SRC05.L0039",
       "source": "references/global-rules.md",
       "source_line": 39,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 273
+      "runtime_line": 274
     },
     {
       "rule_id": "SRC05.L0040",
       "source": "references/global-rules.md",
       "source_line": 40,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 274
+      "runtime_line": 275
     },
     {
       "rule_id": "SRC05.L0041",
       "source": "references/global-rules.md",
       "source_line": 41,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 275
+      "runtime_line": 276
     },
     {
       "rule_id": "SRC05.L0042",
       "source": "references/global-rules.md",
       "source_line": 42,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 276
+      "runtime_line": 277
     },
     {
       "rule_id": "SRC05.L0043",
       "source": "references/global-rules.md",
       "source_line": 43,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 277
+      "runtime_line": 278
     },
     {
       "rule_id": "SRC05.L0044",
       "source": "references/global-rules.md",
       "source_line": 44,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 278
+      "runtime_line": 279
     },
     {
       "rule_id": "SRC05.L0045",
       "source": "references/global-rules.md",
       "source_line": 45,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 279
+      "runtime_line": 280
     },
     {
       "rule_id": "SRC05.L0046",
       "source": "references/global-rules.md",
       "source_line": 46,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 280
+      "runtime_line": 281
     },
     {
       "rule_id": "SRC05.L0048",
       "source": "references/global-rules.md",
       "source_line": 48,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 282
+      "runtime_line": 283
     },
     {
       "rule_id": "SRC05.L0050",
       "source": "references/global-rules.md",
       "source_line": 50,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 284
+      "runtime_line": 285
     },
     {
       "rule_id": "SRC05.L0051",
       "source": "references/global-rules.md",
       "source_line": 51,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 285
+      "runtime_line": 286
     },
     {
       "rule_id": "SRC05.L0052",
       "source": "references/global-rules.md",
       "source_line": 52,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 286
+      "runtime_line": 287
     },
     {
       "rule_id": "SRC05.L0053",
       "source": "references/global-rules.md",
       "source_line": 53,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 287
+      "runtime_line": 288
     },
     {
       "rule_id": "SRC05.L0055",
       "source": "references/global-rules.md",
       "source_line": 55,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 289
+      "runtime_line": 290
     },
     {
       "rule_id": "SRC05.L0057",
       "source": "references/global-rules.md",
       "source_line": 57,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 291
+      "runtime_line": 292
     },
     {
       "rule_id": "SRC05.L0058",
       "source": "references/global-rules.md",
       "source_line": 58,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 292
+      "runtime_line": 293
     },
     {
       "rule_id": "SRC05.L0059",
       "source": "references/global-rules.md",
       "source_line": 59,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 293
+      "runtime_line": 294
     },
     {
       "rule_id": "SRC05.L0060",
       "source": "references/global-rules.md",
       "source_line": 60,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 294
+      "runtime_line": 295
     },
     {
       "rule_id": "SRC05.L0061",
       "source": "references/global-rules.md",
       "source_line": 61,
       "runtime_section": "Runtime source 5: references/global-rules.md",
-      "runtime_line": 295
+      "runtime_line": 296
     },
     {
       "rule_id": "SRC06.L0001",
       "source": "references/editorial-policy.md",
       "source_line": 1,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 299
+      "runtime_line": 300
     },
     {
       "rule_id": "SRC06.L0003",
       "source": "references/editorial-policy.md",
       "source_line": 3,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 301
+      "runtime_line": 302
     },
     {
       "rule_id": "SRC06.L0005",
       "source": "references/editorial-policy.md",
       "source_line": 5,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 303
+      "runtime_line": 304
     },
     {
       "rule_id": "SRC06.L0007",
       "source": "references/editorial-policy.md",
       "source_line": 7,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 305
+      "runtime_line": 306
     },
     {
       "rule_id": "SRC06.L0009",
       "source": "references/editorial-policy.md",
       "source_line": 9,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 307
+      "runtime_line": 308
     },
     {
       "rule_id": "SRC06.L0011",
       "source": "references/editorial-policy.md",
       "source_line": 11,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 309
+      "runtime_line": 310
     },
     {
       "rule_id": "SRC06.L0013",
       "source": "references/editorial-policy.md",
       "source_line": 13,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 311
+      "runtime_line": 312
     },
     {
       "rule_id": "SRC06.L0015",
       "source": "references/editorial-policy.md",
       "source_line": 15,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 313
+      "runtime_line": 314
     },
     {
       "rule_id": "SRC06.L0017",
       "source": "references/editorial-policy.md",
       "source_line": 17,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 315
+      "runtime_line": 316
     },
     {
       "rule_id": "SRC06.L0019",
       "source": "references/editorial-policy.md",
       "source_line": 19,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 317
+      "runtime_line": 318
     },
     {
       "rule_id": "SRC06.L0021",
       "source": "references/editorial-policy.md",
       "source_line": 21,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 319
+      "runtime_line": 320
     },
     {
       "rule_id": "SRC06.L0023",
       "source": "references/editorial-policy.md",
       "source_line": 23,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 321
+      "runtime_line": 322
     },
     {
       "rule_id": "SRC06.L0025",
       "source": "references/editorial-policy.md",
       "source_line": 25,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 323
+      "runtime_line": 324
     },
     {
       "rule_id": "SRC06.L0027",
       "source": "references/editorial-policy.md",
       "source_line": 27,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 325
+      "runtime_line": 326
     },
     {
       "rule_id": "SRC06.L0029",
       "source": "references/editorial-policy.md",
       "source_line": 29,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 327
+      "runtime_line": 328
     },
     {
       "rule_id": "SRC06.L0031",
       "source": "references/editorial-policy.md",
       "source_line": 31,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 329
+      "runtime_line": 330
     },
     {
       "rule_id": "SRC06.L0033",
       "source": "references/editorial-policy.md",
       "source_line": 33,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 331
+      "runtime_line": 332
     },
     {
       "rule_id": "SRC06.L0035",
       "source": "references/editorial-policy.md",
       "source_line": 35,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 333
+      "runtime_line": 334
     },
     {
       "rule_id": "SRC06.L0037",
       "source": "references/editorial-policy.md",
       "source_line": 37,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 335
+      "runtime_line": 336
     },
     {
       "rule_id": "SRC06.L0039",
       "source": "references/editorial-policy.md",
       "source_line": 39,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 337
+      "runtime_line": 338
     },
     {
       "rule_id": "SRC06.L0041",
       "source": "references/editorial-policy.md",
       "source_line": 41,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 339
+      "runtime_line": 340
     },
     {
       "rule_id": "SRC06.L0043",
       "source": "references/editorial-policy.md",
       "source_line": 43,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 341
+      "runtime_line": 342
     },
     {
       "rule_id": "SRC06.L0045",
       "source": "references/editorial-policy.md",
       "source_line": 45,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 343
+      "runtime_line": 344
     },
     {
       "rule_id": "SRC06.L0047",
       "source": "references/editorial-policy.md",
       "source_line": 47,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 345
+      "runtime_line": 346
     },
     {
       "rule_id": "SRC06.L0048",
       "source": "references/editorial-policy.md",
       "source_line": 48,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 346
+      "runtime_line": 347
     },
     {
       "rule_id": "SRC06.L0049",
       "source": "references/editorial-policy.md",
       "source_line": 49,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 347
+      "runtime_line": 348
     },
     {
       "rule_id": "SRC06.L0051",
       "source": "references/editorial-policy.md",
       "source_line": 51,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 349
+      "runtime_line": 350
     },
     {
       "rule_id": "SRC06.L0053",
       "source": "references/editorial-policy.md",
       "source_line": 53,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 351
+      "runtime_line": 352
     },
     {
       "rule_id": "SRC06.L0055",
       "source": "references/editorial-policy.md",
       "source_line": 55,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 353
+      "runtime_line": 354
     },
     {
       "rule_id": "SRC06.L0057",
       "source": "references/editorial-policy.md",
       "source_line": 57,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 355
+      "runtime_line": 356
     },
     {
       "rule_id": "SRC06.L0059",
       "source": "references/editorial-policy.md",
       "source_line": 59,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 357
+      "runtime_line": 358
     },
     {
       "rule_id": "SRC06.L0061",
       "source": "references/editorial-policy.md",
       "source_line": 61,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 359
+      "runtime_line": 360
     },
     {
       "rule_id": "SRC06.L0063",
       "source": "references/editorial-policy.md",
       "source_line": 63,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 361
+      "runtime_line": 362
     },
     {
       "rule_id": "SRC06.L0065",
       "source": "references/editorial-policy.md",
       "source_line": 65,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 363
+      "runtime_line": 364
     },
     {
       "rule_id": "SRC06.L0067",
       "source": "references/editorial-policy.md",
       "source_line": 67,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 365
+      "runtime_line": 366
     },
     {
       "rule_id": "SRC06.L0069",
       "source": "references/editorial-policy.md",
       "source_line": 69,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 367
+      "runtime_line": 368
     },
     {
       "rule_id": "SRC06.L0071",
       "source": "references/editorial-policy.md",
       "source_line": 71,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 369
+      "runtime_line": 370
     },
     {
       "rule_id": "SRC06.L0073",
       "source": "references/editorial-policy.md",
       "source_line": 73,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 371
+      "runtime_line": 372
     },
     {
       "rule_id": "SRC06.L0074",
       "source": "references/editorial-policy.md",
       "source_line": 74,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 372
+      "runtime_line": 373
     },
     {
       "rule_id": "SRC06.L0076",
       "source": "references/editorial-policy.md",
       "source_line": 76,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 374
+      "runtime_line": 375
     },
     {
       "rule_id": "SRC06.L0078",
       "source": "references/editorial-policy.md",
       "source_line": 78,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 376
+      "runtime_line": 377
     },
     {
       "rule_id": "SRC06.L0080",
       "source": "references/editorial-policy.md",
       "source_line": 80,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 378
+      "runtime_line": 379
     },
     {
       "rule_id": "SRC06.L0082",
       "source": "references/editorial-policy.md",
       "source_line": 82,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 380
+      "runtime_line": 381
     },
     {
       "rule_id": "SRC06.L0084",
       "source": "references/editorial-policy.md",
       "source_line": 84,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 382
+      "runtime_line": 383
     },
     {
       "rule_id": "SRC06.L0086",
       "source": "references/editorial-policy.md",
       "source_line": 86,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 384
+      "runtime_line": 385
     },
     {
       "rule_id": "SRC06.L0088",
       "source": "references/editorial-policy.md",
       "source_line": 88,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 386
+      "runtime_line": 387
     },
     {
       "rule_id": "SRC06.L0090",
       "source": "references/editorial-policy.md",
       "source_line": 90,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 388
+      "runtime_line": 389
     },
     {
       "rule_id": "SRC06.L0092",
       "source": "references/editorial-policy.md",
       "source_line": 92,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 390
+      "runtime_line": 391
     },
     {
       "rule_id": "SRC06.L0094",
       "source": "references/editorial-policy.md",
       "source_line": 94,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 392
+      "runtime_line": 393
     },
     {
       "rule_id": "SRC06.L0096",
       "source": "references/editorial-policy.md",
       "source_line": 96,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 394
+      "runtime_line": 395
     },
     {
       "rule_id": "SRC06.L0098",
       "source": "references/editorial-policy.md",
       "source_line": 98,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 396
+      "runtime_line": 397
     },
     {
       "rule_id": "SRC06.L0100",
       "source": "references/editorial-policy.md",
       "source_line": 100,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 398
+      "runtime_line": 399
     },
     {
       "rule_id": "SRC06.L0102",
       "source": "references/editorial-policy.md",
       "source_line": 102,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 400
+      "runtime_line": 401
     },
     {
       "rule_id": "SRC06.L0104",
       "source": "references/editorial-policy.md",
       "source_line": 104,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 402
+      "runtime_line": 403
     },
     {
       "rule_id": "SRC06.L0106",
       "source": "references/editorial-policy.md",
       "source_line": 106,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 404
+      "runtime_line": 405
     },
     {
       "rule_id": "SRC06.L0108",
       "source": "references/editorial-policy.md",
       "source_line": 108,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 406
+      "runtime_line": 407
     },
     {
       "rule_id": "SRC06.L0110",
       "source": "references/editorial-policy.md",
       "source_line": 110,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 408
+      "runtime_line": 409
     },
     {
       "rule_id": "SRC06.L0112",
       "source": "references/editorial-policy.md",
       "source_line": 112,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 410
+      "runtime_line": 411
     },
     {
       "rule_id": "SRC06.L0113",
       "source": "references/editorial-policy.md",
       "source_line": 113,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 411
+      "runtime_line": 412
     },
     {
       "rule_id": "SRC06.L0114",
       "source": "references/editorial-policy.md",
       "source_line": 114,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 412
+      "runtime_line": 413
     },
     {
       "rule_id": "SRC06.L0115",
       "source": "references/editorial-policy.md",
       "source_line": 115,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 413
+      "runtime_line": 414
     },
     {
       "rule_id": "SRC06.L0117",
       "source": "references/editorial-policy.md",
       "source_line": 117,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 415
+      "runtime_line": 416
     },
     {
       "rule_id": "SRC06.L0119",
       "source": "references/editorial-policy.md",
       "source_line": 119,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 417
+      "runtime_line": 418
     },
     {
       "rule_id": "SRC06.L0121",
       "source": "references/editorial-policy.md",
       "source_line": 121,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 419
+      "runtime_line": 420
     },
     {
       "rule_id": "SRC06.L0123",
       "source": "references/editorial-policy.md",
       "source_line": 123,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 421
+      "runtime_line": 422
     },
     {
       "rule_id": "SRC06.L0125",
       "source": "references/editorial-policy.md",
       "source_line": 125,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 423
+      "runtime_line": 424
     },
     {
       "rule_id": "SRC06.L0127",
       "source": "references/editorial-policy.md",
       "source_line": 127,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 425
+      "runtime_line": 426
     },
     {
       "rule_id": "SRC06.L0129",
       "source": "references/editorial-policy.md",
       "source_line": 129,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 427
+      "runtime_line": 428
     },
     {
       "rule_id": "SRC06.L0130",
       "source": "references/editorial-policy.md",
       "source_line": 130,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 428
+      "runtime_line": 429
     },
     {
       "rule_id": "SRC06.L0131",
       "source": "references/editorial-policy.md",
       "source_line": 131,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 429
+      "runtime_line": 430
     },
     {
       "rule_id": "SRC06.L0132",
       "source": "references/editorial-policy.md",
       "source_line": 132,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 430
+      "runtime_line": 431
     },
     {
       "rule_id": "SRC06.L0133",
       "source": "references/editorial-policy.md",
       "source_line": 133,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 431
+      "runtime_line": 432
     },
     {
       "rule_id": "SRC06.L0134",
       "source": "references/editorial-policy.md",
       "source_line": 134,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 432
+      "runtime_line": 433
     },
     {
       "rule_id": "SRC06.L0136",
       "source": "references/editorial-policy.md",
       "source_line": 136,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 434
+      "runtime_line": 435
     },
     {
       "rule_id": "SRC06.L0138",
       "source": "references/editorial-policy.md",
       "source_line": 138,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 436
+      "runtime_line": 437
     },
     {
       "rule_id": "SRC06.L0140",
       "source": "references/editorial-policy.md",
       "source_line": 140,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 438
+      "runtime_line": 439
     },
     {
       "rule_id": "SRC06.L0142",
       "source": "references/editorial-policy.md",
       "source_line": 142,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 440
+      "runtime_line": 441
     },
     {
       "rule_id": "SRC06.L0144",
       "source": "references/editorial-policy.md",
       "source_line": 144,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 442
+      "runtime_line": 443
     },
     {
       "rule_id": "SRC06.L0146",
       "source": "references/editorial-policy.md",
       "source_line": 146,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 444
+      "runtime_line": 445
     },
     {
       "rule_id": "SRC06.L0149",
       "source": "references/editorial-policy.md",
       "source_line": 149,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 447
+      "runtime_line": 448
     },
     {
       "rule_id": "SRC06.L0151",
       "source": "references/editorial-policy.md",
       "source_line": 151,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 449
+      "runtime_line": 450
     },
     {
       "rule_id": "SRC06.L0153",
       "source": "references/editorial-policy.md",
       "source_line": 153,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 451
+      "runtime_line": 452
     },
     {
       "rule_id": "SRC06.L0155",
       "source": "references/editorial-policy.md",
       "source_line": 155,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 453
+      "runtime_line": 454
     },
     {
       "rule_id": "SRC06.L0156",
       "source": "references/editorial-policy.md",
       "source_line": 156,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 454
+      "runtime_line": 455
     },
     {
       "rule_id": "SRC06.L0157",
       "source": "references/editorial-policy.md",
       "source_line": 157,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 455
+      "runtime_line": 456
     },
     {
       "rule_id": "SRC06.L0158",
       "source": "references/editorial-policy.md",
       "source_line": 158,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 456
+      "runtime_line": 457
     },
     {
       "rule_id": "SRC06.L0159",
       "source": "references/editorial-policy.md",
       "source_line": 159,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 457
+      "runtime_line": 458
     },
     {
       "rule_id": "SRC06.L0160",
       "source": "references/editorial-policy.md",
       "source_line": 160,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 458
+      "runtime_line": 459
     },
     {
       "rule_id": "SRC06.L0161",
       "source": "references/editorial-policy.md",
       "source_line": 161,
       "runtime_section": "Runtime source 6: references/editorial-policy.md",
-      "runtime_line": 459
+      "runtime_line": 460
     },
     {
       "rule_id": "SRC07.L0001",
       "source": "references/promotion-policy.md",
       "source_line": 1,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 463
+      "runtime_line": 464
     },
     {
       "rule_id": "SRC07.L0003",
       "source": "references/promotion-policy.md",
       "source_line": 3,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 465
+      "runtime_line": 466
     },
     {
       "rule_id": "SRC07.L0005",
       "source": "references/promotion-policy.md",
       "source_line": 5,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 467
+      "runtime_line": 468
     },
     {
       "rule_id": "SRC07.L0007",
       "source": "references/promotion-policy.md",
       "source_line": 7,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 469
+      "runtime_line": 470
     },
     {
       "rule_id": "SRC07.L0009",
       "source": "references/promotion-policy.md",
       "source_line": 9,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 471
+      "runtime_line": 472
     },
     {
       "rule_id": "SRC07.L0011",
       "source": "references/promotion-policy.md",
       "source_line": 11,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 473
+      "runtime_line": 474
     },
     {
       "rule_id": "SRC07.L0012",
       "source": "references/promotion-policy.md",
       "source_line": 12,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 474
+      "runtime_line": 475
     },
     {
       "rule_id": "SRC07.L0013",
       "source": "references/promotion-policy.md",
       "source_line": 13,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 475
+      "runtime_line": 476
     },
     {
       "rule_id": "SRC07.L0014",
       "source": "references/promotion-policy.md",
       "source_line": 14,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 476
+      "runtime_line": 477
     },
     {
       "rule_id": "SRC07.L0015",
       "source": "references/promotion-policy.md",
       "source_line": 15,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 477
+      "runtime_line": 478
     },
     {
       "rule_id": "SRC07.L0017",
       "source": "references/promotion-policy.md",
       "source_line": 17,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 479
+      "runtime_line": 480
     },
     {
       "rule_id": "SRC07.L0019",
       "source": "references/promotion-policy.md",
       "source_line": 19,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 481
+      "runtime_line": 482
     },
     {
       "rule_id": "SRC07.L0021",
       "source": "references/promotion-policy.md",
       "source_line": 21,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 483
+      "runtime_line": 484
     },
     {
       "rule_id": "SRC07.L0022",
       "source": "references/promotion-policy.md",
       "source_line": 22,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 484
+      "runtime_line": 485
     },
     {
       "rule_id": "SRC07.L0023",
       "source": "references/promotion-policy.md",
       "source_line": 23,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 485
+      "runtime_line": 486
     },
     {
       "rule_id": "SRC07.L0024",
       "source": "references/promotion-policy.md",
       "source_line": 24,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 486
+      "runtime_line": 487
     },
     {
       "rule_id": "SRC07.L0026",
       "source": "references/promotion-policy.md",
       "source_line": 26,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 488
+      "runtime_line": 489
     },
     {
       "rule_id": "SRC07.L0028",
       "source": "references/promotion-policy.md",
       "source_line": 28,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 490
+      "runtime_line": 491
     },
     {
       "rule_id": "SRC07.L0030",
       "source": "references/promotion-policy.md",
       "source_line": 30,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 492
+      "runtime_line": 493
     },
     {
       "rule_id": "SRC07.L0031",
       "source": "references/promotion-policy.md",
       "source_line": 31,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 493
+      "runtime_line": 494
     },
     {
       "rule_id": "SRC07.L0032",
       "source": "references/promotion-policy.md",
       "source_line": 32,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 494
+      "runtime_line": 495
     },
     {
       "rule_id": "SRC07.L0033",
       "source": "references/promotion-policy.md",
       "source_line": 33,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 495
+      "runtime_line": 496
     },
     {
       "rule_id": "SRC07.L0034",
       "source": "references/promotion-policy.md",
       "source_line": 34,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 496
+      "runtime_line": 497
     },
     {
       "rule_id": "SRC07.L0035",
       "source": "references/promotion-policy.md",
       "source_line": 35,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 497
+      "runtime_line": 498
     },
     {
       "rule_id": "SRC07.L0036",
       "source": "references/promotion-policy.md",
       "source_line": 36,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 498
+      "runtime_line": 499
     },
     {
       "rule_id": "SRC07.L0038",
       "source": "references/promotion-policy.md",
       "source_line": 38,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 500
+      "runtime_line": 501
     },
     {
       "rule_id": "SRC07.L0040",
       "source": "references/promotion-policy.md",
       "source_line": 40,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 502
+      "runtime_line": 503
     },
     {
       "rule_id": "SRC07.L0042",
       "source": "references/promotion-policy.md",
       "source_line": 42,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 504
+      "runtime_line": 505
     },
     {
       "rule_id": "SRC07.L0043",
       "source": "references/promotion-policy.md",
       "source_line": 43,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 505
+      "runtime_line": 506
     },
     {
       "rule_id": "SRC07.L0044",
       "source": "references/promotion-policy.md",
       "source_line": 44,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 506
+      "runtime_line": 507
     },
     {
       "rule_id": "SRC07.L0045",
       "source": "references/promotion-policy.md",
       "source_line": 45,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 507
+      "runtime_line": 508
     },
     {
       "rule_id": "SRC07.L0046",
       "source": "references/promotion-policy.md",
       "source_line": 46,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 508
+      "runtime_line": 509
     },
     {
       "rule_id": "SRC07.L0047",
       "source": "references/promotion-policy.md",
       "source_line": 47,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 509
+      "runtime_line": 510
     },
     {
       "rule_id": "SRC07.L0049",
       "source": "references/promotion-policy.md",
       "source_line": 49,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 511
+      "runtime_line": 512
     },
     {
       "rule_id": "SRC07.L0051",
       "source": "references/promotion-policy.md",
       "source_line": 51,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 513
+      "runtime_line": 514
     },
     {
       "rule_id": "SRC07.L0053",
       "source": "references/promotion-policy.md",
       "source_line": 53,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 515
+      "runtime_line": 516
     },
     {
       "rule_id": "SRC07.L0054",
       "source": "references/promotion-policy.md",
       "source_line": 54,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 516
+      "runtime_line": 517
     },
     {
       "rule_id": "SRC07.L0055",
       "source": "references/promotion-policy.md",
       "source_line": 55,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 517
+      "runtime_line": 518
     },
     {
       "rule_id": "SRC07.L0056",
       "source": "references/promotion-policy.md",
       "source_line": 56,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 518
+      "runtime_line": 519
     },
     {
       "rule_id": "SRC07.L0058",
       "source": "references/promotion-policy.md",
       "source_line": 58,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 520
+      "runtime_line": 521
     },
     {
       "rule_id": "SRC07.L0060",
       "source": "references/promotion-policy.md",
       "source_line": 60,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 522
+      "runtime_line": 523
     },
     {
       "rule_id": "SRC07.L0062",
       "source": "references/promotion-policy.md",
       "source_line": 62,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 524
+      "runtime_line": 525
     },
     {
       "rule_id": "SRC07.L0063",
       "source": "references/promotion-policy.md",
       "source_line": 63,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 525
+      "runtime_line": 526
     },
     {
       "rule_id": "SRC07.L0064",
       "source": "references/promotion-policy.md",
       "source_line": 64,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 526
+      "runtime_line": 527
     },
     {
       "rule_id": "SRC07.L0065",
       "source": "references/promotion-policy.md",
       "source_line": 65,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 527
+      "runtime_line": 528
     },
     {
       "rule_id": "SRC07.L0066",
       "source": "references/promotion-policy.md",
       "source_line": 66,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 528
+      "runtime_line": 529
     },
     {
       "rule_id": "SRC07.L0067",
       "source": "references/promotion-policy.md",
       "source_line": 67,
       "runtime_section": "Runtime source 7: references/promotion-policy.md",
-      "runtime_line": 529
+      "runtime_line": 530
     },
     {
       "rule_id": "SRC08.L0001",
       "source": "references/highlight-selection.md",
       "source_line": 1,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 533
+      "runtime_line": 534
     },
     {
       "rule_id": "SRC08.L0003",
       "source": "references/highlight-selection.md",
       "source_line": 3,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 535
+      "runtime_line": 536
     },
     {
       "rule_id": "SRC08.L0005",
       "source": "references/highlight-selection.md",
       "source_line": 5,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 537
+      "runtime_line": 538
     },
     {
       "rule_id": "SRC08.L0007",
       "source": "references/highlight-selection.md",
       "source_line": 7,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 539
+      "runtime_line": 540
     },
     {
       "rule_id": "SRC08.L0009",
       "source": "references/highlight-selection.md",
       "source_line": 9,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 541
+      "runtime_line": 542
     },
     {
       "rule_id": "SRC08.L0011",
       "source": "references/highlight-selection.md",
       "source_line": 11,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 543
+      "runtime_line": 544
     },
     {
       "rule_id": "SRC08.L0013",
       "source": "references/highlight-selection.md",
       "source_line": 13,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 545
+      "runtime_line": 546
     },
     {
       "rule_id": "SRC08.L0014",
       "source": "references/highlight-selection.md",
       "source_line": 14,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 546
+      "runtime_line": 547
     },
     {
       "rule_id": "SRC08.L0015",
       "source": "references/highlight-selection.md",
       "source_line": 15,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 547
+      "runtime_line": 548
     },
     {
       "rule_id": "SRC08.L0016",
       "source": "references/highlight-selection.md",
       "source_line": 16,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 548
+      "runtime_line": 549
     },
     {
       "rule_id": "SRC08.L0018",
       "source": "references/highlight-selection.md",
       "source_line": 18,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 550
+      "runtime_line": 551
     },
     {
       "rule_id": "SRC08.L0020",
       "source": "references/highlight-selection.md",
       "source_line": 20,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 552
+      "runtime_line": 553
     },
     {
       "rule_id": "SRC08.L0022",
       "source": "references/highlight-selection.md",
       "source_line": 22,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 554
+      "runtime_line": 555
     },
     {
       "rule_id": "SRC08.L0024",
       "source": "references/highlight-selection.md",
       "source_line": 24,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 556
+      "runtime_line": 557
     },
     {
       "rule_id": "SRC08.L0026",
       "source": "references/highlight-selection.md",
       "source_line": 26,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 558
+      "runtime_line": 559
     },
     {
       "rule_id": "SRC08.L0028",
       "source": "references/highlight-selection.md",
       "source_line": 28,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 560
+      "runtime_line": 561
     },
     {
       "rule_id": "SRC08.L0030",
       "source": "references/highlight-selection.md",
       "source_line": 30,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 562
+      "runtime_line": 563
     },
     {
       "rule_id": "SRC08.L0033",
       "source": "references/highlight-selection.md",
       "source_line": 33,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 565
+      "runtime_line": 566
     },
     {
       "rule_id": "SRC08.L0035",
       "source": "references/highlight-selection.md",
       "source_line": 35,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 567
+      "runtime_line": 568
     },
     {
       "rule_id": "SRC08.L0037",
       "source": "references/highlight-selection.md",
       "source_line": 37,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 569
+      "runtime_line": 570
     },
     {
       "rule_id": "SRC08.L0039",
       "source": "references/highlight-selection.md",
       "source_line": 39,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 571
+      "runtime_line": 572
     },
     {
       "rule_id": "SRC08.L0041",
       "source": "references/highlight-selection.md",
       "source_line": 41,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 573
+      "runtime_line": 574
     },
     {
       "rule_id": "SRC08.L0043",
       "source": "references/highlight-selection.md",
       "source_line": 43,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 575
+      "runtime_line": 576
     },
     {
       "rule_id": "SRC08.L0044",
       "source": "references/highlight-selection.md",
       "source_line": 44,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 576
+      "runtime_line": 577
     },
     {
       "rule_id": "SRC08.L0046",
       "source": "references/highlight-selection.md",
       "source_line": 46,
       "runtime_section": "Runtime source 8: references/highlight-selection.md",
-      "runtime_line": 578
+      "runtime_line": 579
     },
     {
       "rule_id": "SRC09.L0001",
       "source": "references/product-knowledge-registry.md",
       "source_line": 1,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 582
+      "runtime_line": 583
     },
     {
       "rule_id": "SRC09.L0003",
       "source": "references/product-knowledge-registry.md",
       "source_line": 3,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 584
+      "runtime_line": 585
     },
     {
       "rule_id": "SRC09.L0005",
       "source": "references/product-knowledge-registry.md",
       "source_line": 5,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 586
+      "runtime_line": 587
     },
     {
       "rule_id": "SRC09.L0007",
       "source": "references/product-knowledge-registry.md",
       "source_line": 7,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 588
+      "runtime_line": 589
     },
     {
       "rule_id": "SRC09.L0008",
       "source": "references/product-knowledge-registry.md",
       "source_line": 8,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 589
+      "runtime_line": 590
     },
     {
       "rule_id": "SRC09.L0009",
       "source": "references/product-knowledge-registry.md",
       "source_line": 9,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 590
+      "runtime_line": 591
     },
     {
       "rule_id": "SRC09.L0010",
       "source": "references/product-knowledge-registry.md",
       "source_line": 10,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 591
+      "runtime_line": 592
     },
     {
       "rule_id": "SRC09.L0011",
       "source": "references/product-knowledge-registry.md",
       "source_line": 11,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 592
+      "runtime_line": 593
     },
     {
       "rule_id": "SRC09.L0012",
       "source": "references/product-knowledge-registry.md",
       "source_line": 12,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 593
+      "runtime_line": 594
     },
     {
       "rule_id": "SRC09.L0013",
       "source": "references/product-knowledge-registry.md",
       "source_line": 13,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 594
+      "runtime_line": 595
     },
     {
       "rule_id": "SRC09.L0015",
       "source": "references/product-knowledge-registry.md",
       "source_line": 15,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 596
+      "runtime_line": 597
     },
     {
       "rule_id": "SRC09.L0017",
       "source": "references/product-knowledge-registry.md",
       "source_line": 17,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 598
+      "runtime_line": 599
     },
     {
       "rule_id": "SRC09.L0018",
       "source": "references/product-knowledge-registry.md",
       "source_line": 18,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 599
+      "runtime_line": 600
     },
     {
       "rule_id": "SRC09.L0019",
       "source": "references/product-knowledge-registry.md",
       "source_line": 19,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 600
+      "runtime_line": 601
     },
     {
       "rule_id": "SRC09.L0020",
       "source": "references/product-knowledge-registry.md",
       "source_line": 20,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 601
+      "runtime_line": 602
     },
     {
       "rule_id": "SRC09.L0021",
       "source": "references/product-knowledge-registry.md",
       "source_line": 21,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 602
+      "runtime_line": 603
     },
     {
       "rule_id": "SRC09.L0023",
       "source": "references/product-knowledge-registry.md",
       "source_line": 23,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 604
+      "runtime_line": 605
     },
     {
       "rule_id": "SRC09.L0025",
       "source": "references/product-knowledge-registry.md",
       "source_line": 25,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 606
+      "runtime_line": 607
     },
     {
       "rule_id": "SRC09.L0027",
       "source": "references/product-knowledge-registry.md",
       "source_line": 27,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 608
+      "runtime_line": 609
     },
     {
       "rule_id": "SRC09.L0029",
       "source": "references/product-knowledge-registry.md",
       "source_line": 29,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 610
+      "runtime_line": 611
     },
     {
       "rule_id": "SRC09.L0031",
       "source": "references/product-knowledge-registry.md",
       "source_line": 31,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 612
+      "runtime_line": 613
     },
     {
       "rule_id": "SRC09.L0033",
       "source": "references/product-knowledge-registry.md",
       "source_line": 33,
       "runtime_section": "Runtime source 9: references/product-knowledge-registry.md",
-      "runtime_line": 614
+      "runtime_line": 615
     },
     {
       "rule_id": "SRC10.L0001",
       "source": "references/final-check.md",
       "source_line": 1,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 618
+      "runtime_line": 619
     },
     {
       "rule_id": "SRC10.L0003",
       "source": "references/final-check.md",
       "source_line": 3,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 620
+      "runtime_line": 621
     },
     {
       "rule_id": "SRC10.L0005",
       "source": "references/final-check.md",
       "source_line": 5,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 622
+      "runtime_line": 623
     },
     {
       "rule_id": "SRC10.L0007",
       "source": "references/final-check.md",
       "source_line": 7,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 624
+      "runtime_line": 625
     },
     {
       "rule_id": "SRC10.L0009",
       "source": "references/final-check.md",
       "source_line": 9,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 626
+      "runtime_line": 627
     },
     {
       "rule_id": "SRC10.L0011",
       "source": "references/final-check.md",
       "source_line": 11,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 628
+      "runtime_line": 629
     },
     {
       "rule_id": "SRC10.L0013",
       "source": "references/final-check.md",
       "source_line": 13,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 630
+      "runtime_line": 631
     },
     {
       "rule_id": "SRC10.L0015",
       "source": "references/final-check.md",
       "source_line": 15,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 632
+      "runtime_line": 633
     },
     {
       "rule_id": "SRC10.L0017",
       "source": "references/final-check.md",
       "source_line": 17,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 634
+      "runtime_line": 635
     },
     {
       "rule_id": "SRC10.L0019",
       "source": "references/final-check.md",
       "source_line": 19,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 636
+      "runtime_line": 637
     },
     {
       "rule_id": "SRC10.L0021",
       "source": "references/final-check.md",
       "source_line": 21,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 638
+      "runtime_line": 639
     },
     {
       "rule_id": "SRC10.L0023",
       "source": "references/final-check.md",
       "source_line": 23,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 640
+      "runtime_line": 641
     },
     {
       "rule_id": "SRC10.L0025",
       "source": "references/final-check.md",
       "source_line": 25,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 642
+      "runtime_line": 643
     },
     {
       "rule_id": "SRC10.L0027",
       "source": "references/final-check.md",
       "source_line": 27,
-      "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 644
-    },
-    {
-      "rule_id": "SRC10.L0028",
-      "source": "references/final-check.md",
-      "source_line": 28,
       "runtime_section": "Runtime source 10: references/final-check.md",
       "runtime_line": 645
     },
@@ -2845,47 +2845,47 @@ Skill 版本：**0.4.74**。
       "source": "references/final-check.md",
       "source_line": 29,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 646
+      "runtime_line": 647
     },
     {
       "rule_id": "SRC10.L0030",
       "source": "references/final-check.md",
       "source_line": 30,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 647
+      "runtime_line": 648
     },
     {
       "rule_id": "SRC10.L0031",
       "source": "references/final-check.md",
       "source_line": 31,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 648
+      "runtime_line": 649
     },
     {
       "rule_id": "SRC10.L0032",
       "source": "references/final-check.md",
       "source_line": 32,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 649
+      "runtime_line": 650
+    },
+    {
+      "rule_id": "SRC10.L0033",
+      "source": "references/final-check.md",
+      "source_line": 33,
+      "runtime_section": "Runtime source 10: references/final-check.md",
+      "runtime_line": 651
     },
     {
       "rule_id": "SRC10.L0034",
       "source": "references/final-check.md",
       "source_line": 34,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 651
+      "runtime_line": 652
     },
     {
       "rule_id": "SRC10.L0036",
       "source": "references/final-check.md",
       "source_line": 36,
-      "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 653
-    },
-    {
-      "rule_id": "SRC10.L0037",
-      "source": "references/final-check.md",
-      "source_line": 37,
       "runtime_section": "Runtime source 10: references/final-check.md",
       "runtime_line": 654
     },
@@ -2894,96 +2894,96 @@ Skill 版本：**0.4.74**。
       "source": "references/final-check.md",
       "source_line": 38,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 655
+      "runtime_line": 656
     },
     {
       "rule_id": "SRC10.L0039",
       "source": "references/final-check.md",
       "source_line": 39,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 656
+      "runtime_line": 657
     },
     {
       "rule_id": "SRC10.L0040",
       "source": "references/final-check.md",
       "source_line": 40,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 657
+      "runtime_line": 658
     },
     {
       "rule_id": "SRC10.L0041",
       "source": "references/final-check.md",
       "source_line": 41,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 658
+      "runtime_line": 659
     },
     {
       "rule_id": "SRC10.L0042",
       "source": "references/final-check.md",
       "source_line": 42,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 659
+      "runtime_line": 660
     },
     {
       "rule_id": "SRC10.L0043",
       "source": "references/final-check.md",
       "source_line": 43,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 660
+      "runtime_line": 661
     },
     {
       "rule_id": "SRC10.L0044",
       "source": "references/final-check.md",
       "source_line": 44,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 661
+      "runtime_line": 662
     },
     {
       "rule_id": "SRC10.L0045",
       "source": "references/final-check.md",
       "source_line": 45,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 662
+      "runtime_line": 663
     },
     {
       "rule_id": "SRC10.L0046",
       "source": "references/final-check.md",
       "source_line": 46,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 663
+      "runtime_line": 664
     },
     {
       "rule_id": "SRC10.L0047",
       "source": "references/final-check.md",
       "source_line": 47,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 664
+      "runtime_line": 665
+    },
+    {
+      "rule_id": "SRC10.L0048",
+      "source": "references/final-check.md",
+      "source_line": 48,
+      "runtime_section": "Runtime source 10: references/final-check.md",
+      "runtime_line": 666
     },
     {
       "rule_id": "SRC10.L0049",
       "source": "references/final-check.md",
       "source_line": 49,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 666
+      "runtime_line": 667
     },
     {
       "rule_id": "SRC10.L0051",
       "source": "references/final-check.md",
       "source_line": 51,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 668
+      "runtime_line": 669
     },
     {
       "rule_id": "SRC10.L0053",
       "source": "references/final-check.md",
       "source_line": 53,
-      "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 670
-    },
-    {
-      "rule_id": "SRC10.L0054",
-      "source": "references/final-check.md",
-      "source_line": 54,
       "runtime_section": "Runtime source 10: references/final-check.md",
       "runtime_line": 671
     },
@@ -2992,131 +2992,131 @@ Skill 版本：**0.4.74**。
       "source": "references/final-check.md",
       "source_line": 55,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 672
+      "runtime_line": 673
     },
     {
       "rule_id": "SRC10.L0056",
       "source": "references/final-check.md",
       "source_line": 56,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 673
+      "runtime_line": 674
     },
     {
       "rule_id": "SRC10.L0057",
       "source": "references/final-check.md",
       "source_line": 57,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 674
+      "runtime_line": 675
     },
     {
       "rule_id": "SRC10.L0058",
       "source": "references/final-check.md",
       "source_line": 58,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 675
+      "runtime_line": 676
     },
     {
       "rule_id": "SRC10.L0059",
       "source": "references/final-check.md",
       "source_line": 59,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 676
+      "runtime_line": 677
     },
     {
       "rule_id": "SRC10.L0060",
       "source": "references/final-check.md",
       "source_line": 60,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 677
+      "runtime_line": 678
     },
     {
       "rule_id": "SRC10.L0061",
       "source": "references/final-check.md",
       "source_line": 61,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 678
+      "runtime_line": 679
     },
     {
       "rule_id": "SRC10.L0062",
       "source": "references/final-check.md",
       "source_line": 62,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 679
+      "runtime_line": 680
     },
     {
       "rule_id": "SRC10.L0063",
       "source": "references/final-check.md",
       "source_line": 63,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 680
+      "runtime_line": 681
     },
     {
       "rule_id": "SRC10.L0064",
       "source": "references/final-check.md",
       "source_line": 64,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 681
+      "runtime_line": 682
     },
     {
       "rule_id": "SRC10.L0065",
       "source": "references/final-check.md",
       "source_line": 65,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 682
+      "runtime_line": 683
     },
     {
       "rule_id": "SRC10.L0066",
       "source": "references/final-check.md",
       "source_line": 66,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 683
+      "runtime_line": 684
     },
     {
       "rule_id": "SRC10.L0067",
       "source": "references/final-check.md",
       "source_line": 67,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 684
+      "runtime_line": 685
     },
     {
       "rule_id": "SRC10.L0068",
       "source": "references/final-check.md",
       "source_line": 68,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 685
+      "runtime_line": 686
     },
     {
       "rule_id": "SRC10.L0069",
       "source": "references/final-check.md",
       "source_line": 69,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 686
+      "runtime_line": 687
     },
     {
       "rule_id": "SRC10.L0070",
       "source": "references/final-check.md",
       "source_line": 70,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 687
+      "runtime_line": 688
+    },
+    {
+      "rule_id": "SRC10.L0071",
+      "source": "references/final-check.md",
+      "source_line": 71,
+      "runtime_section": "Runtime source 10: references/final-check.md",
+      "runtime_line": 689
     },
     {
       "rule_id": "SRC10.L0072",
       "source": "references/final-check.md",
       "source_line": 72,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 689
+      "runtime_line": 690
     },
     {
       "rule_id": "SRC10.L0074",
       "source": "references/final-check.md",
       "source_line": 74,
-      "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 691
-    },
-    {
-      "rule_id": "SRC10.L0075",
-      "source": "references/final-check.md",
-      "source_line": 75,
       "runtime_section": "Runtime source 10: references/final-check.md",
       "runtime_line": 692
     },
@@ -3125,77 +3125,91 @@ Skill 版本：**0.4.74**。
       "source": "references/final-check.md",
       "source_line": 76,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 693
+      "runtime_line": 694
     },
     {
       "rule_id": "SRC10.L0077",
       "source": "references/final-check.md",
       "source_line": 77,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 694
+      "runtime_line": 695
     },
     {
       "rule_id": "SRC10.L0078",
       "source": "references/final-check.md",
       "source_line": 78,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 695
+      "runtime_line": 696
     },
     {
       "rule_id": "SRC10.L0079",
       "source": "references/final-check.md",
       "source_line": 79,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 696
+      "runtime_line": 697
     },
     {
       "rule_id": "SRC10.L0080",
       "source": "references/final-check.md",
       "source_line": 80,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 697
+      "runtime_line": 698
     },
     {
       "rule_id": "SRC10.L0081",
       "source": "references/final-check.md",
       "source_line": 81,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 698
+      "runtime_line": 699
     },
     {
       "rule_id": "SRC10.L0082",
       "source": "references/final-check.md",
       "source_line": 82,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 699
+      "runtime_line": 700
     },
     {
       "rule_id": "SRC10.L0083",
       "source": "references/final-check.md",
       "source_line": 83,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 700
+      "runtime_line": 701
     },
     {
       "rule_id": "SRC10.L0084",
       "source": "references/final-check.md",
       "source_line": 84,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 701
+      "runtime_line": 702
     },
     {
       "rule_id": "SRC10.L0085",
       "source": "references/final-check.md",
       "source_line": 85,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 702
+      "runtime_line": 703
     },
     {
       "rule_id": "SRC10.L0086",
       "source": "references/final-check.md",
       "source_line": 86,
       "runtime_section": "Runtime source 10: references/final-check.md",
-      "runtime_line": 703
+      "runtime_line": 704
+    },
+    {
+      "rule_id": "SRC10.L0087",
+      "source": "references/final-check.md",
+      "source_line": 87,
+      "runtime_section": "Runtime source 10: references/final-check.md",
+      "runtime_line": 705
+    },
+    {
+      "rule_id": "SRC10.L0088",
+      "source": "references/final-check.md",
+      "source_line": 88,
+      "runtime_section": "Runtime source 10: references/final-check.md",
+      "runtime_line": 706
     }
   ],
   "hash_algorithm": "sha256-lf-normalized-v1"
@@ -3203,7 +3217,7 @@ Skill 版本：**0.4.74**。
 
 ## Embedded source: references/runtime-current.md
 
-# C2 Universal Core 0.4.7 / Skill 0.4.74｜唯一运行规则正文
+# C2 Universal Core 0.4.7 / Skill 0.4.75｜唯一运行规则正文
 
 本文件为构建生成的日常运行正文。其下各权威源文件按原文收录；不要手工编辑本文件。
 源文件 → 规则行 ID → 本文件源章节及行号的完整映射见同目录 `runtime-manifest.json`。
@@ -3274,13 +3288,14 @@ AI 负责商品识别与切换、指代、归属、卖点与购买价值、重�
 
 ## 入口、版本与输入
 
-- 当前唯一业务内核为 Core `0.4.7`、Skill `0.4.74`。唯一触发词为 `srt文案`、`srt切片文案`、`str文案`、`C2完整精简版`；通用词 `切片文案` 不触发 C2。
+- 当前唯一业务内核为 Core `0.4.7`、Skill `0.4.75`。唯一触发词为 `srt文案`、`srt切片文案`、`str文案`、`C2完整精简版`；通用词 `切片文案` 不触发 C2。
 - 正式输入为 SRT 或逐条时长文本。只有 MP4 时请用户提供文本；同时提供 SRT/MP4 时按文本剪辑，不声称已核验未查看的画面或原声，不伪造字幕、序号或时间。
 - B 商品识别判定顺序为：先识别当前字幕 -> 查看必要前后文 -> 主商品/独立讲解商品/搭配辅助/仅提及/归属待定 -> 商品切换及关联关系。使用必要相邻原始字幕确认商品身份、代词指向和关联；当前句不能确定时先看必要前后文，上下文可确认则归属，上下文仍不能确认则归属待定，禁止猜测。
 - 上下文核对后仍按现有类别归类为主商品、独立讲解商品、搭配辅助或归属待定；仅提及单独标注，不据此猜测身份。
 - 商品编号不能单独作为商品身份；不同商品事实不得互相转移。搭配辅助不得仅因被提到就变成独立商品，多商品搭配不是混编错误；同款不同颜色/尺码不自动拆成不同商品，只有存在独立商品事实时才按现有规则处理。
 - 归属待定不得强行并入目标商品。
 - 商品身份归属与评价对象归属分开判定：每个讲解窗口分别确认正在讲解的主商品、搭配辅助单品，以及每句属性、体验或效果评价的是单品还是完整穿搭。不能因目标商品在窗口中被提到，或窗口包含穿法效果，就把窗口归给目标商品；“X 配一个马甲/毛衣/外套”等表达中，被“配”上的单品先判为搭配辅助，除非原话及上下文显示讲解已切换到该单品。保暖、美观等由多件单品共同形成的效果归给完整穿搭，不转记为其中某件单品的商品效果。目标商品只是搭配辅助时，该窗口不并入目标商品窗口；目标商品是当前讲解主商品且穿搭展示与讲解连续时，可保留相关片段，但仍把组合效果标为穿搭效果。窗口归属与评价对象不一致时分别保留，不得用商品词出现或单句效果反推商品身份；必要上下文仍不能确认时标为归属待定。
+- 对准备入片的每句商品属性、穿着体验、效果、销量或受欢迎度陈述，都要确认它实际评价的对象和范围是目标款、其他单品、整套穿搭、主播/店铺历史销量、品类/季节需求，还是尚待确认。依据本句点名、连续问答、明确指代、同一件商品未中断的展示讲解或实际核实且足以识别商品的画面；不能用后面才出现的商品名称或仅有搭配关系倒推前句的对象。换款、换穿、拿起或脱下另一件衣服、转述买家反馈后，重新确认后续陈述的对象和范围。若原话明确指向同一目标 SKU，可保留有时间限定的历史销量事实，但不得外推为当前销量；主播/店铺的未指明款历史销量及品类/季节需求不得挪作该 SKU 的销量、热度或需求。必要上下文仍不足时，将该完整字幕句或必要语义单元标为归属待定，不并入目标商品事实或卖点，其余归属明确的内容照常使用。本判断融入现有语义分析，不新增逐句台账或运行阶段。
 - 若存在两件及以上可独立讲解的商品且用户未指定目标，先只呈现商品身份、原始讲解窗口、核心点、商品关系和待确认归属，并等待用户选择商品。确认前不得生成开头候选、筛选商品专属开头、展示开头候选或编排成片。确认后才为所选商品生成开头候选。
 - 目标商品已明确或只有一件可独立讲解的商品时，不增加商品选择关口；继续完整读取目标商品全部有效窗口。
 - 已指定商品不重复询问；仅在存在多件独立讲解商品且用户未指定目标时使用现有选择关口，搭配辅助不触发额外选择。
@@ -3825,6 +3840,8 @@ B 商品识别可以读取完整原始 SRT 和必要前后文，供 AI 识别主
 ## 最终切片独立理解检查
 
 每条实际成片都在本文件既有的一次最终终检中，以第一次观看的陌生观众视角核验 A 准入。只依据该条最终成片实际保留的字幕/语音和实际存在且足以识别商品的画面；原始 SRT 可用于商品身份识别，但完整原始 SRT 只可辅助 B 商品身份识别，不能替代观众上下文。被剪掉的直播前文、编号、链接序号、内部称呼或现场信息不得当作观众已知。
+
+对每条成片按实际播放顺序复核每句商品属性、穿着体验、效果、销量和受欢迎度陈述。先确认原素材中的评价对象与范围，再判断成片观众会把评价归给哪件商品。重排、删去前置原话或拼接后，若商品范围、款式、时间、统计口径或适用条件发生变化，判该处 FAIL。原话明确指向同一目标 SKU 的历史销量可作为带时间限定的历史事实保留，不得改成当前销量；主播/店铺未指明款式的历史销量和品类/季节需求不得转给目标 SKU。确认标题、话题和板块说明也符合该范围。优先恢复必要原话、调整板块顺序或使用已经核实的对应画面；仍无法保持归属准确时，不把该完整字幕句或必要语义单元作为目标商品主张入片，并保留其他归属明确的内容。整项检查并入本次终检，不增加流程或用户交互。
 
 若成片里的商品编号/代词没有被保留字幕、语音或清晰画面解释，排除依赖该指代的完整语义单元；#905–906「行，打底灰色怎么配？」+「打底灰色可以配11号套装的黑色。」在未解释“11号套装”的最终切片语境中整体排除，不只留问句、不猜商品、不改写原话。最终成片实际保留了足够解释时，按成片自身上下文重新判断。把此检查接入现有终检，不增加运行阶段或用户交互。
 

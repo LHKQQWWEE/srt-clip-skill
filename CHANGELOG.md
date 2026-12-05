@@ -1,3 +1,9 @@
+## Skill / Plugin 0.4.75 / Core 0.4.7
+
+- Strengthened product attribution for garment details, wear experiences, outfit effects, and category or seasonal demand. Final cuts now recheck each claim's owner and scope in playback order.
+- Added source-backed Normandie regressions for the unidentified button detail, category demand after reordering, outfit and outer-layer attribution, and clearly named product claims.
+- Corrected unsupported attribution in the earlier fixture, rebuilt generated files, and synchronized the current private plugin and repository source.
+
 ## Skill / Plugin 0.4.74 / Core 0.4.7
 
 - Corrected the real-material replay for A #309–313: the continuation is pending until its unclear transcript/audio is verified; cue start time alone does not prove the Q2 payoff.

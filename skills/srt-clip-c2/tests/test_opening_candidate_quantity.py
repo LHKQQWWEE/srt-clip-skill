@@ -238,7 +238,9 @@ class OpeningCandidateQuantityTests(unittest.TestCase):
         self.assertIn("用户实际选择几个开头，分别生成几条独立完整成片", POLICY)
 
     def test_display_checkpoint_stops_before_full_cut_compilation(self):
+        self.assertIn("模式一", CONTRACT)
         self.assertIn("等待用户明确选择1–3个开头", CONTRACT)
+        self.assertIn("用户已指定开头时", CONTRACT)
         self.assertIn("用户选择前不得自动选中", CONTRACT)
         self.assertIn("正式成片", POLICY)
         self.assertIn("只推荐一个最佳开头", FINAL_CHECK)

@@ -1,6 +1,6 @@
 {
   "verification_mode": "script",
-  "source_sha256": "37d19973ae00a6ec49c650ebfb81e5d211a1daed67506ad68c51971e28657bbc",
+  "source_sha256": "ba0f84cfdf4f4325f6dd312f6b4fd5fddbe79156b383fcd5198d1b751756d834",
   "selected_ids": [
     "1",
     "2",
@@ -9,7 +9,17 @@
     "5"
   ],
   "content_blocks": [
-    {"id": "all-content", "name": "完整商品信息", "cue_ids": ["1", "2", "3", "4", "5"]}
+    {
+      "id": "all-content",
+      "name": "完整商品信息",
+      "cue_ids": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    }
   ],
   "selling_points": [
     {

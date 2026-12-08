@@ -1,3 +1,8 @@
+## Skill / Plugin 0.4.78 / Core 0.4.7
+
+- Added automatic opening-mode routing: unspecified openings retain candidate screening, the three questions, AI recommendation, and user choice; explicitly specified openings are located and locked without opening-quality review or a second choice.
+- Both modes share the existing full-cut compiler, product attribution, compliance, timing, final check, and five-part output; Core and unrelated business rules are unchanged.
+
 ## Skill / Plugin 0.4.77 / Core 0.4.7
 
 - Added `貂` as a global direct literal ban. Any occurrence is blocked, including `仿貂`; the word itself is not exempted by synthetic-material context.

@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.77"
+EXPECTED_SKILL = "0.4.78"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -36,7 +36,8 @@ ACTIVE_SURFACES = (
     "tests/test_absolute_term_policy.py", "tests/test_dynamic_blocks_and_duration.py",
     "tests/test_selection_structure.py", "tests/test_opening_momentum_policy.py",
     "tests/opening-momentum-regression-cases.md", "tests/real-opening-hook-regression.md", "tests/test_opening_candidate_quantity.py",
-    "tests/test_dynamic_hook_policy.py", "C2-Universal-Portable.md",
+    "tests/test_dynamic_hook_policy.py", "tests/test_user_specified_opening_mode.py",
+    "tests/user-specified-opening-mode-regression-cases.md", "C2-Universal-Portable.md",
 )
 PLUGIN_SURFACES = ("README.md", "START-HERE.md", "CHANGELOG.md", "plugin.json", ".codex-plugin/plugin.json")
 
@@ -465,7 +466,8 @@ def assert_semantic_surfaces() -> None:
         (editorial, "不设固定公式、权重、评分、数量配额或最低候选数", "editorial-policy.md"),
         (selection, "不是必须找到或选择两个合格开头的配额", "clip-selection-policy.md"),
         (selection, "用户实际选择几个开头，分别生成几条独立完整成片", "clip-selection-policy.md"),
-        (selection, "用户自主选择是唯一新增交互关口", "clip-selection-policy.md"),
+        (selection, "用户自主选择是未指定开头模式的交互关口", "clip-selection-policy.md"),
+        (selection, "定位成功后不再等待确认", "clip-selection-policy.md"),
         (selection, "默认两条视频是产出目标", "clip-selection-policy.md"),
         (selection, "每条成片先完整覆盖信息池内全部有效卖点", "clip-selection-policy.md"),
         (selection, "整条视频连贯性优先，整块动态排列板块之间的顺序", "clip-selection-policy.md"),

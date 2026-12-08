@@ -19,10 +19,10 @@ class ReleaseGateSemanticTests(unittest.TestCase):
         self.assertEqual(release_gate.EXPECTED_SKILL, (ROOT / "VERSION").read_text(encoding="utf-8").strip())
 
     def test_historical_changelog_version_does_not_block_current_release(self):
-        changelog = "## Skill / Plugin 0.4.77\nCurrent release.\n\n## Skill / Plugin 0.4.76\nPrevious release.\n\n## Skill / Plugin 0.4.74\nOlder release.\n\n## Skill / Plugin 0.4.70\nHistorical release.\n"
+        changelog = "## Skill / Plugin 0.4.78\nCurrent release.\n\n## Skill / Plugin 0.4.77\nPrevious release.\n\n## Skill / Plugin 0.4.74\nOlder release.\n\n## Skill / Plugin 0.4.70\nHistorical release.\n"
         current = release_gate.current_changelog_entry(changelog)
-        self.assertIn("0.4.77", current)
-        self.assertNotIn("0.4.76", current)
+        self.assertIn("0.4.78", current)
+        self.assertNotIn("0.4.77", current)
         self.assertNotIn("0.4.74", current)
         self.assertNotIn("0.4.70", current)
         self.assertEqual(release_gate.semantic_conflicts(current), [])

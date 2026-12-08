@@ -81,7 +81,7 @@ class DynamicHookPolicyTests(unittest.TestCase):
         skill_version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
         manifest = json.loads(read("references/runtime-manifest.json"))
         summary = json.loads(read("references/execution-summary.json"))
-        self.assertEqual((core_version, skill_version, plugin["version"]), ("0.4.7", "0.4.76", "0.4.76"))
+        self.assertEqual((core_version, skill_version, plugin["version"]), ("0.4.7", "0.4.77", "0.4.77"))
         self.assertEqual(manifest["core_version"], core_version)
         self.assertEqual(manifest["skill_version"], skill_version)
         self.assertEqual(summary["core_version"], core_version)

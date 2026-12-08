@@ -1,3 +1,8 @@
+## Skill / Plugin 0.4.77 / Core 0.4.7
+
+- Added `貂` as a global direct literal ban. Any occurrence is blocked, including `仿貂`; the word itself is not exempted by synthetic-material context.
+- Updated focused prohibited-term regressions and synchronized generated runtime artifacts and mirrors.
+
 ## Skill / Plugin 0.4.76 / Core 0.4.7
 
 - Added default-unverified handling for explicit animal-fur material claims, with context checks for natural descriptors and a clear exemption from false positives for explicitly faux or synthetic materials.

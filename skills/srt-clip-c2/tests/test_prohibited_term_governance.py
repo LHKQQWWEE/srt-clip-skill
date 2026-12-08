@@ -25,7 +25,7 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         contextual = {entry.term for entry in entries if entry.match_class == "contextual"}
         self.assertEqual(
             direct,
-            {"羊毛", "皮草", "羊绒", "特殊动物绒", "全金纺半高领", "不起球", "兔毛", "羊皮"},
+            {"羊毛", "皮草", "羊绒", "特殊动物绒", "全金纺半高领", "不起球", "兔毛", "羊皮", "貂"},
         )
         self.assertEqual(
             contextual,
@@ -61,6 +61,26 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         self.assertEqual(report["excluded_full_cue_ids"], ["41", "43", "45", "46"])
         self.assertEqual([hit["cue_id"] for hit in report["direct_hits"]], ["41", "43", "45", "46"])
 
+    def test_mink_is_a_global_direct_term_including_faux_mink_wording(self):
+        entries = {entry.term: entry for entry in registry()}
+        self.assertEqual(entries["貂"].match_class, "direct")
+        self.assertIn("完整字幕句", entries["貂"].scope)
+        self.assertIn("标题", entries["貂"].scope)
+        self.assertIn("话题", entries["貂"].scope)
+        self.assertIn("最终成片复扫", entries["貂"].scope)
+
+        cues = [
+            guard.Cue("47", "这件是仿貂合成材质"),
+            guard.Cue("48", "这件标注了合成材质"),
+            guard.Cue("49", "貂绒和其他纤维混纺"),
+        ]
+        report = guard.build_report(cues, registry())
+        self.assertEqual(report["excluded_full_cue_ids"], ["47", "49"])
+        self.assertEqual(
+            [(hit["cue_id"], hit["matched_terms"]) for hit in report["direct_hits"]],
+            [("47", ["貂"]), ("49", ["貂"])],
+        )
+
     def test_down_keyword_is_title_and_topic_only_not_a_subtitle_ban(self):
         entries = {entry.term: entry for entry in registry()}
         self.assertNotIn("羽绒", entries)
@@ -78,8 +98,9 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         self.assertIn("“天然纹理”“天然原色”“长毛”“整皮”“皮料”等描述不单独拦截", rules)
         self.assertIn("须结合当前商品归属和完整原句上下文", rules)
         self.assertIn("普通服装或其他非动物面料的相似描述正常保留", rules)
-        self.assertIn("明确标注“仿貂/合成材质”时，按非动物材质处理", rules)
-        self.assertIn("不按真实动物皮毛材质宣称拦截", rules)
+        self.assertIn("明确标注“仿貂/合成材质”时，仍按非动物材质识别", rules)
+        self.assertIn("不将其误认成真实动物皮毛宣称", rules)
+        self.assertIn("原句含“貂”时仍按词库字面命中，不作语境豁免", rules)
         for term in ("兔皮", "貂皮", "紫貂", "仿貂", "天然纹理", "天然原色", "长毛", "整皮", "皮料"):
             self.assertNotIn(term, entries, f"{term} must not become an unqualified direct dictionary hit")
 

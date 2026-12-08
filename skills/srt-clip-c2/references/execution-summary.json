@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "skill_version": "0.4.78",
+  "skill_version": "0.4.79",
   "core_version": "0.4.7",
   "hash_algorithm": "sha256-lf-normalized-v1",
-  "manifest_sha256": "117ffb989f6c3371abfaca227925ac8fedd048bfe16d1a62a59a9d6c058bc5a8",
+  "manifest_sha256": "b7166f2d897f20233eb7629ee3a32658ed081b6114cb7759dd24c6dfe8f65002",
   "rule_hashes": {
-    "VERSION": "c4c4f3f35bc5b64f00b2307ee5a52d6d563539ac8a8e671f9e44926a290cbf88",
-    "SKILL.md": "9b5469efb6194cc5f4bbab0e8f315e61c7e5524a946c810901c517375e628a39",
+    "VERSION": "e783b663fb414b1103eaa64560172f6c99e53cce4ae53291d342647492c790bf",
+    "SKILL.md": "f81ffb1bdc59c22f25487b10a94fdea2eacf20b75259dc8d7325af87ba2bce7d",
     "references/ai-first-constitution.md": "768fc74659537df44558d5283d65ea80f0ad18487400215a37b01ef462b5dea8",
-    "references/runtime-contract.md": "a1e473d4d00a703d6040c178418922fb7aefa16091d0d6aab5dcb6375bb6be5e",
+    "references/runtime-contract.md": "d6bb0e19f2b012c7e25a29c2d9ad663a671e2b5147096df9105dd704ce96a265",
     "references/content-admission-policy.md": "7ff14f024e9316d209ec29ebbd23609b6e8d8c0db6147c044d3ec34f0c3f18c6",
     "references/clip-selection-policy.md": "3ad904a57bdd1a6480ed2ec933908bb988c072c8273553fe9bd106a88e0760e9",
     "references/global-rules.md": "c1269a551058c5228a3f755303df92ade0d716e0a25f50870895f27467ef398a",
@@ -17,16 +17,16 @@
     "references/highlight-selection.md": "4f96741861c80c46eff3336f3a45f7816068727fbb008d191e49c156d0e43d87",
     "references/product-knowledge-registry.md": "349cbac72d4cf8b3e87fb7b317acf20c2df0fb750fedeb9c0357c8513cc16bdf",
     "references/final-check.md": "479ed80d10d76da6f62562f9a5f3f1bb0e5cc4cca46b1e5741874903d3fa2819",
-    "references/runtime-current.md": "5a2e11d35fdf7a6c178cdfa3ac44f4f418b6f1ec7e315c8f81adae0555ad1709",
+    "references/runtime-current.md": "9deb2f5d888be216b1cdee1489eb01e13e4f4efc936dce76e705c37d17b77665",
     "references/commerce-advisory.md": "7b338c188abc976ffc6bf64f2ae03e00b87fced33975d1945e117a955ac80e55",
     "references/long-context-mode.md": "9dc790489eb4de9350946029e06d9ea1e33c1a6ea3b4dcac048013390b251d2a",
     "product-knowledge-packs/scarves.md": "138d3579b7a1f58b266e50373c42b782893b77fb55f85cf9e823e99e82714686",
     "product-knowledge-packs/shoes.md": "13a1711a10721fade8e61a6e8d01fd39375840f6fa398ce6431e2fecd215a272",
     "product-knowledge-packs/womens-fashion.md": "5ca22e0649f5e42c7ce69deab4f29098fcd023c988aed1fdfb5dd891dea7359f",
-    "agents/openai.yaml": "d4a254ba4fe18b5c1c1213fed758897af5fd2651345f5c6bc4c5209acc9189e7",
-    "../../plugin.json": "d8124e32e0c6f317c02029b5233b980558990f547a098b27d0d9db7b2d3abc86",
-    "../../.codex-plugin/plugin.json": "0a7b7b58598846c8d7f3f185361cb78c32146f01cb6e2a47b396bf02f675ed47"
+    "agents/openai.yaml": "48b96bebc23524de7cf7aca79234e0d3fe6a3d6a6761c009f5212d2e4c72b068",
+    "../../plugin.json": "9c3e333f54955a81517bfc6b6b50ea9eea073dee0a504484d68452750c6a68fc",
+    "../../.codex-plugin/plugin.json": "14f385063eafeca7929064a91fb664ca847bf04340209697c9f059bab618fb13"
   },
-  "summary": "C2 Universal Core 0.4.7 / Skill 0.4.78. 开头按用户明确指令自动分流，不展示模式菜单。未指定开头：完整解析并识别目标商品、建立信息池后，沿用候选精准筛选、最小充分钩子、前2秒与前5秒判断、上下文独立性、目标商品观看兴趣、同类竞争、三问、候选展示、AI单一推荐和用户自主选择；选择前不成片。已指定开头：以序号、连续区间、多序号或原话定位，容忍不影响定位的标点、空格和合理转写差异；可靠定位后完整锁定原始字幕及用户顺序，不搜索或筛选候选、不做钩子判断、三问、评分、竞争、推荐、展示或二次确认，直接调用共用成片编排。定位不可靠时说明原因并停止，不虚构序号、不回退或替换。指定开头始终完整位于最前，不因连接词、上下文依赖、重复、铺垫长度、钩子或情绪强弱而删改；商品归属与全片既有合规仍有效。一个指定开头默认一条；多条或同开头多片遵循既有数量机制，不新增裂变模块。\n\n两种模式仅改变开头确定方式，共用商品识别、完整有效卖点覆盖、主体动态编排、情绪驱动、持续观看动力、购买价值递进、促单结尾、重复竞争、最小充分表达、1.5倍速、90秒目标与100秒逐条复核参考、合规、一次终检、原话/序号/时长映射及固定五部分交付。保持一个AI、一次语义分析和一次终检，不声明文本推演验证了真实平台留存或成交。",
-  "summary_sha256": "043aa1222bff6a91cd13cc5986a1e7f4f4a3cfe759d293e88dd461354d2d1a74"
+  "summary": "C2 Universal Core 0.4.7 / Skill 0.4.79. 开头按用户明确指令自动分流，不展示模式菜单。未指定开头：完整解析并识别目标商品、建立信息池后，沿用候选精准筛选、最小充分钩子、前2秒与前5秒判断、上下文独立性、目标商品观看兴趣、同类竞争、三问、候选展示、AI单一推荐和用户自主选择；选择前不成片。已指定开头：以序号、连续区间、多序号或原话定位，容忍不影响定位的标点、空格和合理转写差异；可靠定位后完整锁定原始字幕及用户顺序，不搜索或筛选候选、不做钩子判断、三问、评分、竞争、推荐、展示或二次确认，直接调用共用成片编排。定位不可靠时说明原因并停止，不虚构序号、不回退或替换。指定开头始终完整位于最前，不因连接词、上下文依赖、重复、铺垫长度、钩子或情绪强弱而删改；商品归属与全片既有合规仍有效。一个指定开头默认一条；多条或同开头多片遵循既有数量机制，不新增裂变模块。\n\n两种模式仅改变开头确定方式，共用商品识别、完整有效卖点覆盖、主体动态编排、情绪驱动、持续观看动力、购买价值递进、促单结尾、重复竞争、最小充分表达、1.5倍速、90秒目标与100秒逐条复核参考、合规、一次终检、原话/序号/时长映射及固定五部分交付。保持一个AI、一次语义分析和一次终检，不声明文本推演验证了真实平台留存或成交。",
+  "summary_sha256": "a7cc9a8190156880df9cbdc8a1cd40a3a3722b1464ab6bd84c7daa60a633a05a"
 }

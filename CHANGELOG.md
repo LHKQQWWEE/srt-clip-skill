@@ -1,3 +1,7 @@
+## Skill / Plugin 0.4.79 / Core 0.4.7
+
+- Corrected the OM-06 real-source regression record from 706 to 703 cues to match the verified source; no opening-mode behavior changed.
+
 ## Skill / Plugin 0.4.78 / Core 0.4.7
 
 - Added automatic opening-mode routing: unspecified openings retain candidate screening, the three questions, AI recommendation, and user choice; explicitly specified openings are located and locked without opening-quality review or a second choice.

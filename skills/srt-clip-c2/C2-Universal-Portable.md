@@ -1,4 +1,4 @@
-# SRT Clip C2 Universal · Core 0.4.7 · Plugin 0.4.78 Portable
+# SRT Clip C2 Universal · Core 0.4.7 · Plugin 0.4.79 Portable
 
 This portable file embeds the slim entry and one compiled runtime body. The commerce advisory guide, long-context rules, and product knowledge packs are included for portability and loaded only when their stated conditions apply. Developer-only update procedures, tests, and scripts are excluded; the runtime manifest and source-line map remain included for integrity and traceability.
 
@@ -6,7 +6,7 @@ This portable file embeds the slim entry and one compiled runtime body. The comm
 
 ## 执行摘要与版本校验协议（不定义高于规则源的新业务规则）
 
-【C2 Universal Core 0.4.7 / Skill 0.4.78】电商咨询按 SKILL.md 区分事实、推断、待核；重大工作流调整先给方案并等确认，时效问题查权威来源。SRT 按 SKILL.md、runtime-current.md 执行；全局准入依 content-admission-policy.md，陌生观众只看最终保留内容。多商品先确认目标。按用户明确指令自动分流，不显示模式菜单。未指定开头：完整信息池后依 editorial-policy.md 全量识别钩子、精准判断开头价值并执行唯一三问；看前2秒、首两句和前5秒，悬念不强制，主播情绪不等于观众兴趣。保留真实三问状态，只展示仍有选择价值的候选，有独立价值的未通过/待核项仍可展示；AI只推荐一个，有3/3时从中推荐，随后等待用户自主选择1–3个。推荐不等于选择，选择前不编排；默认两条仅为目标，不凑数、不降标，成片数等于选择数。已指定开头：按原始序号或字幕原话定位锁定，跳过候选搜索、三问、质量评价、推荐、候选展示及二次确认；原话完整置首并保留指定顺序，无法可靠定位即说明并停止。两模式只改变开头确定方式，共用成片编排。每条从对应完整开头开始，主体自然承接并独立覆盖有效卖点；整片连贯优先，动态递进观看动力和购买价值。写稿前完成重复表达竞争与首次容量优化；按原话、语境或已核实画面确认商品属性、体验和销量归属，区分目标款、搭配品、整套穿搭及品类/季节需求，重排后复核对象范围。主体依真实素材动态组织，适用原话自然承接末尾，不套固定结构或情绪曲线。促单依 promotion-policy.md 结合本片购买价值与未解顾虑选完整原话，保留改变购买结论的条件，守事实和广告边界；结尾自然、不堆叠、不造话术，不设固定类别或时长上限。全片统一按1.5倍速估算，90秒为目标，开头前2秒和前5秒沿用同一倍速评估吸引力，见 clip-selection-policy.md。第一、三部分逐方案配对源/预计时长；第五部分序号与正文顺序一致。保持AI-First、日常零Python、原插件ID/入口、固定五部分；促单分析放第三部分。
+【C2 Universal Core 0.4.7 / Skill 0.4.79】电商咨询按 SKILL.md 区分事实、推断、待核；重大工作流调整先给方案并等确认，时效问题查权威来源。SRT 按 SKILL.md、runtime-current.md 执行；全局准入依 content-admission-policy.md，陌生观众只看最终保留内容。多商品先确认目标。按用户明确指令自动分流，不显示模式菜单。未指定开头：完整信息池后依 editorial-policy.md 全量识别钩子、精准判断开头价值并执行唯一三问；看前2秒、首两句和前5秒，悬念不强制，主播情绪不等于观众兴趣。保留真实三问状态，只展示仍有选择价值的候选，有独立价值的未通过/待核项仍可展示；AI只推荐一个，有3/3时从中推荐，随后等待用户自主选择1–3个。推荐不等于选择，选择前不编排；默认两条仅为目标，不凑数、不降标，成片数等于选择数。已指定开头：按原始序号或字幕原话定位锁定，跳过候选搜索、三问、质量评价、推荐、候选展示及二次确认；原话完整置首并保留指定顺序，无法可靠定位即说明并停止。两模式只改变开头确定方式，共用成片编排。每条从对应完整开头开始，主体自然承接并独立覆盖有效卖点；整片连贯优先，动态递进观看动力和购买价值。写稿前完成重复表达竞争与首次容量优化；按原话、语境或已核实画面确认商品属性、体验和销量归属，区分目标款、搭配品、整套穿搭及品类/季节需求，重排后复核对象范围。主体依真实素材动态组织，适用原话自然承接末尾，不套固定结构或情绪曲线。促单依 promotion-policy.md 结合本片购买价值与未解顾虑选完整原话，保留改变购买结论的条件，守事实和广告边界；结尾自然、不堆叠、不造话术，不设固定类别或时长上限。全片统一按1.5倍速估算，90秒为目标，开头前2秒和前5秒沿用同一倍速评估吸引力，见 clip-selection-policy.md。第一、三部分逐方案配对源/预计时长；第五部分序号与正文顺序一致。保持AI-First、日常零Python、原插件ID/入口、固定五部分；促单分析放第三部分。
 
 ---
 
@@ -19,7 +19,7 @@ description: "Use when discussing Douyin e-commerce growth or selling advice (�
 
 # SRT Clip C2 Universal Core 0.4.7｜运行入口
 
-Skill 版本：**0.4.78**。
+Skill 版本：**0.4.79**。
 
 ## 电商咨询路由
 
@@ -67,15 +67,15 @@ Skill 版本：**0.4.78**。
 
 {
   "schema_version": 1,
-  "skill_version": "0.4.78",
+  "skill_version": "0.4.79",
   "core_version": "0.4.7",
   "hash_algorithm": "sha256-lf-normalized-v1",
-  "manifest_sha256": "117ffb989f6c3371abfaca227925ac8fedd048bfe16d1a62a59a9d6c058bc5a8",
+  "manifest_sha256": "b7166f2d897f20233eb7629ee3a32658ed081b6114cb7759dd24c6dfe8f65002",
   "rule_hashes": {
-    "VERSION": "c4c4f3f35bc5b64f00b2307ee5a52d6d563539ac8a8e671f9e44926a290cbf88",
-    "SKILL.md": "9b5469efb6194cc5f4bbab0e8f315e61c7e5524a946c810901c517375e628a39",
+    "VERSION": "e783b663fb414b1103eaa64560172f6c99e53cce4ae53291d342647492c790bf",
+    "SKILL.md": "f81ffb1bdc59c22f25487b10a94fdea2eacf20b75259dc8d7325af87ba2bce7d",
     "references/ai-first-constitution.md": "768fc74659537df44558d5283d65ea80f0ad18487400215a37b01ef462b5dea8",
-    "references/runtime-contract.md": "a1e473d4d00a703d6040c178418922fb7aefa16091d0d6aab5dcb6375bb6be5e",
+    "references/runtime-contract.md": "d6bb0e19f2b012c7e25a29c2d9ad663a671e2b5147096df9105dd704ce96a265",
     "references/content-admission-policy.md": "7ff14f024e9316d209ec29ebbd23609b6e8d8c0db6147c044d3ec34f0c3f18c6",
     "references/clip-selection-policy.md": "3ad904a57bdd1a6480ed2ec933908bb988c072c8273553fe9bd106a88e0760e9",
     "references/global-rules.md": "c1269a551058c5228a3f755303df92ade0d716e0a25f50870895f27467ef398a",
@@ -84,18 +84,18 @@ Skill 版本：**0.4.78**。
     "references/highlight-selection.md": "4f96741861c80c46eff3336f3a45f7816068727fbb008d191e49c156d0e43d87",
     "references/product-knowledge-registry.md": "349cbac72d4cf8b3e87fb7b317acf20c2df0fb750fedeb9c0357c8513cc16bdf",
     "references/final-check.md": "479ed80d10d76da6f62562f9a5f3f1bb0e5cc4cca46b1e5741874903d3fa2819",
-    "references/runtime-current.md": "5a2e11d35fdf7a6c178cdfa3ac44f4f418b6f1ec7e315c8f81adae0555ad1709",
+    "references/runtime-current.md": "9deb2f5d888be216b1cdee1489eb01e13e4f4efc936dce76e705c37d17b77665",
     "references/commerce-advisory.md": "7b338c188abc976ffc6bf64f2ae03e00b87fced33975d1945e117a955ac80e55",
     "references/long-context-mode.md": "9dc790489eb4de9350946029e06d9ea1e33c1a6ea3b4dcac048013390b251d2a",
     "product-knowledge-packs/scarves.md": "138d3579b7a1f58b266e50373c42b782893b77fb55f85cf9e823e99e82714686",
     "product-knowledge-packs/shoes.md": "13a1711a10721fade8e61a6e8d01fd39375840f6fa398ce6431e2fecd215a272",
     "product-knowledge-packs/womens-fashion.md": "5ca22e0649f5e42c7ce69deab4f29098fcd023c988aed1fdfb5dd891dea7359f",
-    "agents/openai.yaml": "d4a254ba4fe18b5c1c1213fed758897af5fd2651345f5c6bc4c5209acc9189e7",
-    "../../plugin.json": "d8124e32e0c6f317c02029b5233b980558990f547a098b27d0d9db7b2d3abc86",
-    "../../.codex-plugin/plugin.json": "0a7b7b58598846c8d7f3f185361cb78c32146f01cb6e2a47b396bf02f675ed47"
+    "agents/openai.yaml": "48b96bebc23524de7cf7aca79234e0d3fe6a3d6a6761c009f5212d2e4c72b068",
+    "../../plugin.json": "9c3e333f54955a81517bfc6b6b50ea9eea073dee0a504484d68452750c6a68fc",
+    "../../.codex-plugin/plugin.json": "14f385063eafeca7929064a91fb664ca847bf04340209697c9f059bab618fb13"
   },
-  "summary": "C2 Universal Core 0.4.7 / Skill 0.4.78. 开头按用户明确指令自动分流，不展示模式菜单。未指定开头：完整解析并识别目标商品、建立信息池后，沿用候选精准筛选、最小充分钩子、前2秒与前5秒判断、上下文独立性、目标商品观看兴趣、同类竞争、三问、候选展示、AI单一推荐和用户自主选择；选择前不成片。已指定开头：以序号、连续区间、多序号或原话定位，容忍不影响定位的标点、空格和合理转写差异；可靠定位后完整锁定原始字幕及用户顺序，不搜索或筛选候选、不做钩子判断、三问、评分、竞争、推荐、展示或二次确认，直接调用共用成片编排。定位不可靠时说明原因并停止，不虚构序号、不回退或替换。指定开头始终完整位于最前，不因连接词、上下文依赖、重复、铺垫长度、钩子或情绪强弱而删改；商品归属与全片既有合规仍有效。一个指定开头默认一条；多条或同开头多片遵循既有数量机制，不新增裂变模块。\n\n两种模式仅改变开头确定方式，共用商品识别、完整有效卖点覆盖、主体动态编排、情绪驱动、持续观看动力、购买价值递进、促单结尾、重复竞争、最小充分表达、1.5倍速、90秒目标与100秒逐条复核参考、合规、一次终检、原话/序号/时长映射及固定五部分交付。保持一个AI、一次语义分析和一次终检，不声明文本推演验证了真实平台留存或成交。",
-  "summary_sha256": "043aa1222bff6a91cd13cc5986a1e7f4f4a3cfe759d293e88dd461354d2d1a74"
+  "summary": "C2 Universal Core 0.4.7 / Skill 0.4.79. 开头按用户明确指令自动分流，不展示模式菜单。未指定开头：完整解析并识别目标商品、建立信息池后，沿用候选精准筛选、最小充分钩子、前2秒与前5秒判断、上下文独立性、目标商品观看兴趣、同类竞争、三问、候选展示、AI单一推荐和用户自主选择；选择前不成片。已指定开头：以序号、连续区间、多序号或原话定位，容忍不影响定位的标点、空格和合理转写差异；可靠定位后完整锁定原始字幕及用户顺序，不搜索或筛选候选、不做钩子判断、三问、评分、竞争、推荐、展示或二次确认，直接调用共用成片编排。定位不可靠时说明原因并停止，不虚构序号、不回退或替换。指定开头始终完整位于最前，不因连接词、上下文依赖、重复、铺垫长度、钩子或情绪强弱而删改；商品归属与全片既有合规仍有效。一个指定开头默认一条；多条或同开头多片遵循既有数量机制，不新增裂变模块。\n\n两种模式仅改变开头确定方式，共用商品识别、完整有效卖点覆盖、主体动态编排、情绪驱动、持续观看动力、购买价值递进、促单结尾、重复竞争、最小充分表达、1.5倍速、90秒目标与100秒逐条复核参考、合规、一次终检、原话/序号/时长映射及固定五部分交付。保持一个AI、一次语义分析和一次终检，不声明文本推演验证了真实平台留存或成交。",
+  "summary_sha256": "a7cc9a8190156880df9cbdc8a1cd40a3a3722b1464ab6bd84c7daa60a633a05a"
 }
 
 ## Embedded source: references/runtime-manifest.json
@@ -139,7 +139,7 @@ Skill 版本：**0.4.78**。
     "references/product-knowledge-registry.md",
     "references/final-check.md"
   ],
-  "skill_version": "0.4.78",
+  "skill_version": "0.4.79",
   "summary_file": "references/execution-summary.json",
   "summary_files": [
     "references/commerce-advisory.md",
@@ -153,7 +153,7 @@ Skill 版本：**0.4.78**。
   ],
   "source_hashes": {
     "references/ai-first-constitution.md": "768fc74659537df44558d5283d65ea80f0ad18487400215a37b01ef462b5dea8",
-    "references/runtime-contract.md": "a1e473d4d00a703d6040c178418922fb7aefa16091d0d6aab5dcb6375bb6be5e",
+    "references/runtime-contract.md": "d6bb0e19f2b012c7e25a29c2d9ad663a671e2b5147096df9105dd704ce96a265",
     "references/content-admission-policy.md": "7ff14f024e9316d209ec29ebbd23609b6e8d8c0db6147c044d3ec34f0c3f18c6",
     "references/clip-selection-policy.md": "3ad904a57bdd1a6480ed2ec933908bb988c072c8273553fe9bd106a88e0760e9",
     "references/global-rules.md": "c1269a551058c5228a3f755303df92ade0d716e0a25f50870895f27467ef398a",
@@ -167,11 +167,11 @@ Skill 版本：**0.4.78**。
     "product-knowledge-packs/scarves.md": "138d3579b7a1f58b266e50373c42b782893b77fb55f85cf9e823e99e82714686",
     "product-knowledge-packs/shoes.md": "13a1711a10721fade8e61a6e8d01fd39375840f6fa398ce6431e2fecd215a272",
     "product-knowledge-packs/womens-fashion.md": "5ca22e0649f5e42c7ce69deab4f29098fcd023c988aed1fdfb5dd891dea7359f",
-    "agents/openai.yaml": "d4a254ba4fe18b5c1c1213fed758897af5fd2651345f5c6bc4c5209acc9189e7",
-    "../../plugin.json": "d8124e32e0c6f317c02029b5233b980558990f547a098b27d0d9db7b2d3abc86",
-    "../../.codex-plugin/plugin.json": "0a7b7b58598846c8d7f3f185361cb78c32146f01cb6e2a47b396bf02f675ed47"
+    "agents/openai.yaml": "48b96bebc23524de7cf7aca79234e0d3fe6a3d6a6761c009f5212d2e4c72b068",
+    "../../plugin.json": "9c3e333f54955a81517bfc6b6b50ea9eea073dee0a504484d68452750c6a68fc",
+    "../../.codex-plugin/plugin.json": "14f385063eafeca7929064a91fb664ca847bf04340209697c9f059bab618fb13"
   },
-  "runtime_sha256": "5a2e11d35fdf7a6c178cdfa3ac44f4f418b6f1ec7e315c8f81adae0555ad1709",
+  "runtime_sha256": "9deb2f5d888be216b1cdee1489eb01e13e4f4efc936dce76e705c37d17b77665",
   "source_map": [
     {
       "rule_id": "SRC01.L0001",
@@ -3343,7 +3343,7 @@ Skill 版本：**0.4.78**。
 
 ## Embedded source: references/runtime-current.md
 
-# C2 Universal Core 0.4.7 / Skill 0.4.78｜唯一运行规则正文
+# C2 Universal Core 0.4.7 / Skill 0.4.79｜唯一运行规则正文
 
 本文件为构建生成的日常运行正文。其下各权威源文件按原文收录；不要手工编辑本文件。
 源文件 → 规则行 ID → 本文件源章节及行号的完整映射见同目录 `runtime-manifest.json`。
@@ -3414,7 +3414,7 @@ AI 负责商品识别与切换、指代、归属、卖点与购买价值、重�
 
 ## 入口、版本与输入
 
-- 当前唯一业务内核为 Core `0.4.7`、Skill `0.4.78`。唯一触发词为 `srt文案`、`srt切片文案`、`str文案`、`C2完整精简版`；通用词 `切片文案` 不触发 C2。
+- 当前唯一业务内核为 Core `0.4.7`、Skill `0.4.79`。唯一触发词为 `srt文案`、`srt切片文案`、`str文案`、`C2完整精简版`；通用词 `切片文案` 不触发 C2。
 - 正式输入为 SRT 或逐条时长文本。只有 MP4 时请用户提供文本；同时提供 SRT/MP4 时按文本剪辑，不声称已核验未查看的画面或原声，不伪造字幕、序号或时间。
 - B 商品识别判定顺序为：先识别当前字幕 -> 查看必要前后文 -> 主商品/独立讲解商品/搭配辅助/仅提及/归属待定 -> 商品切换及关联关系。使用必要相邻原始字幕确认商品身份、代词指向和关联；当前句不能确定时先看必要前后文，上下文可确认则归属，上下文仍不能确认则归属待定，禁止猜测。
 - 上下文核对后仍按现有类别归类为主商品、独立讲解商品、搭配辅助或归属待定；仅提及单独标注，不据此猜测身份。

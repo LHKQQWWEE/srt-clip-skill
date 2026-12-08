@@ -70,6 +70,28 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         report = guard.build_report([guard.Cue("1", "穿羽绒服也好看")], registry())
         self.assertEqual(report["excluded_full_cue_ids"], [])
 
+    def test_animal_fur_material_claims_default_to_unproven_with_contextual_boundaries(self):
+        entries = {entry.term: entry for entry in registry()}
+        rules = (ROOT / "references" / "global-rules.md").read_text(encoding="utf-8")
+        self.assertIn("默认按无鉴定证书或质检报告处理", rules)
+        self.assertIn("明确宣称具体动物皮毛特殊材质（如兔皮、貂皮、紫貂、米黄貂等）时，相关宣称默认拦截", rules)
+        self.assertIn("“天然纹理”“天然原色”“长毛”“整皮”“皮料”等描述不单独拦截", rules)
+        self.assertIn("须结合当前商品归属和完整原句上下文", rules)
+        self.assertIn("普通服装或其他非动物面料的相似描述正常保留", rules)
+        self.assertIn("明确标注“仿貂/合成材质”时，按非动物材质处理", rules)
+        self.assertIn("不按真实动物皮毛材质宣称拦截", rules)
+        for term in ("兔皮", "貂皮", "紫貂", "仿貂", "天然纹理", "天然原色", "长毛", "整皮", "皮料"):
+            self.assertNotIn(term, entries, f"{term} must not become an unqualified direct dictionary hit")
+
+    def test_jade_is_title_and_topic_only_and_body_remains_allowed(self):
+        entries = {entry.term: entry for entry in registry()}
+        rules = (ROOT / "references" / "global-rules.md").read_text(encoding="utf-8")
+        self.assertIn("“翡翠”仅在生成标题和话题中禁用", rules)
+        self.assertIn("正文字幕、商品说明和商品识别可正常保留", rules)
+        self.assertNotIn("翡翠", entries)
+        report = guard.build_report([guard.Cue("1", "这件是翡翠色，搭配浅色也好看")], registry())
+        self.assertEqual(report["excluded_full_cue_ids"], [])
+
     def test_contextual_terms_distinguish_claims_from_ordinary_language(self):
         cues = [
             guard.Cue("1", "第一件拿给大家看"),

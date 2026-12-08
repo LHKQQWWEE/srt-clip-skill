@@ -1,3 +1,9 @@
+## Skill / Plugin 0.4.76 / Core 0.4.7
+
+- Added default-unverified handling for explicit animal-fur material claims, with context checks for natural descriptors and a clear exemption from false positives for explicitly faux or synthetic materials.
+- Restricted “翡翠” to generated title and topic fields; body text remains available.
+- Refreshed the versioned runtime, summary, manifest, portable package, mirrored Skill, and focused regressions.
+
 ## Skill / Plugin 0.4.75 / Core 0.4.7
 
 - Strengthened product attribution for garment details, wear experiences, outfit effects, and category or seasonal demand. Final cuts now recheck each claim's owner and scope in playback order.

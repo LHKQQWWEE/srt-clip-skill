@@ -10,4 +10,8 @@
 - 全局内容准入按实际语用功能判断；切片是否可理解只依据最终成片保留的字幕/语音及足以识别商品的真实画面。完整规则见 `skills/srt-clip-c2/references/content-admission-policy.md`。
 - 正式词库按字段范围逐项执行；命中时仅排除完整字幕句。最终核对原话、商品归属、序号及时长，固定五部分交付。
 
+## Companion Skill: SRT Verify 1.3.0
+
+This repository also includes a separate subtitle locator at the path '.agents/skills/srt-verify/SKILL.md'. It is triggered only by the standalone command '匹配字幕' and maps target copy to numbered TXT/SRT by context, allowing for ASR transcription differences. It reports confirmed, likely, or unresolved segments and adds one title plus five topics per target plan using the current private C2 title/topic guidance. This companion skill does not change the C2 plugin version above.
+
 日常 SRT 剪辑不调用 Python、脚本、CLI 或 JSON 流水线；这些工具仅供开发、构建和发布验证。

@@ -1,3 +1,9 @@
+## Companion Skill: SRT Verify 1.3.0 (2026-12-09)
+
+- Added a standalone “匹配字幕” entry for locating target copy in numbered TXT/SRT using context, including when ASR transcription differs.
+- Added per-segment confirmed, likely, and unresolved reporting; unresolved segments do not block other located segments.
+- Added one title and five topics per independent target plan, following the current private C2 title/topic guidance. C2 Plugin 0.4.79 / Core 0.4.7 is unchanged.
+
 ## Skill / Plugin 0.4.79 / Core 0.4.7
 
 - Corrected the OM-06 real-source regression record from 706 to 703 cues to match the verified source; no opening-mode behavior changed.

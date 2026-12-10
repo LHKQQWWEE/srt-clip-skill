@@ -101,7 +101,7 @@ class ExecutionSummaryTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertTrue(summary.is_file())
             data = json.loads(summary.read_text(encoding="utf-8"))
-            self.assertEqual(data["skill_version"], "0.4.80")
+            self.assertEqual(data["skill_version"], "0.4.81")
             self.assertEqual(data["core_version"], "0.4.7")
             self.assertTrue(data["rule_hashes"])
             for relative in (
@@ -206,3 +206,4 @@ def create_summary(root: Path, summary: Path, temp: Path) -> None:
 
 if __name__ == "__main__":
     unittest.main()
+

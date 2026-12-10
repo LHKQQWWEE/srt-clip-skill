@@ -1,6 +1,6 @@
 # SRT Clip C2 Universal Core 0.4.7｜开始使用
 
-插件包与 Skill 版本：**0.4.80**；业务内核：**0.4.7**。本 Skill 支持抖音电商增长咨询与 SRT 文案剪辑；咨询规则见 skills/srt-clip-c2/SKILL.md，SRT 运行规则见 skills/srt-clip-c2/references/runtime-current.md。工具边界仅限日常 SRT 剪辑：不调用 Python、脚本或 CLI；电商咨询涉及最新平台规则时，可按需核对官方权威来源。
+插件包与 Skill 版本：**0.4.81**；业务内核：**0.4.7**。本 Skill 支持抖音电商增长咨询与 SRT 文案剪辑；咨询规则见 skills/srt-clip-c2/SKILL.md，SRT 运行规则见 skills/srt-clip-c2/references/runtime-current.md。工具边界仅限日常 SRT 剪辑：不调用 Python、脚本或 CLI；电商咨询涉及最新平台规则时，可按需核对官方权威来源。
 
 ## 输入与边界
 
@@ -19,3 +19,4 @@
 4. 重复话术在完整信息池后按表达任务竞争，独立卖点与购买理由不被主题去重。促单分类、候选竞争、语义单元、事实核验、最小完整组合和动态结尾按 `skills/srt-clip-c2/references/promotion-policy.md`；现有广告边界照常执行，不得补造促单。不可变序号/原话/时长映射与正文及第五部分序号必须逐项一致，否则阻断交付。
 
 正式词库和全部边界以运行正文为准。日常交付保持固定五部分。
+

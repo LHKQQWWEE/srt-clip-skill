@@ -38,3 +38,4 @@ Exit code `0` means selected content and final copy have no confirmed direct or 
 ## Canonical-to-mirror sync (development only)
 
 Maintain skills/srt-clip-c2 as the canonical Skill tree. After rebuilding generated files, run scripts/sync_skill_mirror.py from the canonical Skill directory to replace the .agents mirror from that source. The sync ignores Python caches. Verify the two trees with the mirror regression before creating the Skill-only ZIP. This script is never part of routine SRT execution.
+

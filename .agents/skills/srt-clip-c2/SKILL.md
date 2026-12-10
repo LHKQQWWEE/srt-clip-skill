@@ -5,7 +5,7 @@ description: "Use when discussing Douyin e-commerce growth or selling advice (�
 
 # SRT Clip C2 Universal Core 0.4.7｜运行入口
 
-Skill 版本：**0.4.80**。
+Skill 版本：**0.4.81**。
 
 ## 电商咨询路由
 
@@ -26,3 +26,4 @@ Skill 版本：**0.4.80**。
 先识别用户是否明确指定了原始字幕作为开头。未指定时，完整执行 references/editorial-policy.md 的候选筛选、前2秒/前5秒判断、唯一新三问、AI推荐和用户自主选择流程；不得由 AI 代选。已指定且能定位时，锁定原始字幕并跳过全部开头质量审核、候选、推荐及二次确认，直接进入同一套成片编排。指定内容必须完整置于最前并保留顺序；来源定位、商品归属和现有全片合规仍适用。两个模式共用其余全部规则，默认两条等成片数量规则按 `references/clip-selection-policy.md` 执行。
 
 同一 AI 一次语义分析、一次终检；工具仅作可选机械辅助。不得新增 Agent、语义轮次或普通任务环境门槛。
+

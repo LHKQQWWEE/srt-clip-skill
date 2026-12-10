@@ -1,3 +1,7 @@
+## Skill / Plugin 0.4.81 / Core 0.4.7
+
+- Corrected the real-source regression fixture separator and aligned the animal-fur assertion with the exact registered rule wording; expanded OFF/ON isolation expectations. Runtime behavior remains unchanged from 0.4.80.
+
 ## Skill / Plugin 0.4.80 / Core 0.4.7
 
 - Added a single material-compliance gate, default OFF; explicit one-task and persistent user instructions determine scope. Existing direct material terms and registered animal-fur rules remain intact and run when ON.
@@ -88,3 +92,4 @@
 - Clarified that concern-based hooks need an immediate, source-supported purchase reason; a direct negative confirmation such as “会显肚子” is not a standalone opener. Real wearing limits may still be stated in the body.
 - Required each independent cut's body to continue and fulfill its own opening, and paired each cut's source/playback duration and cue sequence across the existing five sections.
 - Removed the retired user-opening-choice flow from guides and adapter specs; broadened release-gate coverage for legacy wording.
+

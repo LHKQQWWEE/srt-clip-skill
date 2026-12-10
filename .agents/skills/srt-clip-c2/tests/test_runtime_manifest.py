@@ -29,7 +29,7 @@ class RuntimeManifestTests(unittest.TestCase):
 
     def test_source_hashes_runtime_hash_and_source_map_are_current(self):
         self.assertEqual(self.manifest["core_version"], "0.4.7")
-        self.assertEqual(self.manifest["skill_version"], "0.4.80")
+        self.assertEqual(self.manifest["skill_version"], "0.4.81")
         self.assertEqual(self.manifest["hash_algorithm"], "sha256-lf-normalized-v1")
         self.assertTrue(self.manifest["source_map"])
         self.assertEqual(text_sha256(ROOT / self.manifest["runtime_file"]), self.manifest["runtime_sha256"])
@@ -62,3 +62,4 @@ class RuntimeManifestTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

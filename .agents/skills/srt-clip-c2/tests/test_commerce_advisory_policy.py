@@ -37,7 +37,7 @@ class CommerceAdvisoryPolicyTests(unittest.TestCase):
         self.assertIn("仍是确认前实施", ADVISORY)
 
     def test_plugin_prompt_exposes_the_advisory_mode(self):
-        self.assertIn("Skill 0.4.80", PROMPT)
+        self.assertIn("Skill 0.4.81", PROMPT)
         self.assertIn("重大工作流调整先给方案并等确认", PROMPT)
         self.assertIn("只推荐一个", PROMPT)
 
@@ -50,3 +50,4 @@ class CommerceAdvisoryPolicyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -109,7 +109,7 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         rules = (ROOT / "references" / "global-rules.md").read_text(encoding="utf-8")
         for term in ("羊毛", "兔毛", "貂", "羊皮", "皮草", "羊绒", "特殊动物绒"):
             self.assertIn(f"`{term}` | direct", rules)
-        source = "\\n".join(f"{item['cue_id']} {item['duration_seconds']} {item['text']}" for item in fixture["hits"])
+        source = "\n".join(f"{item['cue_id']} {item['duration_seconds']} {item['text']}" for item in fixture["hits"])
         preprocessing_off = srt_tools.preprocess_text(source)
         preprocessing_on = srt_tools.preprocess_text(source, material_compliance_gate=True)
         self.assertEqual(preprocessing_off["direct_hits"], [])
@@ -121,8 +121,11 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         rules = (ROOT / "references" / "global-rules.md").read_text(encoding="utf-8")
         self.assertIn("标题与话题禁用“羽绒”", rules)
         self.assertIn("正文原话及商品识别不因此删除", rules)
-        report = guard.build_report([guard.Cue("1", "穿羽绒服也好看")], registry())
-        self.assertEqual(report["excluded_full_cue_ids"], [])
+        self.assertIn("所有商品的生成标题与话题禁用", rules)
+        self.assertIn("正文（包括原话字幕及成片正文）和商品识别可正常使用", rules)
+        for gate in (False, True):
+            report = guard.build_report([guard.Cue("1", "穿羽绒服也好看"), guard.Cue("2", "这件鹅绒服保暖")], registry(), material_compliance_gate=gate)
+            self.assertEqual(report["excluded_full_cue_ids"], [])
 
     def test_animal_fur_material_claims_default_to_unproven_with_contextual_boundaries(self):
         entries = {entry.term: entry for entry in registry()}
@@ -130,7 +133,7 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         self.assertIn("MATERIAL_COMPLIANCE_GATE=ON", rules)
         self.assertIn("OFF 时不因本专项或缺少证明排除字幕", rules)
         self.assertIn("默认按无鉴定证书或质检报告处理", rules)
-        self.assertIn("明确宣称具体动物皮毛特殊材质（如兔皮、貂皮、紫貂、米黄貂等）时，相关宣称默认拦截", rules)
+        self.assertIn("明确宣称具体动物皮毛特殊材质（如现有已登记的兔皮、貂皮、紫貂、米黄貂等）时，相关宣称按原规则拦截", rules)
         self.assertIn("“天然纹理”“天然原色”“长毛”“整皮”“皮料”等描述不单独拦截", rules)
         self.assertIn("须结合当前商品归属和完整原句上下文", rules)
         self.assertIn("普通服装或其他非动物面料的相似描述正常保留", rules)
@@ -146,8 +149,9 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         self.assertIn("“翡翠”仅在生成标题和话题中禁用", rules)
         self.assertIn("正文字幕、商品说明和商品识别可正常保留", rules)
         self.assertNotIn("翡翠", entries)
-        report = guard.build_report([guard.Cue("1", "这件是翡翠色，搭配浅色也好看")], registry())
-        self.assertEqual(report["excluded_full_cue_ids"], [])
+        for gate in (False, True):
+            report = guard.build_report([guard.Cue("1", "这件是翡翠色，搭配浅色也好看")], registry(), material_compliance_gate=gate)
+            self.assertEqual(report["excluded_full_cue_ids"], [])
 
     def test_contextual_terms_distinguish_claims_from_ordinary_language(self):
         cues = [
@@ -298,12 +302,17 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         for phrase in ("国家级", "最高级", "顶级", "首选", "不起球", "不易起球"):
             self.assertIn(phrase, rules)
         self.assertIn("链接/购物入口关系一旦成立", (ROOT / "references" / "content-admission-policy.md").read_text(encoding="utf-8"))
-        probe = [guard.Cue("1", "国家级品质"), guard.Cue("2", "商品顶级面料"), guard.Cue("3", "本场首选"), guard.Cue("4", "这件不起球"), guard.Cue("5", "这件不易起球"), guard.Cue("6", "1号链接"), guard.Cue("7", "第一步先看版型")]
+        probe = [guard.Cue("1", "国家级品质"), guard.Cue("2", "商品顶级面料"), guard.Cue("3", "本场首选"), guard.Cue("4", "这件不起球"), guard.Cue("5", "这件不易起球"), guard.Cue("6", "1号链接"), guard.Cue("7", "第一步先看版型"), guard.Cue("8", "绝无仅有的品质保证")]
         off = guard.build_report(probe, registry())
         on = guard.build_report(probe, registry(), material_compliance_gate=True)
         self.assertEqual(off["contextual_block_ids"], on["contextual_block_ids"])
         self.assertEqual(off["contextual_allow_ids"], on["contextual_allow_ids"])
         self.assertEqual(off["excluded_full_cue_ids"], on["excluded_full_cue_ids"])
+        self.assertEqual(off["contextual_block_ids"], ["1", "2", "3", "8"])
+        self.assertEqual(off["contextual_allow_ids"], ["7"])
+        self.assertEqual(off["direct_hits"], [{"term": "不起球", "cue_ids": ["4"]}])
+        self.assertEqual(off["excluded_full_cue_ids"], ["1", "2", "3", "4", "8"])
+        self.assertNotIn("6", off["excluded_full_cue_ids"])
 
     def test_runtime_defines_the_required_scan_order_without_changing_other_rules(self):
         rules = (ROOT / "references" / "global-rules.md").read_text(encoding="utf-8")
@@ -322,3 +331,4 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

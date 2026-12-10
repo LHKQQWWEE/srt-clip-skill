@@ -1,8 +1,7 @@
-## Companion Skill: SRT Verify 1.3.0 (2026-12-09)
+## Skill / Plugin 0.4.80 / Core 0.4.7
 
-- Added a standalone “匹配字幕” entry for locating target copy in numbered TXT/SRT using context, including when ASR transcription differs.
-- Added per-segment confirmed, likely, and unresolved reporting; unresolved segments do not block other located segments.
-- Added one title and five topics per independent target plan, following the current private C2 title/topic guidance. C2 Plugin 0.4.79 / Core 0.4.7 is unchanged.
+- Added a single material-compliance gate, default OFF; explicit one-task and persistent user instructions determine scope. Existing direct material terms and registered animal-fur rules remain intact and run when ON.
+- Kept title/topic field restrictions, absolute claims, quality promises, link/entry, and promotion checks independent. Added regressions for the material switch and real-source 1474-cue baseline.
 
 ## Skill / Plugin 0.4.79 / Core 0.4.7
 

@@ -58,8 +58,12 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
             guard.Cue("46", "这件哑光小羊皮真好搭"),
         ]
         report = guard.build_report(cues, registry())
-        self.assertEqual(report["excluded_full_cue_ids"], ["41", "43", "45", "46"])
-        self.assertEqual([hit["cue_id"] for hit in report["direct_hits"]], ["41", "43", "45", "46"])
+        self.assertEqual(report["material_compliance_gate"], "OFF")
+        self.assertEqual(report["excluded_full_cue_ids"], ["41"])
+        enabled = guard.build_report(cues, registry(), material_compliance_gate=True)
+        self.assertEqual(enabled["material_compliance_gate"], "ON")
+        self.assertEqual(enabled["excluded_full_cue_ids"], ["41", "43", "45", "46"])
+        self.assertEqual([hit["cue_id"] for hit in enabled["direct_hits"]], ["41", "43", "45", "46"])
 
     def test_mink_is_a_global_direct_term_including_faux_mink_wording(self):
         entries = {entry.term: entry for entry in registry()}
@@ -75,11 +79,41 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
             guard.Cue("49", "貂绒和其他纤维混纺"),
         ]
         report = guard.build_report(cues, registry())
-        self.assertEqual(report["excluded_full_cue_ids"], ["47", "49"])
+        self.assertEqual(report["excluded_full_cue_ids"], [])
+        enabled = guard.build_report(cues, registry(), material_compliance_gate=True)
+        self.assertEqual(enabled["excluded_full_cue_ids"], ["47", "49"])
         self.assertEqual(
-            [(hit["cue_id"], hit["matched_terms"]) for hit in report["direct_hits"]],
+            [(hit["cue_id"], hit["matched_terms"]) for hit in enabled["direct_hits"]],
             [("47", ["貂"]), ("49", ["貂"])],
         )
+
+    def test_material_gate_default_off_and_explicit_on_restores_registered_terms(self):
+        import json
+        fixture = json.loads((ROOT / "tests" / "fixtures" / "material-compliance-real-source.json").read_text(encoding="utf-8"))
+        cues = [guard.Cue(item["cue_id"], item["text"]) for item in fixture["hits"]]
+        off = guard.build_report(cues, registry())
+        on = guard.build_report(cues, registry(), material_compliance_gate=True)
+        self.assertEqual(len(cues), 18)
+        self.assertEqual(off["material_compliance_gate"], "OFF")
+        self.assertEqual(off["direct_hits"], [])
+        self.assertEqual(off["excluded_full_cue_ids"], [])
+        self.assertEqual(on["material_compliance_gate"], "ON")
+        self.assertEqual(len(on["direct_hits"]), 18)
+        self.assertEqual(on["excluded_full_cue_ids"], [item["cue_id"] for item in fixture["hits"]])
+        self.assertEqual(fixture["gate_baseline"]["羊毛"], 13)
+        self.assertEqual(fixture["gate_baseline"]["羊绒"], 5)
+        self.assertEqual(fixture["material_only_cues"], 17)
+        link_cue = next(item for item in fixture["hits"] if item["cue_id"] == "634")
+        self.assertEqual(link_cue["independent_rule"], "independent_link")
+        self.assertIn("链接", (ROOT / "references" / "content-admission-policy.md").read_text(encoding="utf-8"))
+        rules = (ROOT / "references" / "global-rules.md").read_text(encoding="utf-8")
+        for term in ("羊毛", "兔毛", "貂", "羊皮", "皮草", "羊绒", "特殊动物绒"):
+            self.assertIn(f"`{term}` | direct", rules)
+        source = "\\n".join(f"{item['cue_id']} {item['duration_seconds']} {item['text']}" for item in fixture["hits"])
+        preprocessing_off = srt_tools.preprocess_text(source)
+        preprocessing_on = srt_tools.preprocess_text(source, material_compliance_gate=True)
+        self.assertEqual(preprocessing_off["direct_hits"], [])
+        self.assertEqual(len(preprocessing_on["direct_hits"]), 2)
 
     def test_down_keyword_is_title_and_topic_only_not_a_subtitle_ban(self):
         entries = {entry.term: entry for entry in registry()}
@@ -93,6 +127,8 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
     def test_animal_fur_material_claims_default_to_unproven_with_contextual_boundaries(self):
         entries = {entry.term: entry for entry in registry()}
         rules = (ROOT / "references" / "global-rules.md").read_text(encoding="utf-8")
+        self.assertIn("MATERIAL_COMPLIANCE_GATE=ON", rules)
+        self.assertIn("OFF 时不因本专项或缺少证明排除字幕", rules)
         self.assertIn("默认按无鉴定证书或质检报告处理", rules)
         self.assertIn("明确宣称具体动物皮毛特殊材质（如兔皮、貂皮、紫貂、米黄貂等）时，相关宣称默认拦截", rules)
         self.assertIn("“天然纹理”“天然原色”“长毛”“整皮”“皮料”等描述不单独拦截", rules)
@@ -255,6 +291,20 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         self.assertEqual([hit["cue_id"] for hit in report["final_contextual_candidates"]], ["final_text"])
         self.assertEqual(report["status"], "FAIL")
 
+    def test_independent_field_and_compliance_rules_survive_both_material_modes(self):
+        rules = (ROOT / "references" / "global-rules.md").read_text(encoding="utf-8")
+        for phrase in ("标题与话题禁用“羽绒”", "“鹅绒服”", "“翡翠”仅在生成标题和话题中禁用"):
+            self.assertIn(phrase, rules)
+        for phrase in ("国家级", "最高级", "顶级", "首选", "不起球", "不易起球"):
+            self.assertIn(phrase, rules)
+        self.assertIn("链接/购物入口关系一旦成立", (ROOT / "references" / "content-admission-policy.md").read_text(encoding="utf-8"))
+        probe = [guard.Cue("1", "国家级品质"), guard.Cue("2", "商品顶级面料"), guard.Cue("3", "本场首选"), guard.Cue("4", "这件不起球"), guard.Cue("5", "这件不易起球"), guard.Cue("6", "1号链接"), guard.Cue("7", "第一步先看版型")]
+        off = guard.build_report(probe, registry())
+        on = guard.build_report(probe, registry(), material_compliance_gate=True)
+        self.assertEqual(off["contextual_block_ids"], on["contextual_block_ids"])
+        self.assertEqual(off["contextual_allow_ids"], on["contextual_allow_ids"])
+        self.assertEqual(off["excluded_full_cue_ids"], on["excluded_full_cue_ids"])
+
     def test_runtime_defines_the_required_scan_order_without_changing_other_rules(self):
         rules = (ROOT / "references" / "global-rules.md").read_text(encoding="utf-8")
         contract = (ROOT / "references" / "runtime-contract.md").read_text(encoding="utf-8")
@@ -263,6 +313,8 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         self.assertIn("原始 SRT 扫描 → 违禁句过滤 → 卖点信息池建立 → 板块编排 → 最终成片复扫 → 序号核验", rules)
         self.assertIn("违禁句过滤", contract)
         self.assertIn("最终成片复扫", final_check)
+        self.assertIn("MATERIAL_COMPLIANCE_GATE", contract)
+        self.assertIn("OFF 时跳过材质", final_check)
         self.assertIn("等待用户明确选择1–3个开头", contract)
         self.assertIn("90 秒是有效信息密度目标", duration_policy)
         self.assertIn("100 秒可作为可接受参考", duration_policy)

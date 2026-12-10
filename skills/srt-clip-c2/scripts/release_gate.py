@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.79"
+EXPECTED_SKILL = "0.4.80"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -360,8 +360,16 @@ def assert_prohibited_term_contract() -> None:
     entries = guard.load_term_registry()
     by_term = {entry.term: entry for entry in entries}
     direct = {entry.term for entry in entries if entry.match_class == "direct"}
-    if not {"兔毛", "羊皮"} <= direct:
-        raise ValueError("user-confirmed global literal terms are missing")
+    material_terms = {"羊毛", "兔毛", "貂", "羊皮", "皮草", "羊绒", "特殊动物绒"}
+    if not material_terms <= direct:
+        raise ValueError("the existing material direct terms are missing")
+    material_entries = [entry for entry in entries if entry.term in material_terms]
+    if len(material_entries) != len(material_terms) or any("材质" not in entry.category for entry in material_entries):
+        raise ValueError("the material switch must route exactly the registered material categories")
+    off_report = guard.build_report([guard.Cue("m1", "2.1%绵羊毛混纺")], entries)
+    on_report = guard.build_report([guard.Cue("m1", "2.1%绵羊毛混纺")], entries, material_compliance_gate=True)
+    if off_report["excluded_full_cue_ids"] or on_report["excluded_full_cue_ids"] != ["m1"]:
+        raise ValueError("material gate default OFF or explicit ON behavior failed")
     field_rules = (SKILL_ROOT / "references/global-rules.md").read_text(encoding="utf-8")
     if "标题与话题禁用“羽绒”" not in field_rules or "正文原话及商品识别不因此删除" not in field_rules or "羽绒服”**" in field_rules:
         raise ValueError("the title/topic-only 羽绒 rule is missing or retains the superseded term")

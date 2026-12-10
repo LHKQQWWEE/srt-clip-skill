@@ -5,7 +5,7 @@ description: "Use when discussing Douyin e-commerce growth or selling advice (�
 
 # SRT Clip C2 Universal Core 0.4.7｜运行入口
 
-Skill 版本：**0.4.79**。
+Skill 版本：**0.4.80**。
 
 ## 电商咨询路由
 
@@ -21,7 +21,7 @@ Skill 版本：**0.4.79**。
 
 ## 任务边界
 
-任务边界按当前运行正文执行：原话、序号、商品归属、正式禁词和风险边界；全卖点覆盖、动态结构、促单位置、逐条终检、固定五部分与 AI-First。禁词整句过滤，绝对化按语境判断；不易起球放行，疑似 ASR 只提示。时长、板块和成片遵循 `references/clip-selection-policy.md`；促单遵循 `references/promotion-policy.md`；交付前复扫并核序号。
+任务边界按当前运行正文执行：原话、序号、商品归属、正式禁词和风险边界；全卖点覆盖、动态结构、促单位置、逐条终检、固定五部分与 AI-First。材质专项唯一状态 `MATERIAL_COMPLIANCE_GATE` 默认 OFF，用户明确授权或明确要求材质审核时才按任务范围 ON；OFF 不代表平台通过。绝对化按语境判断；不易起球放行，疑似 ASR 只提示。时长、板块和成片遵循 `references/clip-selection-policy.md`；促单遵循 `references/promotion-policy.md`；交付前复扫并核序号。
 
 先识别用户是否明确指定了原始字幕作为开头。未指定时，完整执行 references/editorial-policy.md 的候选筛选、前2秒/前5秒判断、唯一新三问、AI推荐和用户自主选择流程；不得由 AI 代选。已指定且能定位时，锁定原始字幕并跳过全部开头质量审核、候选、推荐及二次确认，直接进入同一套成片编排。指定内容必须完整置于最前并保留顺序；来源定位、商品归属和现有全片合规仍适用。两个模式共用其余全部规则，默认两条等成片数量规则按 `references/clip-selection-policy.md` 执行。
 

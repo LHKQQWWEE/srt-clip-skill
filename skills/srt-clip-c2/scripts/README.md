@@ -23,6 +23,10 @@ The `diff` command compares point-pool IDs, support/evidence/condition IDs, role
 
 These commands must not be used for routine SRT execution.
 
+## Material switch in development scanners
+
+The canonical material registry remains complete. `prohibited_term_guard.py` and `srt_tools.py` default to `MATERIAL_COMPLIANCE_GATE=OFF`; use `--material-compliance-gate on` only for an explicitly authorized ON regression. The same value is routed through raw scanning, selection validation, and final-text rescanning. OFF skips only registry categories containing `材质`; it does not skip any other direct/contextual rule. The AI-only animal-fur claim rule follows the same gate in `global-rules.md` and is not added to the mechanical dictionary.
+
 ## Development-only prohibited-term guard
 
 `prohibited_term_guard.py` and `srt_tools.py` share the structured formal registry for development regression. They separate direct hits, confirmed equivalents, narrow contextual claim matches, allowed contexts, unresolved phrases, and one-edit ASR/typo suspicions. ASR suspicions never become formal hits. They enforce explicit allowed-expression protection and scan one subtitle cue at a time; they do not infer unregistered synonyms or expand the dictionary.

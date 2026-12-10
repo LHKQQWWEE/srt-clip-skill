@@ -503,15 +503,24 @@ def _compact_parsed_ranges(source: SourceReport) -> list[dict[str, object]]:
     return ranges
 
 
+def _effective_terms(terms: Iterable[str | TermEntry], material_compliance_gate: bool) -> list[str | TermEntry]:
+    """Keep the canonical registry intact while routing material entries through one gate."""
+    entries = list(terms)
+    if material_compliance_gate:
+        return entries
+    return [entry for entry in entries if not isinstance(entry, TermEntry) or "材质" not in entry.category]
+
+
 def preprocess_text(
     text: str,
     formal_terms: Optional[Iterable[str]] = None,
     source_sha256: Optional[str] = None,
     compact: bool = False,
+    material_compliance_gate: bool = False,
 ) -> dict[str, object]:
     """Return a lossless mechanical report, with an optional single-view compact schema."""
     source = parse_source(text, source_sha256=source_sha256)
-    terms = list(formal_terms) if formal_terms is not None else load_term_registry()
+    terms = _effective_terms(list(formal_terms) if formal_terms is not None else load_term_registry(), material_compliance_gate)
     registry_entries = [entry for entry in terms if isinstance(entry, TermEntry)]
     direct_hits = find_direct_hits(source.cues, terms)
     equivalent_hits = _find_confirmed_equivalent_hits(source.cues, registry_entries)
@@ -535,6 +544,7 @@ def preprocess_text(
     if compact:
         return {
             "format": "c2-preprocess-compact-v1",
+            "material_compliance_gate": "ON" if material_compliance_gate else "OFF",
             "source_type": source.source_type,
             "source_sha256": source.source_sha256,
             "source_map_sha256": source.source_map_sha256,
@@ -613,6 +623,7 @@ def preprocess_text(
     )
     return {
         "source_type": source.source_type,
+        "material_compliance_gate": "ON" if material_compliance_gate else "OFF",
         "source_sha256": source.source_sha256,
         "source_map_sha256": source.source_map_sha256,
         "source_map": _source_map_records(source.cues),
@@ -649,10 +660,10 @@ def preprocess_text(
     }
 
 
-def preprocess_file(path: Path, compact: bool = False) -> dict[str, object]:
+def preprocess_file(path: Path, compact: bool = False, material_compliance_gate: bool = False) -> dict[str, object]:
     raw = path.read_bytes()
     text = raw.decode("utf-8-sig")
-    report = preprocess_text(text, source_sha256=hashlib.sha256(raw).hexdigest(), compact=compact)
+    report = preprocess_text(text, source_sha256=hashlib.sha256(raw).hexdigest(), compact=compact, material_compliance_gate=material_compliance_gate)
     report["source_file"] = path.name
     return report
 
@@ -677,6 +688,7 @@ def validate_selection(
     selection: dict[str, object],
     formal_terms: Optional[Iterable[str]] = None,
     final_text: Optional[str] = None,
+    material_compliance_gate: bool = False,
 ) -> dict[str, object]:
     """Check selection structure and formal direct hits without judging semantics."""
     mode = selection.get("verification_mode")
@@ -895,7 +907,7 @@ def validate_selection(
                 if any(str(point_id) not in point_ids for point_id in point_refs):
                     failures.append(_failure("omitted_block_point_not_in_pool", "omitted board points must be recorded in the information pool", block_id=block_id))
 
-    terms = list(formal_terms) if formal_terms is not None else load_term_registry()
+    terms = _effective_terms(list(formal_terms) if formal_terms is not None else load_term_registry(), material_compliance_gate)
     registry_entries = [entry for entry in terms if isinstance(entry, TermEntry)]
     direct_hits = find_direct_hits(source.cues, terms)
     equivalent_hits = _find_confirmed_equivalent_hits(source.cues, registry_entries)
@@ -985,6 +997,7 @@ def validate_selection(
         "status": status,
         "internal_status": status,
         "verification_mode": mode,
+        "material_compliance_gate": "ON" if material_compliance_gate else "OFF",
         "verification_label": label,
         "machine_gate_status": status if mode == "script" else None,
         "hard_failures": failures,
@@ -1073,9 +1086,10 @@ def assemble_selection(
     source: SourceReport,
     selection: dict[str, object],
     formal_terms: Optional[Iterable[str]] = None,
+    material_compliance_gate: bool = False,
 ) -> dict[str, object]:
     """Deterministically assemble original cue text, sequence, and shared duration values."""
-    validation = validate_selection(source, selection, formal_terms=formal_terms)
+    validation = validate_selection(source, selection, formal_terms=formal_terms, material_compliance_gate=material_compliance_gate)
     if validation["status"] != "PASS":
         return {"status": validation["status"], "validation": validation, "assembled": False}
 
@@ -1149,6 +1163,7 @@ def verify_final_output(
     final_text: str,
     final_sequence: str,
     formal_terms: Optional[Iterable[str]] = None,
+    material_compliance_gate: bool = False,
 ) -> dict[str, object]:
     """Release-test gate binding final clip text and fifth-part IDs to immutable source cues."""
     failures: list[dict[str, object]] = []
@@ -1158,7 +1173,7 @@ def verify_final_output(
     if not source.source_map_sha256 or actual_map_hash != source.source_map_sha256:
         failures.append(_failure("source_map_hash_mismatch", "original cue ID/text/duration map changed after parsing"))
 
-    validation = validate_selection(source, selection, formal_terms=formal_terms)
+    validation = validate_selection(source, selection, formal_terms=formal_terms, material_compliance_gate=material_compliance_gate)
     if validation["status"] != "PASS":
         failures.extend(validation["hard_failures"])
     if assembly.get("status") != "PASS" or assembly.get("assembled") is not True:
@@ -1196,6 +1211,7 @@ def verify_final_output(
 
     return {
         "status": "FAIL" if failures else "PASS",
+        "material_compliance_gate": "ON" if material_compliance_gate else "OFF",
         "hard_failures": failures,
         "source_sha256": source.source_sha256,
         "source_map_sha256": source.source_map_sha256,
@@ -1335,6 +1351,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     preprocess.add_argument("source", type=Path)
     preprocess.add_argument("--output", type=Path, help="optional JSON report path")
     preprocess.add_argument("--compact", action="store_true", help="emit one lossless row per cue and compact JSON without duplicate table/timeline views")
+    preprocess.add_argument("--material-compliance-gate", choices=("off", "on"), default="off")
     for name, help_text in (
         ("assemble", "validate and assemble a selection from original source cues"),
         ("check", "run the structural and formal-term gate for a selection"),
@@ -1344,6 +1361,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         command.add_argument("selection", type=Path)
         command.add_argument("--final-text", type=Path, help="optional file containing title/hashtags or final copy")
         command.add_argument("--output", type=Path, help="optional JSON report path")
+        command.add_argument("--material-compliance-gate", choices=("off", "on"), default="off")
     diff = commands.add_parser("diff", help="compare semantic-pass selection support maps")
     diff.add_argument("first", type=Path)
     diff.add_argument("second", type=Path)
@@ -1351,15 +1369,15 @@ def main(argv: Optional[list[str]] = None) -> int:
     args = parser.parse_args(argv)
     try:
         if args.command == "preprocess":
-            report = preprocess_file(args.source, compact=args.compact)
+            report = preprocess_file(args.source, compact=args.compact, material_compliance_gate=args.material_compliance_gate == "on")
         elif args.command in {"assemble", "check"}:
             source = _load_source(args.source)
             selection = _load_json(args.selection)
             final_text = args.final_text.read_text(encoding="utf-8-sig") if args.final_text else None
             if args.command == "assemble":
-                report = assemble_selection(source, selection)
+                report = assemble_selection(source, selection, material_compliance_gate=args.material_compliance_gate == "on")
             else:
-                report = validate_selection(source, selection, final_text=final_text)
+                report = validate_selection(source, selection, final_text=final_text, material_compliance_gate=args.material_compliance_gate == "on")
         elif args.command == "diff":
             report = support_diff(_load_json(args.first), _load_json(args.second))
         else:

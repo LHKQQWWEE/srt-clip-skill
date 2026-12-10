@@ -1,0 +1,189 @@
+{
+  "source_file": "粘贴的文本 (1)(20261202-081404).txt",
+  "source_sha256": "ccfbcd8f7dd291e21d4300125fbdedc43c9afa3ba44c00dc208c4ef2af2bd6a5",
+  "source_bytes": 58208,
+  "parsed_cues": 1474,
+  "gate_baseline": {
+    "羊毛": 13,
+    "羊绒": 5,
+    "兔毛": 0,
+    "貂": 0,
+    "羊皮": 0,
+    "皮草": 0,
+    "特殊动物绒": 0,
+    "total": 18
+  },
+  "material_only_cues": 17,
+  "material_only_duration_seconds": 30.13,
+  "playback_1_5x_seconds": 20.0866666667,
+  "notes": [
+    "#634 含羊绒和 3号链接：OFF 解除材质原因，但独立链接规则仍阻断该完整字幕。",
+    "逐条记录与原始 SRT 核对；该夹具只索引命中字幕，不复制或改写原始文件。"
+  ],
+  "hits": [
+    {
+      "cue_id": "409",
+      "duration_seconds": "3.12",
+      "text": "给到大家做到是2.1%的绵羊毛做复配的",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "492",
+      "duration_seconds": "1.14",
+      "text": "2.1的绵羊毛",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "627",
+      "duration_seconds": "1.8",
+      "text": "珍珠衫羊绒，左边的那一个的白色",
+      "terms": [
+        "羊绒"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "628",
+      "duration_seconds": "2.48",
+      "text": "要不给我拿一下珍珠三羊绒圆领的一个白色啊",
+      "terms": [
+        "羊绒"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "633",
+      "duration_seconds": "0.7",
+      "text": "珍珠衫羊绒",
+      "terms": [
+        "羊绒"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "634",
+      "duration_seconds": "2.54",
+      "text": "婷婷帮我把珍珠衫羊绒放3号链接。来",
+      "terms": [
+        "羊绒"
+      ],
+      "independent_rule": "independent_link"
+    },
+    {
+      "cue_id": "635",
+      "duration_seconds": "2.4",
+      "text": "我给宝贝们穿一个珍珠三羊绒的圆领",
+      "terms": [
+        "羊绒"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "711",
+      "duration_seconds": "2.12",
+      "text": "他一整个是2.1的绵羊毛，哦",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "712",
+      "duration_seconds": "1.58",
+      "text": "二，哦对，2.1的绵羊毛",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "809",
+      "duration_seconds": "1.12",
+      "text": "因为羊毛只是混纺",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "815",
+      "duration_seconds": "1.48",
+      "text": "大毛衣带绵羊毛的对吧",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "872",
+      "duration_seconds": "0.97",
+      "text": "然后有绵羊毛",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "873",
+      "duration_seconds": "1.4",
+      "text": "这里面2.1%的绵羊毛",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "1151",
+      "duration_seconds": "2.18",
+      "text": "对，羊毛毛衣大刷新给他加好了",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "1178",
+      "duration_seconds": "1.44",
+      "text": "复配的一个绵羊毛的成分",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "1202",
+      "duration_seconds": "2.48",
+      "text": "嗯，佳佳这个羊毛毛衣穿的是一个加持嘛",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "1216",
+      "duration_seconds": "2.0",
+      "text": "这个可以配羊毛马甲吗",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    },
+    {
+      "cue_id": "1217",
+      "duration_seconds": "1.72",
+      "text": "配羊毛马甲可以的",
+      "terms": [
+        "羊毛"
+      ],
+      "independent_rule": null
+    }
+  ],
+  "normalized_content_bytes": 56731,
+  "normalized_content_sha256": "ccfbcd8f7dd291e21d4300125fbdedc43c9afa3ba44c00dc208c4ef2af2bd6a5"
+}

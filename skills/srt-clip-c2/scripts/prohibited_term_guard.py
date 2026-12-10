@@ -402,8 +402,11 @@ def build_report(
     terms: list[TermEntry] | list[str],
     selected_ids: Optional[list[str]] = None,
     final_text: Optional[str] = None,
+    material_compliance_gate: bool = False,
 ) -> dict[str, object]:
     entries = _entries(terms)
+    if not material_compliance_gate:
+        entries = [entry for entry in entries if "材质" not in entry.category]
     direct_hits = _hits_for_entries(cues, entries, "direct")
     equivalent_hits = _confirmed_equivalent_hits(cues, entries)
     contextual_candidates = _contextual_candidates(cues, entries)
@@ -459,6 +462,7 @@ def build_report(
     status = "FAIL" if failed else "REVIEW_CONTEXT" if needs_context_review else "PASS" if validating_output else "SCAN_COMPLETE"
     return {
         "status": status,
+        "material_compliance_gate": "ON" if material_compliance_gate else "OFF",
         "source_rows": len(cues),
         "formal_terms": [entry.term for entry in entries if entry.match_class == "direct"],
         "contextual_terms": [entry.term for entry in entries if entry.match_class == "contextual"],
@@ -508,6 +512,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     parser.add_argument("source", type=Path, help="SRT file or numbered duration-text file")
     parser.add_argument("--selected-ids", help="comma-separated cue IDs used in the final clip")
     parser.add_argument("--final-text", type=Path, help="file containing the final clip, title, and hashtags")
+    parser.add_argument("--material-compliance-gate", choices=("off", "on"), default="off", help="explicitly enable existing material rules; default off")
     args = parser.parse_args(argv)
 
     try:
@@ -515,7 +520,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         registry = load_term_registry()
         selected_ids = parse_selected_ids(args.selected_ids)
         final_text = args.final_text.read_text(encoding="utf-8-sig") if args.final_text else None
-        report = build_report(cues, registry, selected_ids, final_text)
+        report = build_report(cues, registry, selected_ids, final_text, material_compliance_gate=args.material_compliance_gate == "on")
     except (OSError, UnicodeError, ValueError) as error:
         print(str(error), file=sys.stderr)
         return 2

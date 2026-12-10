@@ -1,3 +1,7 @@
+## Skill / Plugin 0.4.82 / Core 0.4.7
+
+- Aligned dual-mode regression expectations with the scanner’s actual cue-level result shape and final-check wording. Material gate behavior remains unchanged.
+
 ## Skill / Plugin 0.4.81 / Core 0.4.7
 
 - Corrected the real-source regression fixture separator and aligned the animal-fur assertion with the exact registered rule wording; expanded OFF/ON isolation expectations. Runtime behavior remains unchanged from 0.4.80.

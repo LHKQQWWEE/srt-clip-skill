@@ -310,7 +310,7 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         self.assertEqual(off["excluded_full_cue_ids"], on["excluded_full_cue_ids"])
         self.assertEqual(off["contextual_block_ids"], ["1", "2", "3", "8"])
         self.assertEqual(off["contextual_allow_ids"], ["7"])
-        self.assertEqual(off["direct_hits"], [{"term": "不起球", "cue_ids": ["4"]}])
+        self.assertEqual(off["direct_hits"], [{"cue_id": "4", "matched_terms": ["不起球"]}])
         self.assertEqual(off["excluded_full_cue_ids"], ["1", "2", "3", "4", "8"])
         self.assertNotIn("6", off["excluded_full_cue_ids"])
 
@@ -323,7 +323,7 @@ class ProhibitedTermGovernanceTests(unittest.TestCase):
         self.assertIn("违禁句过滤", contract)
         self.assertIn("最终成片复扫", final_check)
         self.assertIn("MATERIAL_COMPLIANCE_GATE", contract)
-        self.assertIn("OFF 时跳过材质", final_check)
+        self.assertIn("OFF 时只跳过七项材质直接词条及已登记动物皮毛无证明专项", final_check)
         self.assertIn("等待用户明确选择1–3个开头", contract)
         self.assertIn("90 秒是有效信息密度目标", duration_policy)
         self.assertIn("100 秒可作为可接受参考", duration_policy)

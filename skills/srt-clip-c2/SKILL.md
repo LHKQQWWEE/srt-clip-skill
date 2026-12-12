@@ -5,7 +5,7 @@ description: "Use when discussing Douyin e-commerce growth or selling advice (�
 
 # SRT Clip C2 Universal Core 0.4.7｜运行入口
 
-Skill 版本：**0.4.82**。
+Skill 版本：**0.4.83**。
 
 ## 电商咨询路由
 
@@ -13,7 +13,7 @@ Skill 版本：**0.4.82**。
 
 ## 版本化执行摘要与规则读取
 
-触发后核验 Skill 版本及 `references/execution-summary.json`。摘要须绑定 Skill/Core 版本、运行 manifest 哈希及全部规则文件 SHA-256，只帮助恢复规则，不高于源文件。首次运行、摘要缺失/无效、Skill/Core 版本不匹配或哈希不匹配时，读取 `runtime-current.md` 和相关权威规则；摘要有效时直接复用，只读当前任务所需输入与规则。缓存可选且可丢失；摘要无法核验或规则冲突、缺失时回查原文。工具边界仅限日常 SRT：不调用 Python、脚本、CLI 或外部工具；不得用脚本生成或刷新摘要。电商咨询仅在时效规则会影响判断时按需查官方权威来源。
+触发后核验 Skill 版本及 `references/execution-summary.json`。摘要只用于恢复，绑定 Skill/Core 版本、运行 manifest 哈希和规则文件 SHA-256。首次运行、摘要缺失/无效或版本不匹配、哈希不匹配时读 `runtime-current.md` 和规则；摘要有效时直接复用，只读相关规则。缓存可选且可丢失；摘要无法核验或规则冲突/缺失，回查原文。仅限日常 SRT 不调用 Python、脚本、CLI/外部工具，不用脚本生成/刷新摘要。电商咨询仅在时效性影响判断时查官方来源。
 
 `references/clip-selection-policy.md` 是时长与单条/多方案数量的唯一权威规则来源。`references/promotion-policy.md` 是促单语境分类、语义单元、候选竞争、最小完整组合、结尾编排和专项终检的唯一权威规则来源。全片估时统一除以 1.5。`references/runtime-current.md` 是生成的日常运行正文；版本、构建元数据和完整规则哈希见 `references/runtime-manifest.json`。
 

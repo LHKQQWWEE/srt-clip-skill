@@ -1,3 +1,8 @@
+## Skill / Plugin 0.4.83 / Core 0.4.7
+
+- Expanded opening discovery with open-ended story, scene, identity, relationship, effect, sensory, decision-friction, convenience, contrast, curiosity, and product-feature examples. Added flexible entry-angle labels and prohibited inferring lasting preferences from a restricted candidate choice.
+- Clarified the three questions: self-insertion is optional, genuine story/scene/value continuation can sustain Q2, and independence from removed context does not require naming the product or completing the pitch in the first line. Core 0.4.7 and unrelated rules remain unchanged.
+
 ## Skill / Plugin 0.4.82 / Core 0.4.7
 
 - Aligned dual-mode regression expectations with the scanner’s actual cue-level result shape and final-check wording. Material gate behavior remains unchanged.

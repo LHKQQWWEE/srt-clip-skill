@@ -23,10 +23,12 @@ class RealOpeningHookRegressionTests(unittest.TestCase):
         ):
             self.assertIn(anchor, CASES)
 
-    def test_report_distinguishes_manual_old_rule_replay_from_new_review(self):
+    def test_report_keeps_current_rule_review_without_legacy_rule_replay(self):
+        self.assertIn("现行规则复核", CASES)
         self.assertIn("不是旧版本运行日志", CASES)
-        self.assertIn("A版人工复演（非旧运行日志）", CASES)
-        self.assertIn("B版 0.4.74 复核结论", CASES)
+        self.assertNotIn("0.4.70", CASES)
+        self.assertNotIn("0.4.74", CASES)
+        self.assertNotIn("旧规则会把所有被认定有开头使用价值的候选完整交给用户", CASES)
         self.assertIn("不证明真实平台自然流量留存、观看时长或成交变化", CASES)
 
     def test_target_product_interest_and_fit_limit_are_explicit(self):
@@ -49,3 +51,4 @@ class RealOpeningHookRegressionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

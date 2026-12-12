@@ -162,7 +162,7 @@ class PreprocessTests(unittest.TestCase):
                 encoding="utf-8",
             )
             result = subprocess.run(
-                [sys.executable, str(script), "preprocess", str(source)],
+                [sys.executable, str(script), "preprocess", str(source), "--material-compliance-gate", "on"],
                 capture_output=True,
             )
             try:
@@ -596,11 +596,11 @@ class ReplayFixtureTests(unittest.TestCase):
         second = json.loads((fixture_dir / "runtime-replay-selection-b.json").read_text(encoding="utf-8"))
         saved_diff = json.loads((fixture_dir / "runtime-replay-support-diff.json").read_text(encoding="utf-8"))
 
-        first_gate = srt_tools.validate_selection(source, first)
-        first_gate_repeat = srt_tools.validate_selection(source, first)
-        second_gate = srt_tools.validate_selection(source, second)
-        first_assembly = srt_tools.assemble_selection(source, first)
-        first_assembly_repeat = srt_tools.assemble_selection(source, first)
+        first_gate = srt_tools.validate_selection(source, first, material_compliance_gate=True)
+        first_gate_repeat = srt_tools.validate_selection(source, first, material_compliance_gate=True)
+        second_gate = srt_tools.validate_selection(source, second, material_compliance_gate=True)
+        first_assembly = srt_tools.assemble_selection(source, first, material_compliance_gate=True)
+        first_assembly_repeat = srt_tools.assemble_selection(source, first, material_compliance_gate=True)
         diff = srt_tools.support_diff(first, second)
 
         self.assertEqual(diff, saved_diff)
@@ -634,7 +634,7 @@ class ReplayFixtureTests(unittest.TestCase):
         script = SCRIPTS / "srt_tools.py"
 
         gate_run = subprocess.run(
-            [sys.executable, str(script), "check", str(source), str(first)],
+            [sys.executable, str(script), "check", str(source), str(first), "--material-compliance-gate", "on"],
             capture_output=True,
         )
         diff_run = subprocess.run(
@@ -652,3 +652,4 @@ class ReplayFixtureTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

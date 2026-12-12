@@ -57,6 +57,48 @@ class OpeningMomentumPolicyTests(unittest.TestCase):
         self.assertIn("决定性音画条件标为待核", self.editorial)
         self.assertIn("待核不是通过，也不是自动淘汰", self.editorial)
 
+    def test_open_entry_angles_are_examples_not_a_closed_taxonomy(self):
+        for phrase in (
+            "故事回望",
+            "身份认同",
+            "上身/使用效果",
+            "省时省力",
+            "认知重构",
+            "角度可重叠、可自拟",
+            "不构成封闭分类",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, self.editorial)
+
+    def test_candidate_presentation_shows_a_flexible_entry_angle_label(self):
+        combined = self.editorial + self.contract + self.final_check
+        for phrase in (
+            "入口角度",
+            "可并列多个",
+            "自拟自然语言标签",
+            "标签仅帮助看清切入点",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, combined)
+
+    def test_three_questions_keep_their_distinct_boundaries(self):
+        for phrase in (
+            "自我代入只是可能的兴趣来源之一，不是通过条件",
+            "不要求另起一个钩子或制造悬念",
+            "不等于第一句话必须点名商品、讲完卖点或完成推销",
+        ):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, self.editorial)
+
+    def test_a_restricted_candidate_choice_does_not_become_a_long_term_preference(self):
+        combined = self.editorial + self.contract + self.final_check
+        self.assertIn("仅记录为本轮选择", combined)
+        self.assertIn("不得据此推断长期喜好", combined)
+        self.assertIn("缩窄后续全量搜索", combined)
+
+    def test_current_policy_does_not_retain_a_one_off_change_note(self):
+        self.assertNotIn("本次只更新开头模块", self.editorial)
+
     def test_product_interest_is_distinct_from_source_attribution(self):
         self.assertIn("原始语境中的商品身份归属，与陌生观众从最终开头实际形成的观看兴趣分开判断", self.editorial)
         self.assertIn("目标商品名称不必出现在开头", self.editorial)
@@ -67,8 +109,8 @@ class OpeningMomentumPolicyTests(unittest.TestCase):
 
     def test_all_regression_scenarios_and_frozen_runtime_boundary(self):
         rows = [line for line in self.cases.splitlines() if line.startswith("| ") and line[2:4].isdigit()]
-        self.assertEqual(len(rows), 31)
-        for number in range(1, 32):
+        self.assertEqual(len(rows), 39)
+        for number in range(1, 40):
             self.assertIn(f"| {number:02d} |", self.cases)
         self.assertIn("不代表实际平台留存、观看时长或成交效果", self.cases)
         self.assertIn("不增加 Agent、语义轮次、日常工具或运行关口", self.editorial)
@@ -84,3 +126,4 @@ class OpeningMomentumPolicyTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -1,6 +1,6 @@
 # C2 Universal｜平台适配器接口（仅规格，不实现）
 
-状态：DESIGN ONLY｜适用于 C2 Universal Core 0.4.7 / Skill 0.4.79 及之后的平台适配。
+状态：DESIGN ONLY｜适用于 C2 Universal Core 0.4.7 / Skill 0.4.83 及之后的平台适配。
 
 ## 目标
 
@@ -79,3 +79,4 @@ confidence: host-provided | adapter-derived
 适配器应区分 FILE_UNREADABLE、INPUT_TRUNCATED、ENCODING_ERROR、INVALID_SRT、UNSUPPORTED_INPUT、VIDEO_UNAVAILABLE、TOOL_UNAVAILABLE。错误只影响对应能力；例如 Python 不可用不应阻止普通文本任务。
 
 降级顺序：原生 SRT → 逐条时长文本 → 保留原始编号/时长字段的普通纯文本 → 无法可靠读取时停止受影响部分并要求可验证文本来源。当前正式支持仍为 SRT 与逐条时长文本；适配器仅报告能力，不改变 Core 的职责和全局边界。
+

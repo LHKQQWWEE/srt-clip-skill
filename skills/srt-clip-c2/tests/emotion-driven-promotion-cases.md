@@ -23,3 +23,4 @@ These development cases protect the phase-two increment while preserving the exi
 | A selected opening has no matching emotional CTA in the source. | Do not invent one; continue with the complete body and a naturally supported ending. |
 | The user selected two opening candidates. | Each independent cut competes its own promotion against its own body context; do not share rejection results. |
 
+

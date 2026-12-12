@@ -51,12 +51,14 @@ class C2UniversalIntegrityTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         manifest = json.loads(read("references/runtime-manifest.json"))
         self.assertEqual((PLUGIN / "VERSION").read_text(encoding="utf-8").strip(), "0.4.7")
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.82")
-        self.assertEqual(plugin["version"], "0.4.82")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.83")
+        self.assertEqual(plugin["version"], "0.4.83")
         self.assertEqual(companion["version"], plugin["version"])
+        for relative in ("README.md", "START-HERE.md"):
+            self.assertIn("插件包与 Skill 版本：**0.4.83**", (PLUGIN / relative).read_text(encoding="utf-8"))
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.82")
-        self.assertIn("0.4.82", read("C2-Universal-Portable.md"))
+        self.assertEqual(manifest["skill_version"], "0.4.83")
+        self.assertIn("0.4.83", read("C2-Universal-Portable.md"))
 
     def test_plugin_identity_and_entry_prompts_remain_aligned(self):
         plugin = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))

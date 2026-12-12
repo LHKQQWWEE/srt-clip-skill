@@ -60,7 +60,9 @@ class SpecialUpgrade046Tests(unittest.TestCase):
             "2 1.0 这件绵 羊-毛混纺\n"
             "3 1.0 这个面料可以防静电\n"
             "4 1.0 羊绒花纱围巾\n"
-            "5 1.0 特殊纤维防起静电\n"
+            "5 1.0 特殊纤维防起静电\n",
+            "--material-compliance-gate",
+            "on",
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         report = json.loads(result.stdout)
@@ -80,6 +82,8 @@ class SpecialUpgrade046Tests(unittest.TestCase):
                     sys.executable,
                     str(GUARD),
                     str(source_path),
+                    "--material-compliance-gate",
+                    "on",
                     "--selected-ids",
                     "1,2",
                     "--final-text",
@@ -100,3 +104,4 @@ class SpecialUpgrade046Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

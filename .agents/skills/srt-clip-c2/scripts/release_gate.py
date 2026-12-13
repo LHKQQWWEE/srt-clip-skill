@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.90"
+EXPECTED_SKILL = "0.4.91"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -322,16 +322,19 @@ def assert_versions_and_generated_files() -> None:
     skill = (SKILL_ROOT / "VERSION").read_text(encoding="utf-8").strip()
     if core != EXPECTED_CORE or manifest.get("core_version") != core:
         raise ValueError("Core version and runtime manifest disagree")
-    if skill != EXPECTED_SKILL or plugin.get("version") != skill or companion.get("version") != skill:
+    if skill != EXPECTED_SKILL or plugin.get("version") != skill:
         raise ValueError("Skill/plugin versions disagree with the release target")
     if manifest.get("skill_version") != skill or summary.get("skill_version") != skill:
         raise ValueError("Runtime manifest or execution summary has a stale Skill version")
     if summary.get("core_version") != core:
         raise ValueError("Execution summary has a stale Core version")
-    if plugin.get("name") != companion.get("name") or plugin.get("skills") != companion.get("skills"):
-        raise ValueError("Plugin manifests disagree on identity or entry")
-    if plugin.get("extensions", {}).get("com.openai", {}).get("interface", {}).get("defaultPrompt") != companion.get("interface", {}).get("defaultPrompt"):
+    openai = plugin.get("extensions", {}).get("com.openai", {})
+    interface = openai.get("interface", {})
+    companion_interface = companion.get("interface", {})
+    if interface.get("defaultPrompt") != companion_interface.get("defaultPrompt"):
         raise ValueError("Plugin entry prompts disagree")
+    if openai.get("displayName") != companion.get("displayName") or openai.get("longDescription") != companion.get("longDescription"):
+        raise ValueError("Plugin companion presentation metadata disagrees")
 
     build_check = subprocess.run([sys.executable, str(SKILL_ROOT / "scripts/build_runtime.py"), "--check"], capture_output=True, text=True)
     if build_check.returncode:
@@ -470,12 +473,16 @@ def assert_semantic_surfaces() -> None:
         (editorial, "原始语境中的商品身份归属，与陌生观众从最终开头实际形成的观看兴趣分开判断", "editorial-policy.md"),
         (editorial, "不得用第 3 秒、第 5 秒或更晚的精彩内容倒推前 2 秒已有足够吸引力", "editorial-policy.md"),
         (editorial, "展示格式维持简洁列表", "editorial-policy.md"),
+        (editorial, "自动回退至模式一候选流程", "editorial-policy.md"),
+        (editorial, "序号不连续本身不构成异常", "editorial-policy.md"),
+        (editorial, "两类候选进入同一个现有候选池", "editorial-policy.md"),
+        (editorial, "方案标题直接标注一个主要开头类型", "editorial-policy.md"),
+        (editorial, "不得循环回退", "editorial-policy.md"),
         (selection, "每条从对应开头的完整连续语义单元开始", "clip-selection-policy.md"),
         (editorial, "不设固定公式、权重、评分、数量配额或最低候选数", "editorial-policy.md"),
         (selection, "不是必须找到或选择两个合格开头的配额", "clip-selection-policy.md"),
         (selection, "用户实际选择几个开头，分别生成几条独立完整成片", "clip-selection-policy.md"),
         (selection, "用户自主选择是未指定开头模式的交互关口", "clip-selection-policy.md"),
-        (selection, "定位成功后不再等待确认", "clip-selection-policy.md"),
         (selection, "默认两条视频是产出目标", "clip-selection-policy.md"),
         (selection, "每条成片先完整覆盖信息池内全部有效卖点", "clip-selection-policy.md"),
         (selection, "整条视频连贯性优先，整块动态排列板块之间的顺序", "clip-selection-policy.md"),

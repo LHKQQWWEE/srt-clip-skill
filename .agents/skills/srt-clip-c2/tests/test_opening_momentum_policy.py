@@ -70,13 +70,13 @@ class OpeningMomentumPolicyTests(unittest.TestCase):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, self.editorial)
 
-    def test_candidate_presentation_shows_a_flexible_entry_angle_label(self):
+    def test_candidate_title_shows_an_open_type_label(self):
         combined = self.editorial + self.contract + self.final_check
         for phrase in (
-            "入口角度",
-            "可并列多个",
-            "自拟自然语言标签",
-            "标签仅帮助看清切入点",
+            "方案标题直接标注一个主要开头类型",
+            "必要时加一个次要类型",
+            "类型名称根据完整语义及主要观看动力开放判断",
+            "类型不新增评分或第四问",
         ):
             with self.subTest(phrase=phrase):
                 self.assertIn(phrase, combined)

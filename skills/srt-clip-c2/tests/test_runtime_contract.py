@@ -34,8 +34,9 @@ class RuntimeContractTests(unittest.TestCase):
         self.assertLess(contract.index("建立完整信息池"), contract.index("等待用户明确选择1–3个开头"))
         self.assertLess(contract.index("等待用户选择商品"), contract.index("确认后才为所选商品生成开头候选"))
         self.assertIn("等待用户明确选择1–3个开头", contract)
-        self.assertIn("整条视频连贯性优先", contract)
-        self.assertIn("观看动力与购买价值递进", contract)
+        selection = read("references/clip-selection-policy.md")
+        self.assertIn("整条视频连贯性优先", selection)
+        self.assertIn("观看动力与购买价值递进", selection)
 
     def test_final_check_covers_actual_output_plans(self):
         final_check = read("references/final-check.md")
@@ -89,3 +90,4 @@ class RuntimeContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

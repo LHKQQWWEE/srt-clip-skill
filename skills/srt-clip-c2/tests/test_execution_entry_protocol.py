@@ -22,9 +22,10 @@ class EntryProtocolTests(unittest.TestCase):
         self.assertIn("摘要有效时直接复用", skill)
         self.assertIn("未指定开头", prompt)
         self.assertIn("已指定开头", prompt)
-        self.assertIn("无连续性风险时", prompt)
+        self.assertIn("一次性自动回退", prompt)
+        self.assertIn("候选标题标注主要开头类型", prompt)
         self.assertIn("跳过候选", prompt)
-        self.assertIn("跨已知商品/场景边界", prompt)
+        self.assertIn("商品归属", prompt)
         self.assertIn("自主选择", prompt)
         self.assertIn("共用成片编排", prompt)
         self.assertIn("写稿前完成重复表达竞争与首次容量优化", prompt)
@@ -51,11 +52,11 @@ class EntryProtocolTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         manifest = json.loads((ROOT / "references/runtime-manifest.json").read_text(encoding="utf-8"))
         self.assertEqual((PLUGIN / "VERSION").read_text(encoding="utf-8").strip(), "0.4.7")
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.90")
-        self.assertEqual(plugin["version"], "0.4.90")
-        self.assertEqual(companion["version"], plugin["version"])
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.91")
+        self.assertEqual(plugin["version"], "0.4.91")
+        self.assertEqual(companion["interface"]["defaultPrompt"], plugin["extensions"]["com.openai"]["interface"]["defaultPrompt"])
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.90")
+        self.assertEqual(manifest["skill_version"], "0.4.91")
 
 
 if __name__ == "__main__":

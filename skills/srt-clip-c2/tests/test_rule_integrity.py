@@ -51,25 +51,25 @@ class C2UniversalIntegrityTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         manifest = json.loads(read("references/runtime-manifest.json"))
         self.assertEqual((PLUGIN / "VERSION").read_text(encoding="utf-8").strip(), "0.4.7")
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.90")
-        self.assertEqual(plugin["version"], "0.4.90")
-        self.assertEqual(companion["version"], plugin["version"])
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.91")
+        self.assertEqual(plugin["version"], "0.4.91")
+        self.assertEqual(companion["interface"]["defaultPrompt"], plugin["extensions"]["com.openai"]["interface"]["defaultPrompt"])
         for relative in ("README.md", "START-HERE.md"):
-            self.assertIn("插件包与 Skill 版本：**0.4.90**", (PLUGIN / relative).read_text(encoding="utf-8"))
+            self.assertIn("插件包与 Skill 版本：**0.4.91**", (PLUGIN / relative).read_text(encoding="utf-8"))
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.90")
-        self.assertIn("0.4.90", read("C2-Universal-Portable.md"))
+        self.assertEqual(manifest["skill_version"], "0.4.91")
+        self.assertIn("0.4.91", read("C2-Universal-Portable.md"))
 
     def test_plugin_identity_and_entry_prompts_remain_aligned(self):
         plugin = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         prompt = plugin["extensions"]["com.openai"]["interface"]["defaultPrompt"]
         self.assertEqual(plugin["name"], "srt-clip-c2")
-        self.assertEqual(companion["name"], plugin["name"])
+        self.assertEqual(companion["displayName"], plugin["displayName"])
         self.assertEqual(plugin["skills"], "./skills")
-        self.assertEqual(companion["skills"], "./skills")
+        self.assertEqual(companion["interface"]["displayName"], plugin["extensions"]["com.openai"]["interface"]["displayName"])
         self.assertEqual(prompt, companion["interface"]["defaultPrompt"])
-        self.assertEqual(prompt, read("agents/openai.yaml").split("default_prompt: ", 1)[1].strip().strip('"'))
+        self.assertEqual(prompt, json.loads(read("agents/openai.yaml").split("default_prompt: ", 1)[1].strip()))
 
     def test_product_then_opening_choice_and_independent_full_cuts_are_current(self):
         contract = read("references/runtime-contract.md")

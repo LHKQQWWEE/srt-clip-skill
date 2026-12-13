@@ -37,7 +37,7 @@
     "references/product-knowledge-registry.md",
     "references/final-check.md"
   ],
-  "skill_version": "0.4.89",
+  "skill_version": "0.4.90",
   "summary_file": "references/execution-summary.json",
   "summary_files": [
     "references/commerce-advisory.md",
@@ -51,7 +51,7 @@
   ],
   "source_hashes": {
     "references/ai-first-constitution.md": "d6132d44f25e99e37ecab7c55178efa637bbec4e02f232013d8ea12d028250f5",
-    "references/runtime-contract.md": "eccba39050a211b99aba388b5b55939cdcae1d0f7e2e2c01a53afbf1bfa4b118",
+    "references/runtime-contract.md": "0812a9b0b2059afed94a47c981784195a08c18c2f2fb80c725a81cd8505a8c9a",
     "references/content-admission-policy.md": "559fd8c6bf7413fa9a84ae74585985d5ae12fbea9eb6888d1deb61b7afe5a249",
     "references/clip-selection-policy.md": "9c95a9c58deaa7147e6249cd83ca5a946dd992eb6c61a77d5a3d2117c57d7452",
     "references/global-rules.md": "20c3df732c53240bf040c7feff513ceb43f995cc2833d0e1768a8d7497903e09",
@@ -65,11 +65,11 @@
     "product-knowledge-packs/scarves.md": "5ff0f12fc66426909eabf8e86839ecf1f0781be34bea35c6c925b37d6dfe5183",
     "product-knowledge-packs/shoes.md": "2ff791e98e514e237ccf3d283d6465307bee52e725730c95ef50a192795d49f8",
     "product-knowledge-packs/womens-fashion.md": "d060d8b7c06903021905f7f1c0bad3f604f3814ad282e9872778ede97e12c911",
-    "agents/openai.yaml": "c05d00da30b9ae506b4e3160e8c7ab9b36ccc1eafb57d2ef8ef35aabe3b79050",
-    "../../plugin.json": "02c2a2915a79b41d528dc6603c178f77152fddacd8516c5ab4c9ecd936f546a0",
-    "../../.codex-plugin/plugin.json": "87959091a34a5525772f36a9c696180d53848130d30db7f850865999066287ec"
+    "agents/openai.yaml": "999864f817d72ff70ba0cc39124459b233c52f40fc9d9a876a9d86c41f9c5343",
+    "../../plugin.json": "06af97a57abb7aaf9e4bec7c1ae21edcb9de37e00eb95b20a17d6b48008b200a",
+    "../../.codex-plugin/plugin.json": "4a654040fba6e7588c9d0cf6064c40359cdddb13705564974e2ec6dcc028bd04"
   },
-  "runtime_sha256": "05a88a3502bcbc415cff2603f311d62c4beaa3015dd5906f50daddd4e2ed4f1e",
+  "runtime_sha256": "88a47868fea16972a069a9bb6bb73e1257a7bcb4323fdd51afd856d646f99ef7",
   "source_map": [
     {
       "rule_id": "SRC01.L0001",

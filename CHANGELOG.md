@@ -1,3 +1,10 @@
+## Skill / Plugin 0.4.87 / Core 0.4.7
+
+- Correct the continuity-risk exception: pause direct compilation and enter the normal opening-candidate stage.
+- Preserve the user-specified opening's exact subtitles, cue numbers, and internal order as one candidate; search other openings independently from the full target-product source.
+- Explicitly prohibit reordering the specified cues to manufacture a lower-jump candidate; wait for the user's choice before compiling.
+- Update continuity and specified-opening regression cases for the corrected behavior.
+
 ## Skill / Plugin 0.4.86 / Core 0.4.7
 
 - Add a continuity-risk exception for user-specified openings that require multiple large or reverse source jumps: report the source sequence, offer evidence-based alternatives, recommend one, and wait for the user's choice.

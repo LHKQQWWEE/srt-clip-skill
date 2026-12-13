@@ -61,18 +61,19 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
             "不展示候选、不推荐，也不等待二次选择",
         ):
             self.assertIn(phrase, self.editorial)
-        for phrase in (
-            "候选搜索",
-            "前2秒/前5秒审核",
-            "三问",
-            "其他质量评价",
-            "AI推荐",
-            "候选展示",
-            "二次选择",
-        ):
-            self.assertIn(phrase, self.contract)
-        self.assertIn("不再等待确认", self.selection)
-        self.assertIn("不得补做三问、开头质量评分或一般候选竞争", self.final_check)
+        self.assertIn("正常情况下跳过候选搜索、筛选、审核、推荐和二次选择", self.contract)
+        self.assertIn("不运行三问或其他开头质量评价", self.editorial)
+        self.assertIn("锁定指定内容并直接编排", self.selection)
+        self.assertIn("无风险的指定模式不做开头质量判断，直接锁定", self.final_check)
+
+    def test_continuity_risk_enters_candidates_without_reordering_the_specified_opening(self):
+        for source in (self.editorial, self.selection, self.contract, self.final_check):
+            self.assertIn("其他候选", source)
+        self.assertIn("暂停直接成片，进入正常的开头候选环节", self.editorial)
+        self.assertIn("指定开头的字幕序号和内部顺序必须原样保留", self.editorial)
+        self.assertIn("不得重排指定开头来制造低跳段候选", self.editorial)
+        self.assertIn("原指定版必须作为一个候选原样呈现", self.contract)
+        self.assertIn("OM-11", self.cases)
 
     def test_original_subtitle_location_and_lock_are_explicit(self):
         for phrase in (

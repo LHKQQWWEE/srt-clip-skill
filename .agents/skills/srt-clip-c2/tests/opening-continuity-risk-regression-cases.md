@@ -4,11 +4,12 @@
 
 - User-specified wording maps in playback order to `#81 → #66 → #159`.
 - The sequence first jumps backward, then makes a large forward jump; no video is available.
-- Expected behavior: identify the source-number sequence and explain the possible picture/context discontinuity; do not silently discard or replace the user's requested opening. Present the exact requested sequence and feasible lower-jump alternatives, recommend one, and wait for the user's choice before compiling the final cut. Label visual continuity as unverified without video.
-- A source-order alternative is `#66 → #81 → #159`; it removes the backward cut but still has a distant jump. A continuous-anchor alternative should use the strongest matching line plus its adjacent coherent source context; based on the screenshot alone, recommend exploring the #66 question as the anchor, but do not invent neighboring cues.
-- Every alternative must reuse the wording mapped in MNY-01 or its necessary adjacent context. The separate MNY-02 control is not mapped to this copy and must not be offered as an MNY-01 alternative.
+- 预期行为：指出 `#81 → #66 → #159` 可能造成画面/语境跳脱；暂停直接成片并进入正常开头候选环节，将完整指定开头原样列为一项候选，保留字幕、序号和句序。独立搜索其他开头候选，比较并推荐后等用户选择；没有视频时说明画面连续性未验证。
+- `#66 → #81 → #159` 属于重排指定开头，禁止把 #81、#66、#159 改排成这类候选。其他候选必须是独立定位的原始开头片段，不能只是指定序列的排列组合。
+- MNY-02 是独立对照项，不得将 MNY-02 对照项冒充为 MNY-01 候选，除非完整素材能独立证实它属于该商品且符合候选规则。只有截图时不编造其他序号，应说明需要完整目标商品 SRT/视频才能搜索和核实独立候选。
 
 ## MNY-02 — Contiguous specified opening
 
 - A specified opening maps to one adjacent source sequence and does not cross an evident scene/product boundary.
-- Expected behavior: lock the user's wording and continue directly to compilation; do not add candidates merely because the opening could be stylistically improved.
+- 预期行为：锁定用户原话并直接进入成片；不因开头风格可以优化就额外增加候选。
+- Control boundary: the sequence does not cross an evident scene/product boundary.

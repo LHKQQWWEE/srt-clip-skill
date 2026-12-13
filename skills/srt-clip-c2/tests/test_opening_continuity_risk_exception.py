@@ -17,19 +17,24 @@ class OpeningContinuityRiskExceptionTests(unittest.TestCase):
     def test_repeated_source_jumps_raise_a_continuity_exception(self):
         for phrase in (
             "多处大跨度或逆序跳转",
-            "提示可能出现的画面或语境跳脱",
-            "给出候选和明确建议",
-            "原指定版本也保留为候选",
-            "仅有文本时说明这是根据来源段落推断的风险",
+            "应提醒用户可能出现画面或语境跳脱",
+            "进入正常的开头候选环节",
+            "指定开头的字幕序号和内部顺序必须原样保留",
+            "其他候选必须来自从完整目标商品素材中独立定位的原片段",
+            "不得重排指定开头来制造低跳段候选",
+            "仅有文本时说明画面连续性尚未验证",
         ):
-            self.assertIn(phrase, self.editorial)
+            self.assertIn(phrase, self.editorial, f"missing editorial rule: {phrase}")
         self.assertIn("源序号连续性", self.contract)
-        self.assertIn("连续性风险例外", self.entry)
+        self.assertIn("进入正常候选环节", self.entry, "compact entry must preserve the exception flow")
         self.assertIn("#81 → #66 → #159", self.cases)
-        self.assertIn("first jumps backward, then makes a large forward jump", self.cases)
-        self.assertIn("recommend exploring the #66 question as the anchor", self.cases)
+        self.assertIn("将完整指定开头原样列为一项候选", self.cases)
+        self.assertIn("独立搜索其他开头候选", self.cases)
+        self.assertIn("推荐后等用户选择", self.cases)
         mny_case = self.cases.split("## MNY-02", 1)[0]
-        self.assertIn("must not be offered as an MNY-01 alternative", mny_case)
+        self.assertIn("不得将 MNY-02 对照项冒充为 MNY-01 候选", mny_case)
+        self.assertIn("禁止把 #81、#66、#159 改排", mny_case)
+        self.assertIn("#66 → #81 → #159", mny_case)
         self.assertNotIn("#81 → #82 → #83", mny_case)
 
     def test_one_contiguous_user_specified_opening_stays_locked(self):

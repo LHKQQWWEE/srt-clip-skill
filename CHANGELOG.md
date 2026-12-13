@@ -1,3 +1,8 @@
+## Skill / Plugin 0.4.84 / Core 0.4.7
+
+- Added context-aware opening intent recognition for a standalone product script that uniquely maps to the named target product. Preserved explicit review/reference/body and AI-selected-opening requests as separate paths.
+- Added regression coverage for the original #81–96 color-script case, unspecified openings, explicit alternate intent, and ambiguous source matches.
+
 ## Skill / Plugin 0.4.83 / Core 0.4.7
 
 - Expanded opening discovery with open-ended story, scene, identity, relationship, effect, sensory, decision-friction, convenience, contrast, curiosity, and product-feature examples. Added flexible entry-angle labels and prohibited inferring lasting preferences from a restricted candidate choice.

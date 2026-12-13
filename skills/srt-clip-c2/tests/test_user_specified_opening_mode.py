@@ -20,10 +20,18 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
 
     def test_explicit_intent_routes_without_a_mode_menu(self):
         self.assertIn("不展示模式菜单", self.editorial)
-        self.assertIn("用户只是提供、引用或讨论一段文案，没有要求把它用作开头时，不算指定", self.editorial)
+        self.assertIn("根据用户明示意图和输入结构自动确定模式", self.editorial)
+        self.assertIn("视为已指定开头，即使没有写“作为开头”", self.editorial)
+        self.assertIn("只有商品名和 SRT、没有单独提供口播文案", self.editorial)
         for example in ("指定第 35—38 条为开头", "用这段话作为开头"):
             self.assertIn(example, self.editorial)
-        self.assertIn("用户是否明确指定", self.entry)
+        self.assertIn("结合用户明示意图和输入结构识别开头模式", self.entry)
+
+    def test_inferred_opening_has_explicit_exclusions_and_ambiguity_handling(self):
+        for phrase in ("标注为参考、核对、改写或正文内容", "用户明确要求 AI 选择开头", "多个匹配来源或起止边界无法可靠判断", "不得转入模式一展示候选"):
+            self.assertIn(phrase, self.editorial)
+        self.assertIn("唯一连续字幕段", self.editorial)
+        self.assertIn("只询问解决定位歧义所需的信息并暂停成片", self.contract)
 
     def test_unspecified_mode_preserves_the_existing_choice_process(self):
         for source in (self.editorial, self.selection, self.contract):
@@ -85,7 +93,7 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
             "固定五部分交付",
         ):
             self.assertIn(phrase, self.selection + self.contract)
-        self.assertIn("同一套成片编排", self.entry)
+        self.assertIn("共用成片编排", self.entry)
 
     def test_counts_and_same_opening_multi_cut_boundary(self):
         self.assertIn("一个指定开头默认生成一条独立成片", self.selection)
@@ -93,6 +101,13 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
         self.assertIn("不新建视频裂变机制", self.selection)
         self.assertIn("#54「我自己特别喜欢这个打底」", self.cases)
         self.assertIn("#572→#575", self.cases)
+
+    def test_product_followed_by_unique_standalone_copy_routes_to_specified_mode(self):
+        self.assertIn("#81–96", self.cases)
+        self.assertIn("柔核桃", self.cases)
+        self.assertIn("没有“作为开头”字样", self.cases)
+        self.assertIn("直接锁定原字幕 #81–96", self.cases)
+        self.assertIn("仍执行商品归属、禁词和全片合规检查", self.cases)
 
     def test_plugin_entries_route_both_modes(self):
         plugin = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))
@@ -105,3 +120,4 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

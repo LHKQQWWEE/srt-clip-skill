@@ -22,9 +22,9 @@ class EntryProtocolTests(unittest.TestCase):
         self.assertIn("摘要有效时直接复用", skill)
         self.assertIn("未指定开头", prompt)
         self.assertIn("已指定开头", prompt)
-        self.assertIn("无明显源序跳段风险时", prompt)
+        self.assertIn("无连续性风险时", prompt)
         self.assertIn("跳过候选", prompt)
-        self.assertIn("进入正常候选", prompt)
+        self.assertIn("跨已知商品/场景边界", prompt)
         self.assertIn("自主选择", prompt)
         self.assertIn("共用成片编排", prompt)
         self.assertIn("写稿前完成重复表达竞争与首次容量优化", prompt)
@@ -51,11 +51,11 @@ class EntryProtocolTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         manifest = json.loads((ROOT / "references/runtime-manifest.json").read_text(encoding="utf-8"))
         self.assertEqual((PLUGIN / "VERSION").read_text(encoding="utf-8").strip(), "0.4.7")
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.88")
-        self.assertEqual(plugin["version"], "0.4.88")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.89")
+        self.assertEqual(plugin["version"], "0.4.89")
         self.assertEqual(companion["version"], plugin["version"])
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.88")
+        self.assertEqual(manifest["skill_version"], "0.4.89")
 
 
 if __name__ == "__main__":

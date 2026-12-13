@@ -25,7 +25,7 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
         self.assertIn("只有商品名和 SRT、没有单独提供口播文案", self.editorial)
         for example in ("指定第 35—38 条为开头", "用这段话作为开头"):
             self.assertIn(example, self.editorial)
-        self.assertIn("结合用户明示意图和输入结构识别开头模式", self.entry)
+        self.assertIn("按用户意图识别模式", self.entry)
 
     def test_follow_up_reference_resolves_the_prior_user_supplied_opening(self):
         for source in (self.editorial, self.contract, self.entry, self.cases):
@@ -63,7 +63,8 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
             "不展示候选、不推荐，也不等待二次选择",
         ):
             self.assertIn(phrase, mode_two)
-        self.assertIn("正常情况下跳过候选搜索、筛选、审核、推荐和二次选择", self.contract)
+        self.assertIn("未出现多处大跨度跳接、逆序跳转或跨已知商品/场景边界时", self.contract)
+        self.assertIn("出现上述风险时", self.contract)
         self.assertIn("不运行三问或其他开头质量评价", self.editorial)
         self.assertIn("锁定指定内容并直接编排", self.selection)
         self.assertIn("无风险的指定模式不做开头质量判断，直接锁定", self.final_check)
@@ -104,7 +105,7 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
             "固定五部分交付",
         ):
             self.assertIn(phrase, self.selection + self.contract)
-        self.assertIn("共用成片编排", self.entry)
+        self.assertIn("锁原序编排", self.entry)
 
     def test_counts_and_same_opening_multi_cut_boundary(self):
         self.assertIn("一个指定开头默认生成一条独立成片", self.selection)
@@ -123,7 +124,7 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         prompt = plugin["extensions"]["com.openai"]["interface"]["defaultPrompt"]
         self.assertEqual(prompt, companion["interface"]["defaultPrompt"])
-        for phrase in ("未指定开头", "已指定开头", "无明显源序跳段风险时", "跳过候选", "连续性风险", "进入正常候选", "共用成片编排"):
+        for phrase in ("未指定开头", "已指定开头", "无连续性风险时", "跳过候选", "跨已知商品/场景边界", "进候选", "共用成片编排"):
             self.assertIn(phrase, prompt)
 
 

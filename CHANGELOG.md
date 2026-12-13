@@ -1,3 +1,9 @@
+## Skill / Plugin 0.4.88 / Core 0.4.7
+
+- 统一指定开头的运行表述：只有未触发连续性风险时才直接锁定并跳过候选。
+- 出现多处大跨度/逆序跳段风险时，先提醒并暂停成片；指定字幕、真实序号和句序原样保留为一个候选，其他候选独立搜索，按正常规则筛选、比较、建议并等用户选择。
+- 同步运行入口、摘要、插件短提示、质量验收、回归用例和镜像，重建生成文件。
+
 ## Skill / Plugin 0.4.87 / Core 0.4.7
 
 - Correct the continuity-risk exception: pause direct compilation and enter the normal opening-candidate stage.

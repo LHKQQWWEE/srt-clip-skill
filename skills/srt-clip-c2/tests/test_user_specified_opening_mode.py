@@ -53,14 +53,16 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
         ):
             self.assertTrue(any(phrase in source for source in (self.editorial, self.selection, self.contract)))
 
-    def test_specified_mode_skips_every_opening_quality_and_choice_step(self):
+    def test_specified_mode_skips_quality_and_choice_only_without_continuity_risk(self):
+        mode_two = self.editorial.split("**模式二：用户已指定开头。**", 1)[1].split("**连续性风险例外：**", 1)[0]
+        self.assertIn("未触发下节连续性风险例外时", mode_two)
         for phrase in (
             "不搜索其他开头",
             "不筛选或比较候选",
             "不运行三问或其他开头质量评价",
             "不展示候选、不推荐，也不等待二次选择",
         ):
-            self.assertIn(phrase, self.editorial)
+            self.assertIn(phrase, mode_two)
         self.assertIn("正常情况下跳过候选搜索、筛选、审核、推荐和二次选择", self.contract)
         self.assertIn("不运行三问或其他开头质量评价", self.editorial)
         self.assertIn("锁定指定内容并直接编排", self.selection)
@@ -121,7 +123,7 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         prompt = plugin["extensions"]["com.openai"]["interface"]["defaultPrompt"]
         self.assertEqual(prompt, companion["interface"]["defaultPrompt"])
-        for phrase in ("未指定开头", "已指定开头", "跳过候选搜索", "连续性风险例外", "二次确认", "共用成片编排"):
+        for phrase in ("未指定开头", "已指定开头", "无明显源序跳段风险时", "跳过候选", "连续性风险", "进入正常候选", "共用成片编排"):
             self.assertIn(phrase, prompt)
 
 

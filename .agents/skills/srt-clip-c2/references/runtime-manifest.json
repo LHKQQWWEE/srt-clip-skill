@@ -37,7 +37,7 @@
     "references/product-knowledge-registry.md",
     "references/final-check.md"
   ],
-  "skill_version": "0.4.87",
+  "skill_version": "0.4.88",
   "summary_file": "references/execution-summary.json",
   "summary_files": [
     "references/commerce-advisory.md",
@@ -51,25 +51,25 @@
   ],
   "source_hashes": {
     "references/ai-first-constitution.md": "1d255b1d105fa92209e07c27e0d22588a392892b32582411c4e7e3d252469d38",
-    "references/runtime-contract.md": "9ff30062ca27e1b3bf04a64e7db03924156e65eb00862c4fa346060e2d47eb6a",
+    "references/runtime-contract.md": "b4f0a363d57b39c5e8dc79455b31a84c6b212ebac4961023f6e9bb35e7b878b5",
     "references/content-admission-policy.md": "559fd8c6bf7413fa9a84ae74585985d5ae12fbea9eb6888d1deb61b7afe5a249",
     "references/clip-selection-policy.md": "784871ee84e33ceca2a79e72f7c38440d0818e76958c740954d6540ffd060c6b",
     "references/global-rules.md": "20c3df732c53240bf040c7feff513ceb43f995cc2833d0e1768a8d7497903e09",
-    "references/editorial-policy.md": "fd5aedc5bf929ffb6092b6012f60bcbf9345860fbbd611df5a6b16e199007395",
+    "references/editorial-policy.md": "1de8955bf2b5899511412f962d7c25ddea9221058d7ca5576b17a6c7f7426082",
     "references/promotion-policy.md": "56bfaf35d3428f28bf9408ca10635ea6771f9416baa02ff545e0cee51edde645",
     "references/highlight-selection.md": "a0f180ff28b06b06a952a52dcce760a98a3f52a446b818beed42c9b9ec438266",
     "references/product-knowledge-registry.md": "c371319b19f0e659523bc04d0833eaf3e53b3dc7fa44e6fd1e01b3bf37f2a64d",
-    "references/final-check.md": "b008519d5c2af0954a2793e5c4e606f46585d46551db6c77b8142bb51e300557",
+    "references/final-check.md": "43085b230ba1e775813c0ffccf813d6a3567adcd99cfe169e7a1c5d535979614",
     "references/commerce-advisory.md": "09ea89fb1d8df83a4f2c47302fdae4da971b1630665045f829337afbc8259c5c",
-    "references/long-context-mode.md": "14b31d281ee1a962b13e112254fab3f6282fc30d2819413590148fb8cad1c119",
+    "references/long-context-mode.md": "1138daa5f89a50d227c0580e9aaf1af2b49d81f5fa147e44e65b13d84f302bdb",
     "product-knowledge-packs/scarves.md": "5ff0f12fc66426909eabf8e86839ecf1f0781be34bea35c6c925b37d6dfe5183",
     "product-knowledge-packs/shoes.md": "2ff791e98e514e237ccf3d283d6465307bee52e725730c95ef50a192795d49f8",
     "product-knowledge-packs/womens-fashion.md": "d060d8b7c06903021905f7f1c0bad3f604f3814ad282e9872778ede97e12c911",
-    "agents/openai.yaml": "302bdf661e1f5e7e11dd473a1824af31edf4a2bec26b201eed42174eb9554fea",
-    "../../plugin.json": "78f6b9d6727b9c51c78750524339c80d7509dfbfa0a7d57edef2f79588a0b721",
-    "../../.codex-plugin/plugin.json": "3278b7689bb2ede90cc35188a12a14f90ca6d1da00338993c934281ea5153c84"
+    "agents/openai.yaml": "1bff1eaeb8bdb3a02e7b1f93921309f957407144005b1eb8a33ace171b7060ed",
+    "../../plugin.json": "7a32f1a166fbb99aafea1212c31fc2a419dcf16404f5ac9d153068a0513de907",
+    "../../.codex-plugin/plugin.json": "a0ee4d993d525bebffa1864e2d46e1da65753d90adea5baca3cab2cba65ff1de"
   },
-  "runtime_sha256": "4aec0d32fa086a2aa4ca4a5d9c9299c2487413ddf2cca5e3c83cb402cc25f1ec",
+  "runtime_sha256": "ca00f79fbc68c5c4ae87139741ecfa9c7b68ea40bdcb3fec8d06ff738aecd5a2",
   "source_map": [
     {
       "rule_id": "SRC01.L0001",

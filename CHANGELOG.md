@@ -1,3 +1,9 @@
+## Skill / Plugin 0.4.85 / Core 0.4.7
+
+- Fix multi-turn opening references: “按我发的开头” now resolves the unique earlier user-provided script instead of reopening candidate selection.
+- Correct the real SRT regression mapping to #81–92 and #95–96, excluding unrequested cues #93–94.
+- Add cross-turn clarification rules and preserve existing C2 compilation, product attribution, compliance, and delivery behavior.
+
 ## Skill / Plugin 0.4.84 / Core 0.4.7
 
 - Added context-aware opening intent recognition for a standalone product script that uniquely maps to the named target product. Preserved explicit review/reference/body and AI-selected-opening requests as separate paths.

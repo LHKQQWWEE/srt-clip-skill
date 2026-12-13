@@ -27,6 +27,14 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
             self.assertIn(example, self.editorial)
         self.assertIn("结合用户明示意图和输入结构识别开头模式", self.entry)
 
+    def test_follow_up_reference_resolves_the_prior_user_supplied_opening(self):
+        for source in (self.editorial, self.contract, self.entry, self.cases):
+            self.assertIn("按我发的开头", source)
+        self.assertIn("唯一对应的用户口播", self.editorial)
+        self.assertIn("只询问必要指代信息并暂停，不转入模式一", self.editorial)
+        self.assertIn("#81–92、#95–96", self.cases)
+        self.assertIn("不纳入额外字幕 #93–94", self.cases)
+
     def test_inferred_opening_has_explicit_exclusions_and_ambiguity_handling(self):
         for phrase in ("标注为参考、核对、改写或正文内容", "用户明确要求 AI 选择开头", "多个匹配来源或起止边界无法可靠判断", "不得转入模式一展示候选"):
             self.assertIn(phrase, self.editorial)
@@ -103,11 +111,9 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
         self.assertIn("#572→#575", self.cases)
 
     def test_product_followed_by_unique_standalone_copy_routes_to_specified_mode(self):
-        self.assertIn("#81–96", self.cases)
-        self.assertIn("柔核桃", self.cases)
-        self.assertIn("没有“作为开头”字样", self.cases)
-        self.assertIn("直接锁定原字幕 #81–96", self.cases)
-        self.assertIn("仍执行商品归属、禁词和全片合规检查", self.cases)
+        self.assertIn("OM-10", self.cases)
+        self.assertIn("唯一连续字幕段", self.editorial)
+        self.assertIn("未标注为参考、核对、改写或正文内容", self.editorial)
 
     def test_plugin_entries_route_both_modes(self):
         plugin = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))

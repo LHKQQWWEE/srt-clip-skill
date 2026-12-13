@@ -1,4 +1,4 @@
-# SRT Clip C2 Universal · Core 0.4.7 · Plugin 0.4.84 Portable
+# SRT Clip C2 Universal · Core 0.4.7 · Plugin 0.4.85 Portable
 
 This portable file embeds the slim entry and one compiled runtime body. The commerce advisory guide, long-context rules, and product knowledge packs are included for portability and loaded only when their stated conditions apply. Developer-only update procedures, tests, and scripts are excluded; the runtime manifest and source-line map remain included for integrity and traceability.
 
@@ -6,7 +6,7 @@ This portable file embeds the slim entry and one compiled runtime body. The comm
 
 ## 执行摘要与版本校验协议（不定义高于规则源的新业务规则）
 
-【C2 Universal Core 0.4.7 / Skill 0.4.84】电商咨询按 SKILL.md 区分事实、推断、待核；重大工作流调整先给方案并等确认，时效问题查官方。SRT 按 SKILL.md、runtime-current.md 执行；准入见 content-admission-policy.md，观众按最终保留内容判断。多商品先确认目标，按用户明示意图和输入结构自动分流，不显示模式菜单。未指定开头：完整信息池后按 editorial-policy.md 全量识别开放角度（含故事/场景和新动机）并执行三问；自我代入/悬念不强制。开头前2秒和前5秒沿用同一倍速评估吸引力。候选标入口角度；本轮选择不作长期偏好、不缩窄后续搜索。记录三问，只展示有选择价值项，未通过/待核但仍有独立价值也可展示。AI只推荐一个（3/3中推荐），等待用户自主选择1–3个；不代选、不凑数/降标，成片数等于选择数。已指定开头（用户明确指定，或依输入结构可唯一定位）：C2成片任务中，明确目标商品后紧接商品名单独贴出的完整口播，如唯一匹配该商品的连续原始字幕，且未标注为参考、核对、改写、正文用途或要求另选开头，则视为已指定开头，即使未写“作为开头”。按原始序号或原话定位并锁定，跳过候选搜索、三问质量审核、推荐及二次确认；定位歧义仅问必要信息，不回候选流程；无法定位即停止。两模式只改变开头确定方式，共用成片编排：每条从完整开头开始，主体自然承接并覆盖有效卖点；写稿前完成重复表达竞争与首次容量优化，按真实素材动态排序、递进观看动力与购买价值。商品属性、体验、销量按原话、语境或已核画面归属，区分目标款、搭配品、整套穿搭及品类需求，重排后复核。促单按 promotion-policy.md 选完整原话，保留条件与事实，不堆叠、不造话术。全片统一按1.5倍速估算，90秒为目标，见 clip-selection-policy.md。保持AI-First、一AI一次分析一次终检、日常零Python、原插件入口和固定五部分；第一/三部分逐方案配对源/预计时长、第五部分序号对齐、促单分析放第三部分。材质专项 MATERIAL_COMPLIANCE_GATE 默认 OFF，仅明确授权时开启；OFF不代表平台审核通过。羽绒、鹅绒服、翡翠标题/话题限制及绝对化、质量、链接、交易规则独立执行。
+【C2 Universal Core 0.4.7 / Skill 0.4.85】电商咨询按 SKILL.md 区分事实、推断、待核；重大工作流调整先给方案并等确认，时效问题查官方。SRT 按 SKILL.md、runtime-current.md 执行；准入见 content-admission-policy.md，观众按最终保留内容判断。多商品先确认目标，按用户明示意图和输入结构自动分流，不显示模式菜单。未指定开头：完整信息池后按 editorial-policy.md 全量识别开放角度（含故事/场景和新动机）并执行三问；自我代入/悬念不强制。开头前2秒和前5秒沿用同一倍速评估吸引力。候选标入口角度；本轮选择不作长期偏好、不缩窄后续搜索。记录三问，只展示有选择价值项，未通过/待核但仍有独立价值也可展示。AI只推荐一个（3/3中推荐），等待用户自主选择1–3个；不代选、不凑数/降标，成片数等于选择数。已指定开头（用户明示/后续说“按我发的开头”，或商品名后独立口播唯一匹配连续字幕）：未标注参考、核对、改写、正文或另选，即视为指定；即使没写“作为开头”。按原话/序号锁定，跳过候选搜索、三问、推荐和二次确认；定位歧义只问必要信息，不回候选，无法定位即停。两模式只改变开头确定方式，共用成片编排：每条从完整开头开始，主体自然承接并覆盖有效卖点；写稿前完成重复表达竞争与首次容量优化，按真实素材动态排序、递进观看动力与购买价值。商品属性、体验、销量按原话、语境或已核画面归属，区分目标款、搭配品、整套穿搭及品类需求，重排后复核。促单按 promotion-policy.md 选完整原话，保留条件与事实，不堆叠、不造话术。全片统一按1.5倍速估算，90秒为目标，见 clip-selection-policy.md。保持AI-First、一AI一次分析一次终检、日常零Python、原插件入口和固定五部分；第一/三部分逐方案配对源/预计时长、第五部分序号对齐、促单分析放第三部分。材质专项 MATERIAL_COMPLIANCE_GATE 默认 OFF，仅明确授权时开启；OFF不代表平台审核通过。羽绒、鹅绒服、翡翠标题/话题限制及绝对化、质量、链接、交易规则独立执行。
 
 ---
 
@@ -19,7 +19,7 @@ description: "Use when discussing Douyin e-commerce growth or selling advice (�
 
 # SRT Clip C2 Universal Core 0.4.7｜运行入口
 
-Skill 版本：**0.4.84**。
+Skill 版本：**0.4.85**。
 
 ## 电商咨询路由
 
@@ -37,7 +37,7 @@ Skill 版本：**0.4.84**。
 
 任务边界按当前运行正文执行：原话、序号、商品归属、正式禁词和风险边界；全卖点覆盖、动态结构、促单位置、逐条终检、固定五部分与 AI-First。材质专项唯一状态 `MATERIAL_COMPLIANCE_GATE` 默认 OFF，用户明确授权或明确要求材质审核时才按任务范围 ON；OFF 不代表平台通过。绝对化按语境判断；不易起球放行，疑似 ASR 只提示。时长、板块和成片遵循 `references/clip-selection-policy.md`；促单遵循 `references/promotion-policy.md`；交付前复扫并核序号。
 
-结合用户明示意图和输入结构识别开头模式，详见 `references/editorial-policy.md`。C2成片任务中，明确商品后紧接的独立完整口播若唯一匹配该商品的连续原字幕，且未标注参考、核对、改写、正文或另选，即视为已指定。只有商品名和SRT、无独立口播，或明确要求AI选开头时按未指定处理。未指定时按原流程筛选、三问、推荐并由用户选择，不代选。已指定时锁定原字幕并置于开头，跳过候选、审核、推荐和二次确认，进入共用成片编排；有定位歧义仅问必要信息，无法定位即停止。原话顺序、商品归属、全片合规和成片数量照旧。
+结合用户明示意图和输入结构识别开头模式，详见 `references/editorial-policy.md`。后续说“按我发的开头”等，回溯唯一前置口播；定位歧义只问必要信息，不回候选。成片中，明确商品后紧接的完整口播若唯一匹配该商品连续原字幕，且未标注参考、核对、改写、正文或另选，即视为已指定。只有商品名和SRT、无独立口播，或明确要求AI选开头时按未指定。未指定按原流程筛选、三问、推荐，由用户选择，不代选。指定时锁定原字幕至开头，跳过候选、审核、推荐、二次确认，进入共用成片编排；其余按原规则。
 
 同一 AI 一次语义分析、一次终检；工具仅作可选机械辅助。不得新增 Agent、语义轮次或普通任务环境门槛。
 
@@ -67,35 +67,35 @@ Skill 版本：**0.4.84**。
 
 {
   "schema_version": 1,
-  "skill_version": "0.4.84",
+  "skill_version": "0.4.85",
   "core_version": "0.4.7",
   "hash_algorithm": "sha256-lf-normalized-v1",
-  "manifest_sha256": "d410792e48fe1a4aa076b96e704f81972cfc84a72e1efcd65042692c1bde6ca1",
+  "manifest_sha256": "aa00914ba55361e7c69c0ebdf1b8b9c46f03db56a8456add79ea6c0de69affa6",
   "rule_hashes": {
-    "VERSION": "32de9adf45a0351e3c1f4543238a77ece5b4cd18394e1e0743f62daed5b76d9c",
-    "SKILL.md": "c4dd231464d7958493943e6eebaf152fb4203d434751a95339d2d0a1e8311be3",
+    "VERSION": "c0e56ac814b568c0ff73d6b416d87fb66cec963ae3eec1443daf8cb2d830eeb5",
+    "SKILL.md": "6601c561c17fc998acee0df36e5789629b3b4c191ef0a34cebcf3c2fe7fe70ff",
     "references/ai-first-constitution.md": "314865f6667903fe7f3043a252613d057c3b8780ed92a26126c71eadbe0d76b4",
-    "references/runtime-contract.md": "8da3543411c089e52997ce43171737b51b2e95cba1893c92b98e006bc5e19c96",
+    "references/runtime-contract.md": "43d96ce88f4e8a4be865e7739088655469dc9f66c1d7e7fe87173dcd9eb12274",
     "references/content-admission-policy.md": "559fd8c6bf7413fa9a84ae74585985d5ae12fbea9eb6888d1deb61b7afe5a249",
     "references/clip-selection-policy.md": "db435f14320a527b006dbc4e5b32924a29e2ce8fb9e8c6e30cc05ca25c6ae7f9",
     "references/global-rules.md": "20c3df732c53240bf040c7feff513ceb43f995cc2833d0e1768a8d7497903e09",
-    "references/editorial-policy.md": "2e30053dfc2621c552611f36ba6eb9f6db3e3712e7c87dc646043d382afa0cf7",
+    "references/editorial-policy.md": "5c10fab00dd30b07a95415dc1ab27f7a739fae28f59ed1dda9d9ef3a7a9e1985",
     "references/promotion-policy.md": "56bfaf35d3428f28bf9408ca10635ea6771f9416baa02ff545e0cee51edde645",
     "references/highlight-selection.md": "a0f180ff28b06b06a952a52dcce760a98a3f52a446b818beed42c9b9ec438266",
     "references/product-knowledge-registry.md": "c371319b19f0e659523bc04d0833eaf3e53b3dc7fa44e6fd1e01b3bf37f2a64d",
     "references/final-check.md": "f4f4ec70f5c2767830b95da7918ac4ad2be44a7e0bd8ac1bc2d97e27a2490a90",
-    "references/runtime-current.md": "fcf2781326e639a9d0d513503a6f2c84a0cc41558b51fe717c98c144628dbe94",
+    "references/runtime-current.md": "bd9f0a9a6422660e42de783b81406f92e9d23c09069ee5085c51b34cc3418504",
     "references/commerce-advisory.md": "09ea89fb1d8df83a4f2c47302fdae4da971b1630665045f829337afbc8259c5c",
     "references/long-context-mode.md": "fc08922f2c4d13cc1527cd35294a552f523e4890c43c9479dcc8c4204a330ca1",
     "product-knowledge-packs/scarves.md": "5ff0f12fc66426909eabf8e86839ecf1f0781be34bea35c6c925b37d6dfe5183",
     "product-knowledge-packs/shoes.md": "2ff791e98e514e237ccf3d283d6465307bee52e725730c95ef50a192795d49f8",
     "product-knowledge-packs/womens-fashion.md": "d060d8b7c06903021905f7f1c0bad3f604f3814ad282e9872778ede97e12c911",
-    "agents/openai.yaml": "a9e2834825582d2b9e96260abfa548d316eeebd35e016a2135c3871f39cd1a2f",
-    "../../plugin.json": "080a1edd4176d8dd117fafdf90d9cfa18d5581eba3a05d08ef78514e3efea9bc",
-    "../../.codex-plugin/plugin.json": "8dd8ca5946fcf2ceeb2677efa41b3a6f2597e029c5b24256a55162700a328c17"
+    "agents/openai.yaml": "2474b7113faaa885b4a2f375202141135edd31020d50a3f1c2676f273db57558",
+    "../../plugin.json": "743bdead8066b073296bb7dda54ad96fb96d15cc4f1fa18b1e7a37a84f26ac22",
+    "../../.codex-plugin/plugin.json": "33261cf670a66279338f473096b179b3754300eeb9cb9e97258eb3f5215d182d"
   },
-  "summary": "C2 Skill 0.4.84 / Core 0.4.7. Opening routing uses stated intent and message structure. In a C2 clip task, a named target product followed by a standalone complete product script is treated as the selected opening when it uniquely maps to a contiguous target-product subtitle segment and the user has not marked it as reference, proofreading, rewrite, body copy, or asked for another opening. Product plus SRT alone remains unspecified. Explicit alternate intent takes priority, and ambiguous source or boundaries require only the clarification needed to locate the passage.\n\nC2 Skill 0.4.84 / Core 0.4.7. In unspecified-opening mode, after reading the complete target-product window, discover entry angles from an open, non-ranked set: stories, memory and future regret; concrete life scenes, occasions and social interactions; identity, relationships and reactions; pain and decision friction; wearing/use results, visible actions and sensory experience; convenience and effort saved; contrast, surprise, reframe and genuine curiosity; and concrete product features when they create real viewer interest. These are examples only: angles may overlap or be newly named, with no quota, weight, priority or automatic pass. Show each viable candidate with a brief open “入口角度” label when it can be stated reliably, its exact quote and source numbers, estimated duration, three-question status, and one AI recommendation.\n\nQ1 uses actual planned playback in the first two seconds and the first/second-line relationship; self-insertion is optional, and later content cannot rescue a weak opening. Q2 checks the first five seconds and the complete minimal hook; real story or scene payoff, emotional/sensory change, visual/action evidence, or practical value may sustain interest without a mandatory new hook or suspense. Q3 requires independence from removed prior context, not a product name or completed pitch in the first line; check viewer expectation, connection to the target product/result/need, and real later fulfillment, with decisive unverified visual support marked pending. A choice from a finite candidate list records this round only; do not infer lasting preference or narrow future discovery unless the user explicitly states a durable preference. All other hard constraints remain unchanged.",
-  "summary_sha256": "b7817fa33d43614b652f513eeb9142ea1dd7d119e5418b241e9a3b2c49135eae"
+  "summary": "C2 Skill 0.4.85 / Core 0.4.7. Opening routing uses stated intent and message structure. A follow-up such as “按我发的开头” resolves to the unique earlier user-provided script; if ambiguous, ask only for the locator detail needed and do not reopen candidate selection. In a C2 clip task, a named target product followed by a standalone complete product script is treated as the selected opening when it uniquely maps to a contiguous target-product subtitle segment and the user has not marked it as reference, proofreading, rewrite, body copy, or asked for another opening. Product plus SRT alone remains unspecified. Explicit alternate intent takes priority, and ambiguous source or boundaries require only the clarification needed to locate the passage.\n\nC2 Skill 0.4.85 / Core 0.4.7. In unspecified-opening mode, after reading the complete target-product window, discover entry angles from an open, non-ranked set: stories, memory and future regret; concrete life scenes, occasions and social interactions; identity, relationships and reactions; pain and decision friction; wearing/use results, visible actions and sensory experience; convenience and effort saved; contrast, surprise, reframe and genuine curiosity; and concrete product features when they create real viewer interest. These are examples only: angles may overlap or be newly named, with no quota, weight, priority or automatic pass. Show each viable candidate with a brief open “入口角度” label when it can be stated reliably, its exact quote and source numbers, estimated duration, three-question status, and one AI recommendation.\n\nQ1 uses actual planned playback in the first two seconds and the first/second-line relationship; self-insertion is optional, and later content cannot rescue a weak opening. Q2 checks the first five seconds and the complete minimal hook; real story or scene payoff, emotional/sensory change, visual/action evidence, or practical value may sustain interest without a mandatory new hook or suspense. Q3 requires independence from removed prior context, not a product name or completed pitch in the first line; check viewer expectation, connection to the target product/result/need, and real later fulfillment, with decisive unverified visual support marked pending. A choice from a finite candidate list records this round only; do not infer lasting preference or narrow future discovery unless the user explicitly states a durable preference. All other hard constraints remain unchanged.",
+  "summary_sha256": "fa68bde945973522ca12f2c6c7334d0b3e84d0792c061e7273ca8422637355e5"
 }
 
 ## Embedded source: references/runtime-manifest.json
@@ -139,7 +139,7 @@ Skill 版本：**0.4.84**。
     "references/product-knowledge-registry.md",
     "references/final-check.md"
   ],
-  "skill_version": "0.4.84",
+  "skill_version": "0.4.85",
   "summary_file": "references/execution-summary.json",
   "summary_files": [
     "references/commerce-advisory.md",
@@ -153,11 +153,11 @@ Skill 版本：**0.4.84**。
   ],
   "source_hashes": {
     "references/ai-first-constitution.md": "314865f6667903fe7f3043a252613d057c3b8780ed92a26126c71eadbe0d76b4",
-    "references/runtime-contract.md": "8da3543411c089e52997ce43171737b51b2e95cba1893c92b98e006bc5e19c96",
+    "references/runtime-contract.md": "43d96ce88f4e8a4be865e7739088655469dc9f66c1d7e7fe87173dcd9eb12274",
     "references/content-admission-policy.md": "559fd8c6bf7413fa9a84ae74585985d5ae12fbea9eb6888d1deb61b7afe5a249",
     "references/clip-selection-policy.md": "db435f14320a527b006dbc4e5b32924a29e2ce8fb9e8c6e30cc05ca25c6ae7f9",
     "references/global-rules.md": "20c3df732c53240bf040c7feff513ceb43f995cc2833d0e1768a8d7497903e09",
-    "references/editorial-policy.md": "2e30053dfc2621c552611f36ba6eb9f6db3e3712e7c87dc646043d382afa0cf7",
+    "references/editorial-policy.md": "5c10fab00dd30b07a95415dc1ab27f7a739fae28f59ed1dda9d9ef3a7a9e1985",
     "references/promotion-policy.md": "56bfaf35d3428f28bf9408ca10635ea6771f9416baa02ff545e0cee51edde645",
     "references/highlight-selection.md": "a0f180ff28b06b06a952a52dcce760a98a3f52a446b818beed42c9b9ec438266",
     "references/product-knowledge-registry.md": "c371319b19f0e659523bc04d0833eaf3e53b3dc7fa44e6fd1e01b3bf37f2a64d",
@@ -167,11 +167,11 @@ Skill 版本：**0.4.84**。
     "product-knowledge-packs/scarves.md": "5ff0f12fc66426909eabf8e86839ecf1f0781be34bea35c6c925b37d6dfe5183",
     "product-knowledge-packs/shoes.md": "2ff791e98e514e237ccf3d283d6465307bee52e725730c95ef50a192795d49f8",
     "product-knowledge-packs/womens-fashion.md": "d060d8b7c06903021905f7f1c0bad3f604f3814ad282e9872778ede97e12c911",
-    "agents/openai.yaml": "a9e2834825582d2b9e96260abfa548d316eeebd35e016a2135c3871f39cd1a2f",
-    "../../plugin.json": "080a1edd4176d8dd117fafdf90d9cfa18d5581eba3a05d08ef78514e3efea9bc",
-    "../../.codex-plugin/plugin.json": "8dd8ca5946fcf2ceeb2677efa41b3a6f2597e029c5b24256a55162700a328c17"
+    "agents/openai.yaml": "2474b7113faaa885b4a2f375202141135edd31020d50a3f1c2676f273db57558",
+    "../../plugin.json": "743bdead8066b073296bb7dda54ad96fb96d15cc4f1fa18b1e7a37a84f26ac22",
+    "../../.codex-plugin/plugin.json": "33261cf670a66279338f473096b179b3754300eeb9cb9e97258eb3f5215d182d"
   },
-  "runtime_sha256": "fcf2781326e639a9d0d513503a6f2c84a0cc41558b51fe717c98c144628dbe94",
+  "runtime_sha256": "bd9f0a9a6422660e42de783b81406f92e9d23c09069ee5085c51b34cc3418504",
   "source_map": [
     {
       "rule_id": "SRC01.L0001",
@@ -3441,7 +3441,7 @@ Skill 版本：**0.4.84**。
 
 ## Embedded source: references/runtime-current.md
 
-# C2 Universal Core 0.4.7 / Skill 0.4.84｜唯一运行规则正文
+# C2 Universal Core 0.4.7 / Skill 0.4.85｜唯一运行规则正文
 
 本文件为构建生成的日常运行正文。其下各权威源文件按原文收录；不要手工编辑本文件。
 源文件 → 规则行 ID → 本文件源章节及行号的完整映射见同目录 `runtime-manifest.json`。
@@ -3508,11 +3508,11 @@ AI 负责商品识别与切换、指代、归属、卖点与购买价值、重�
 
 # C2 Universal 0.4.7｜运行契约
 
-本文件定义唯一运行入口、素材读取边界、单次语义分析的资料复用方式和固定交付格式，遵循 AI-First 单 AI 架构。商品事实与全局硬规则优先。动态购买决策、全片观看动力及主体末尾价值承接按 `references/editorial-policy.md`；开头按用户明确指令自动分流：未指定时由 AI 筛选、审核并推荐，用户自主选择；已指定且定位成功时直接锁定并进入共用编排。正式禁词、促单、时长与质量判定仍按各自权威规则执行，不增加额外交互关口。
+本文件定义唯一运行入口、素材读取边界、单次语义分析的资料复用方式和固定交付格式，遵循 AI-First 单 AI 架构。商品事实与全局硬规则优先。动态购买决策、全片观看动力及主体末尾价值承接按 `references/editorial-policy.md`；开头按明示指令和输入结构分流。用户后续说“按我发的开头”等指回前文时，回溯并锁定唯一对应的先前口播；定位不唯一仅询问必要信息，不回候选流程。未指定时由 AI 筛选、审核并推荐，用户自主选择；已指定且定位成功时直接锁定并进入共用编排。正式禁词、促单、时长与质量判定仍按各自权威规则执行，不增加额外交互关口。
 
 ## 入口、版本与输入
 
-- 当前唯一业务内核为 Core `0.4.7`、Skill `0.4.84`。唯一触发词为 `srt文案`、`srt切片文案`、`str文案`、`C2完整精简版`；通用词 `切片文案` 不触发 C2。
+- 当前唯一业务内核为 Core `0.4.7`、Skill `0.4.85`。唯一触发词为 `srt文案`、`srt切片文案`、`str文案`、`C2完整精简版`；通用词 `切片文案` 不触发 C2。
 - 正式输入为 SRT 或逐条时长文本。只有 MP4 时请用户提供文本；同时提供 SRT/MP4 时按文本剪辑，不声称已核验未查看的画面或原声，不伪造字幕、序号或时间。
 - B 商品识别判定顺序为：先识别当前字幕 -> 查看必要前后文 -> 主商品/独立讲解商品/搭配辅助/仅提及/归属待定 -> 商品切换及关联关系。使用必要相邻原始字幕确认商品身份、代词指向和关联；当前句不能确定时先看必要前后文，上下文可确认则归属，上下文仍不能确认则归属待定，禁止猜测。
 - 上下文核对后仍按现有类别归类为主商品、独立讲解商品、搭配辅助或归属待定；仅提及单独标注，不据此猜测身份。
@@ -3772,7 +3772,7 @@ B 商品识别可以读取完整原始 SRT 和必要前后文，供 AI 识别主
 
 ### 双模式入口与适用边界
 
-在既有执行入口内，根据用户明示意图和输入结构自动确定模式；不展示模式菜单，也不要求用户确认模式。明确说“用这段话作为开头”“固定这段字幕”“指定第 35—38 条为开头”等意思时进入模式二。C2 成片任务中，用户明确目标商品后，紧接商品名单独提供一段完整商品口播，未标注为参考、核对、改写或正文内容，也未要求另外筛选开头，并且文案能可靠匹配到该商品窗口中的唯一连续字幕段时，视为已指定开头，即使没有写“作为开头”。只有商品名和 SRT、没有单独提供口播文案，或用户明确要求 AI 选择开头时，仍进入模式一。用户明确要求仅核对、改写或将文案用于主体时，按该用途处理，不据此锁定开头。符合默认指定条件但有多个匹配来源或起止边界无法可靠判断时，只询问解决定位歧义所需的信息并暂停成片；不得转入模式一展示候选。
+在既有执行入口内，根据用户明示意图和输入结构自动确定模式；不展示模式菜单，也不要求用户确认模式。明确说“用这段话作为开头”“固定这段字幕”“指定第 35—38 条为开头”等意思时进入模式二。用户在后续消息说“按我发的开头”“用前面那段开头”等指回此前文案时，回溯并锁定对话中唯一对应的用户口播；无法唯一定位时，只询问必要指代信息并暂停，不转入模式一。C2 成片任务中，用户明确目标商品后，紧接商品名单独提供一段完整商品口播，未标注为参考、核对、改写或正文内容，也未要求另外筛选开头，并且文案能可靠匹配到该商品窗口中的唯一连续字幕段时，视为已指定开头，即使没有写“作为开头”。只有商品名和 SRT、没有单独提供口播文案，或用户明确要求 AI 选择开头时，仍进入模式一。用户明确要求仅核对、改写或将文案用于主体时，按该用途处理，不据此锁定开头。符合默认指定条件但有多个匹配来源或起止边界无法可靠判断时，只询问解决定位歧义所需的信息并暂停成片；不得转入模式一展示候选。
 
 **模式一：用户未指定开头。**本节后续关于候选搜索、开头价值判断、最小充分钩子、前 2 秒与前 5 秒判断、三问、竞争、AI 推荐、候选展示及等待用户选择的规则，仅适用于模式一，且完整沿用既有规则。AI 只筛选、审核、比较和推荐；最终由用户选择。
 

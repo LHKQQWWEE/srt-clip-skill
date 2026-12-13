@@ -1,3 +1,9 @@
+## Skill / Plugin 0.4.86 / Core 0.4.7
+
+- Add a continuity-risk exception for user-specified openings that require multiple large or reverse source jumps: report the source sequence, offer evidence-based alternatives, recommend one, and wait for the user's choice.
+- Keep ordinary specified openings directly locked; subtitle line breaks and isolated small gaps do not trigger the exception. Text-only inputs report possible visual discontinuity without claiming video verification.
+- Add Manhattan Night regression coverage for #81 → #66 → #159 and a contiguous-opening control.
+
 ## Skill / Plugin 0.4.85 / Core 0.4.7
 
 - Fix multi-turn opening references: “按我发的开头” now resolves the unique earlier user-provided script instead of reopening candidate selection.

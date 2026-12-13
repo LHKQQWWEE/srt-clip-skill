@@ -72,7 +72,7 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
         ):
             self.assertIn(phrase, self.contract)
         self.assertIn("不再等待确认", self.selection)
-        self.assertIn("不得在终检中补做三问、质量评分、候选竞争或推荐", self.final_check)
+        self.assertIn("不得补做三问、开头质量评分或一般候选竞争", self.final_check)
 
     def test_original_subtitle_location_and_lock_are_explicit(self):
         for phrase in (
@@ -83,7 +83,7 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
             "标点、空格或不影响定位的合理转写差异",
             "不得虚构序号",
             "不得转入模式一",
-            "完整保留指定字幕",
+            "完整保留用户最终选定的字幕",
             "用户给出的内部顺序",
         ):
             self.assertIn(phrase, self.editorial)
@@ -120,7 +120,7 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         prompt = plugin["extensions"]["com.openai"]["interface"]["defaultPrompt"]
         self.assertEqual(prompt, companion["interface"]["defaultPrompt"])
-        for phrase in ("未指定开头", "已指定开头", "跳过候选搜索", "二次确认", "共用成片编排"):
+        for phrase in ("未指定开头", "已指定开头", "跳过候选搜索", "连续性风险例外", "二次确认", "共用成片编排"):
             self.assertIn(phrase, prompt)
 
 

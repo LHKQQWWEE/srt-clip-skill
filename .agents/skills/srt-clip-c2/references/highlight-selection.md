@@ -44,3 +44,4 @@
 ## 停止条件
 
 停止条件与每条方案的覆盖判定遵循 `references/clip-selection-policy.md`；核心角度或主题顺序本身不改变有效性判断。
+

@@ -52,11 +52,11 @@ class EntryProtocolTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         manifest = json.loads((ROOT / "references/runtime-manifest.json").read_text(encoding="utf-8"))
         self.assertEqual((PLUGIN / "VERSION").read_text(encoding="utf-8").strip(), "0.4.7")
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.91")
-        self.assertEqual(plugin["version"], "0.4.91")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.92")
+        self.assertEqual(plugin["version"], "0.4.92")
         self.assertEqual(companion["interface"]["defaultPrompt"], plugin["extensions"]["com.openai"]["interface"]["defaultPrompt"])
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.91")
+        self.assertEqual(manifest["skill_version"], "0.4.92")
 
 
 if __name__ == "__main__":

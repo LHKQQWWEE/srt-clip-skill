@@ -51,14 +51,14 @@ class C2UniversalIntegrityTests(unittest.TestCase):
         companion = json.loads((PLUGIN / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
         manifest = json.loads(read("references/runtime-manifest.json"))
         self.assertEqual((PLUGIN / "VERSION").read_text(encoding="utf-8").strip(), "0.4.7")
-        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.91")
-        self.assertEqual(plugin["version"], "0.4.91")
+        self.assertEqual((ROOT / "VERSION").read_text(encoding="utf-8").strip(), "0.4.92")
+        self.assertEqual(plugin["version"], "0.4.92")
         self.assertEqual(companion["interface"]["defaultPrompt"], plugin["extensions"]["com.openai"]["interface"]["defaultPrompt"])
         for relative in ("README.md", "START-HERE.md"):
-            self.assertIn("插件包与 Skill 版本：**0.4.91**", (PLUGIN / relative).read_text(encoding="utf-8"))
+            self.assertIn("插件包与 Skill 版本：**0.4.92**", (PLUGIN / relative).read_text(encoding="utf-8"))
         self.assertEqual(manifest["core_version"], "0.4.7")
-        self.assertEqual(manifest["skill_version"], "0.4.91")
-        self.assertIn("0.4.91", read("C2-Universal-Portable.md"))
+        self.assertEqual(manifest["skill_version"], "0.4.92")
+        self.assertIn("0.4.92", read("C2-Universal-Portable.md"))
 
     def test_plugin_identity_and_entry_prompts_remain_aligned(self):
         plugin = json.loads((PLUGIN / "plugin.json").read_text(encoding="utf-8"))

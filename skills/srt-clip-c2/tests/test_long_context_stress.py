@@ -78,6 +78,9 @@ class LongContextStress(unittest.TestCase):
         self.assertIn("跨窗口重复表达", long_context)
         self.assertIn("全局竞争", long_context)
         self.assertIn("用户明确选择 1–3 个", long_context)
+        self.assertIn("指定开头模式、连续性判断、来源匹配、异常回退", long_context)
+        self.assertIn("唯一遵循 `references/editorial-policy.md`", long_context)
+        self.assertNotIn("原指定字幕、序号、句序原样保留为一项候选", long_context)
         self.assertIn("写出正文前完成首次容量规划", policy)
         self.assertIn("90 秒是有效信息密度目标", policy)
         self.assertIn("超过 100 秒须逐条复核", policy)
@@ -118,3 +121,4 @@ class LongContextStress(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

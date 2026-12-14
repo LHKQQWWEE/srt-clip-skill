@@ -17,3 +17,4 @@
 | VM-11 日常运行边界 | 编排或终检需要判断观看动力 | 仍由一个 AI 在一次语义分析和一次终检中完成；无新增 Agent、模型轮次、工具、评分或交付部分。 |
 
 边界用例不改变 `references/promotion-policy.md`、`references/clip-selection-policy.md`、正式词库、固定五部分交付及其他现有权威规则。
+

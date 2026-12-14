@@ -54,3 +54,4 @@ def sync_mirror(source: Path = CANONICAL, destination: Path = MIRROR) -> int:
 if __name__ == "__main__":
     count = sync_mirror()
     print(f"synced {count} files: {CANONICAL} -> {MIRROR}")
+

@@ -16,6 +16,7 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
         cls.contract = (ROOT / "references/runtime-contract.md").read_text(encoding="utf-8")
         cls.final_check = (ROOT / "references/final-check.md").read_text(encoding="utf-8")
         cls.entry = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        cls.long_context = (ROOT / "references/long-context-mode.md").read_text(encoding="utf-8")
         cls.cases = (ROOT / "tests/user-specified-opening-mode-regression-cases.md").read_text(encoding="utf-8")
 
     def test_explicit_intent_routes_without_a_mode_menu(self):
@@ -67,6 +68,21 @@ class UserSpecifiedOpeningModeTests(unittest.TestCase):
         ):
             self.assertIn(phrase, self.editorial)
         self.assertIn("统一竞争、去重、三问和推荐", self.selection)
+
+    def test_fallback_explains_intent_similarity_and_difference(self):
+        for phrase in (
+            "回退候选展示时，先用一句话向用户说明指定表达的主要类型和观看意图",
+            "简洁指出它对应了指定意图的哪一部分及与原表达的主要差异",
+            "若没有合格的相近候选，明确说明",
+            "推荐理由要回应指定意图的匹配程度和候选不足",
+        ):
+            self.assertIn(phrase, self.editorial)
+        self.assertIn("回退时简述指定表达类型与意图", self.entry)
+
+    def test_long_context_defers_opening_rules_to_the_authoritative_policy(self):
+        self.assertIn("指定开头模式、连续性判断、来源匹配、异常回退", self.long_context)
+        self.assertIn("唯一遵循 `references/editorial-policy.md`", self.long_context)
+        self.assertNotIn("原指定字幕、序号、句序原样保留为一项候选", self.long_context)
 
     def test_type_is_title_metadata_not_a_new_quality_gate(self):
         for phrase in (

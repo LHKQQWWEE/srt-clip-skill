@@ -20,3 +20,4 @@ class ResponsibilityArchitectureTests(unittest.TestCase):
  def test_unregistered_category_does_not_block_processing(self):
   r=read("references/product-knowledge-registry.md"); self.assertIn("未注册类别仍可按 Universal Core 正常处理",r)
 if __name__=="__main__": unittest.main()
+

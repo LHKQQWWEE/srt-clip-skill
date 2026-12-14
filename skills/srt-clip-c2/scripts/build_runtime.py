@@ -126,3 +126,4 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true", help="fail if generated runtime files are stale")
     args = parser.parse_args()
     raise SystemExit(0 if build(check=args.check) else 1)
+

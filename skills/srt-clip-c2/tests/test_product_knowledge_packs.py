@@ -16,3 +16,4 @@ class ProductKnowledgePackTests(unittest.TestCase):
   active=read("references/runtime-current.md")+read("references/product-knowledge-registry.md")+"".join(read(p) for p in PACKS)
   self.assertNotIn("categories/",active); self.assertNotIn("category-registry.md",active)
 if __name__=="__main__": unittest.main()
+

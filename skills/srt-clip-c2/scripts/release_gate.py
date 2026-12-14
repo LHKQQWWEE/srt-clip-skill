@@ -17,7 +17,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 PLUGIN_ROOT = next(parent for parent in SKILL_ROOT.parents if (parent / "VERSION").is_file())
 EXPECTED_CORE = "0.4.7"
-EXPECTED_SKILL = "0.4.91"
+EXPECTED_SKILL = "0.4.92"
 ACTIVE_SURFACES = (
     "SKILL.md", "README.md", "START-HERE.md", "ENVIRONMENT.md", "agents/openai.yaml",
     "references/ai-first-constitution.md", "references/runtime-contract.md", "references/content-admission-policy.md",
@@ -463,6 +463,7 @@ def assert_semantic_surfaces() -> None:
     editorial = (SKILL_ROOT / "references/editorial-policy.md").read_text(encoding="utf-8")
     selection = (SKILL_ROOT / "references/clip-selection-policy.md").read_text(encoding="utf-8")
     final_check = (SKILL_ROOT / "references/final-check.md").read_text(encoding="utf-8")
+    long_context = (SKILL_ROOT / "references/long-context-mode.md").read_text(encoding="utf-8")
     for text, phrase, source in (
         (editorial, "全量识别潜在钩子", "editorial-policy.md"),
         (editorial, "潜在钩子全量识别、三问审核、候选竞争和最终展示是不同环节", "editorial-policy.md"),
@@ -476,8 +477,12 @@ def assert_semantic_surfaces() -> None:
         (editorial, "自动回退至模式一候选流程", "editorial-policy.md"),
         (editorial, "序号不连续本身不构成异常", "editorial-policy.md"),
         (editorial, "两类候选进入同一个现有候选池", "editorial-policy.md"),
+        (editorial, "回退候选展示时，先用一句话向用户说明指定表达的主要类型和观看意图", "editorial-policy.md"),
+        (editorial, "简洁指出它对应了指定意图的哪一部分及与原表达的主要差异", "editorial-policy.md"),
+        (editorial, "推荐理由要回应指定意图的匹配程度和候选不足", "editorial-policy.md"),
         (editorial, "方案标题直接标注一个主要开头类型", "editorial-policy.md"),
         (editorial, "不得循环回退", "editorial-policy.md"),
+        (long_context, "唯一遵循 `references/editorial-policy.md`", "long-context-mode.md"),
         (selection, "每条从对应开头的完整连续语义单元开始", "clip-selection-policy.md"),
         (editorial, "不设固定公式、权重、评分、数量配额或最低候选数", "editorial-policy.md"),
         (selection, "不是必须找到或选择两个合格开头的配额", "clip-selection-policy.md"),
@@ -492,6 +497,8 @@ def assert_semantic_surfaces() -> None:
         (selection, "超过 90 秒时", "clip-selection-policy.md"),    ):
         if phrase not in text:
             raise ValueError(f"required active rule missing from {source}: {phrase}")
+    if "原指定字幕、序号、句序原样保留为一项候选" in long_context:
+        raise ValueError("retired long-context opening rule preserves an invalid specified combination")
 
     promotion = (SKILL_ROOT / "references/promotion-policy.md").read_text(encoding="utf-8")
     for phrase in (

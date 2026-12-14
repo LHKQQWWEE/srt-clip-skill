@@ -5,7 +5,7 @@ description: "Use when discussing Douyin e-commerce growth or selling advice (�
 
 # SRT Clip C2 Universal Core 0.4.7｜运行入口
 
-Skill 版本：**0.4.91**。
+Skill 版本：**0.4.92**。
 
 ## 电商咨询路由
 
@@ -25,7 +25,7 @@ Skill 版本：**0.4.91**。
 
 任务边界按当前运行正文执行：原话、序号、商品归属、正式禁词和风险边界；全卖点覆盖、动态结构、促单位置、逐条终检、固定五部分与 AI-First。材质专项唯一状态 `MATERIAL_COMPLIANCE_GATE` 默认 OFF，用户明确授权或明确要求材质审核时才按任务范围 ON；OFF 不代表平台通过。绝对化按语境判断；不易起球放行，疑似 ASR 只提示。时长、板块和成片遵循 `references/clip-selection-policy.md`；促单遵循 `references/promotion-policy.md`；交付前复扫并核序号。
 
-按用户意图识别模式，详见 `references/editorial-policy.md`。有效指定开头可靠匹配后直接锁定并跳过候选、三问和二次选择；实质异常时简述原因并自动回退到既有候选流程一次，结合指定意图挖掘同类开头并与常规候选统一筛选，用户仍自主选择。正常跳号不触发回退。所有展示候选在方案标题中标注主要开头类型，必要时加一个次要类型。
+按用户意图识别模式，详见 `references/editorial-policy.md`。有效指定可靠匹配后锁定并跳过候选、三问和二次选择；实质异常时简述原因并回退一次，在完整商品范围统一筛选相似意图与常规候选，用户自主选择。回退时简述指定表达类型与意图，说明相近候选对应点及差异，推荐理由回应匹配度与不足。正常跳号不触发。候选标题标注主要类型，必要时加次要类型。
 
 同一 AI 完成一次语义分析与终检；工具可选，不增加 Agent 或环境门槛。
 

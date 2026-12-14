@@ -53,3 +53,4 @@ if __name__ == "__main__":
     output = SKILL_ROOT / "C2-Universal-Portable.md"
     output.write_text(build(), encoding="utf-8", newline="\n")
     print(f"Rebuilt {output}")
+

@@ -2,18 +2,18 @@
   "interface": {
     "capabilities": [],
     "category": "Productivity",
-    "defaultPrompt": "【C2 Universal Core 0.4.7 / Skill 0.4.92】电商咨询按 SKILL.md 区分事实、推断、待核；重大工作流调整先给方案并等确认，时效问题查官方。SRT按SKILL.md/runtime-current.md；准入见content-admission-policy.md，观众按最终保留内容判断。多商品先确认目标，按明示意图分流，不显示菜单。未指定开头：读完目标商品完整信息池后全量筛选；开头前2秒和前5秒沿用同一倍速评估吸引力，并执行三问。候选标题标注主要开头类型，必要时附一个次要类型。AI只推荐一个（有3/3从中推荐），等待用户自主选择1–3个，不代选、不凑数/降标。已指定开头：可靠匹配并通过商品归属、上下文、当前合规检查后直接锁定，跳过候选、三问和二次选择；实质异常且基础输入可用时简述原因后一次性自动回退。回退候选展示时先简述指定表达的主要类型和观看意图，并说明相近候选对应点及主要差异；推荐理由回应匹配程度与候选不足。识别指定类型、观看动力和表达意图，在目标商品完整范围内将相似意图和常规候选统一筛选、去重、三问及推荐；失效指定组合不留候选。正常跳号不触发；基础输入异常沿原流程；不重复匹配、不循环。用户仍自主选择，只有明确授权本次才由AI代选。两模式共用成片编排，主体承接开头并逐条覆盖有效卖点；写稿前完成重复表达竞争与首次容量优化，递进观看动力与购买价值。全片统一按1.5倍速估算，90秒为目标，见clip-selection-policy.md；促单见promotion-policy.md。一个AI一次语义分析一次终检，日常零Python，固定五部分。材质专项MATERIAL_COMPLIANCE_GATE默认OFF，仅授权时开启；OFF不代表平台审核通过。绝对化、质量、链接/购物入口、价格优惠库存、羽绒/鹅绒服/翡翠标题话题规则独立执行。仅凭字幕不称画面已核验。",
+    "defaultPrompt": "请按 srt-clip-c2 的 SKILL.md 分流。SRT 文案使用 references/core-rules.md，电商咨询使用 references/commerce-advisory.md。",
     "developerName": "惠康 黎",
-    "displayName": "SRT Clip C2 Universal Core 0.4.7 / Skill 0.4.92",
-    "longDescription": "C2 Universal Core 0.4.7 / Skill 0.4.92。未指定时正常筛选候选、三问、推荐和用户选择；候选标题标注类型。有效指定直接采用；实质异常自动回退一次，识别其意图并在完整商品范围内统一筛选相似意图和常规候选。正常跳号不触发，基础输入故障沿用原处理。其余成片编排、合规与交付规则保持。",
+    "displayName": "SRT Clip C2 Universal Core 0.4.7 / Skill 0.4.100-lite",
+    "longDescription": "SRT Clip C2 Universal Core 0.4.7 / Skill 0.4.100-lite。支持抖音电商增长咨询与 SRT 文案剪辑，使用精简版规则，开头候选按自然流、千川分组展示。",
     "shortDescription": "电商增长建议与 SRT 文案剪辑",
     "version": null
   },
-  "displayName": "SRT Clip C2 Universal Core 0.4.7 / Skill 0.4.92",
-  "longDescription": "C2 Universal Core 0.4.7 / Skill 0.4.92。未指定时正常筛选候选、三问、推荐和用户选择；候选标题标注类型。有效指定直接采用；实质异常自动回退一次，识别其意图并在完整商品范围内统一筛选相似意图和常规候选。正常跳号不触发，基础输入故障沿用原处理。其余成片编排、合规与交付规则保持。",
+  "displayName": "SRT Clip C2 Universal Core 0.4.7 / Skill 0.4.100-lite",
+  "longDescription": "SRT Clip C2 Universal Core 0.4.7 / Skill 0.4.100-lite。支持抖音电商增长咨询与 SRT 文案剪辑，使用精简版规则，开头候选按自然流、千川分组展示。",
   "name": "srt-clip-c2",
-  "version": "0.4.92",
-  "description": "SRT Clip C2 Universal Core 0.4.7 / Skill 0.4.92：提供抖音电商增长咨询与 SRT 文案剪辑。",
+  "version": "0.4.100-lite",
+  "description": "SRT Clip C2 Universal Core 0.4.7 / Skill 0.4.100-lite。支持抖音电商增长咨询与 SRT 文案剪辑，使用精简版规则，开头候选按自然流、千川分组展示。",
   "author": {
     "name": "惠康 黎",
     "email": "lihuikang23@gmail.com"
